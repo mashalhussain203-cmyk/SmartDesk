@@ -4,506 +4,88 @@
 
 @push('styles')
 <style>
+
     .ms-contact {
-        --mc-bg: #080b09;
-        --mc-panel: #101612;
-        --mc-panel-soft: #131b16;
-        --mc-line: rgba(224, 242, 228, .10);
-        --mc-text: #f4f7f3;
-        --mc-muted: #9aa79d;
-        --mc-green: #8bd5a0;
-        --mc-green-strong: #4ca96b;
-        position: relative;
-        isolation: isolate;
-        overflow: hidden;
-        min-height: 76vh;
-        padding: clamp(52px, 7vw, 94px) 0 100px;
-        color: var(--mc-text);
-        background:
-            radial-gradient(ellipse at 12% 0%, rgba(73, 156, 98, .17), transparent 34rem),
-            radial-gradient(ellipse at 100% 34%, rgba(73, 156, 98, .08), transparent 30rem),
-            var(--mc-bg);
+        --mc-bg:#070b08;--mc-panel:#0d1510;--mc-panel-2:#111c15;--mc-line:rgba(195,225,201,.13);
+        --mc-text:#f2f7f1;--mc-muted:#9ba99e;--mc-green:#a4e7b1;--mc-green-strong:#63bd7d;
+        position:relative;isolation:isolate;overflow:hidden;min-height:80vh;padding:clamp(58px,8vw,112px) 0 96px;
+        color:var(--mc-text);background:radial-gradient(ellipse at 82% 8%,rgba(68,155,91,.19),transparent 34rem),
+        radial-gradient(ellipse at 8% 52%,rgba(39,112,64,.13),transparent 30rem),var(--mc-bg);
     }
+    .ms-contact:before{position:absolute;z-index:-1;inset:0;content:"";pointer-events:none;opacity:.17;
+        background-image:linear-gradient(rgba(220,255,226,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(220,255,226,.045) 1px,transparent 1px);
+        background-size:64px 64px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
+    .ms-contact:after{position:absolute;z-index:-1;top:3%;right:-190px;width:460px;height:460px;border:1px solid rgba(164,231,177,.10);
+        border-radius:50%;box-shadow:0 0 0 42px rgba(164,231,177,.018),0 0 0 88px rgba(164,231,177,.014);content:"";pointer-events:none}
+    .ms-contact-shell{width:min(1160px,calc(100% - 52px));margin:0 auto}
+    .ms-contact-hero{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:48px}
+    .ms-contact-eyebrow{display:inline-flex;align-items:center;gap:11px;margin-bottom:24px;color:var(--mc-green);font-size:10px;font-weight:800;letter-spacing:.23em;text-transform:uppercase}
+    .ms-contact-eyebrow:before{width:32px;height:1px;content:"";background:var(--mc-green)}
+    .ms-contact-title{max-width:780px;margin:0;color:var(--mc-text);font-size:clamp(48px,7.6vw,88px);font-weight:760;letter-spacing:-.075em;line-height:.91}
+    .ms-contact-title span{display:block;margin-top:8px;color:var(--mc-green);font-weight:650}
+    .ms-contact-lead{max-width:560px;margin:25px 0 0;color:#a6b3a8;font-size:14px;line-height:1.9}
+    .ms-contact-status{display:inline-flex;flex:0 0 auto;align-items:center;gap:10px;margin-bottom:8px;padding:12px 16px;border:1px solid rgba(164,231,177,.2);
+        border-radius:999px;background:rgba(99,189,125,.075);color:#c8efd0;font-size:10px;font-weight:700;letter-spacing:.025em;white-space:nowrap;backdrop-filter:blur(12px)}
+    .ms-contact-status:before{width:7px;height:7px;border-radius:50%;content:"";background:#8ee5a0;box-shadow:0 0 0 5px rgba(142,229,160,.12)}
+    .ms-contact-layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(270px,.72fr);align-items:start;gap:22px}
+    .ms-contact-form-panel,.ms-contact-info-card{position:relative;border:1px solid var(--mc-line);border-radius:24px;
+        background:linear-gradient(145deg,rgba(255,255,255,.052),rgba(255,255,255,.012) 55%),var(--mc-panel);
+        box-shadow:0 28px 80px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.035);backdrop-filter:blur(18px)}
+    .ms-contact-form-panel{padding:clamp(25px,4vw,43px)}
+    .ms-contact-form-panel:before{position:absolute;top:-1px;left:34px;width:100px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--mc-green),transparent);content:""}
+    .ms-contact-form-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:31px}
+    .ms-contact-form-heading h2,.ms-contact-info-card h2{margin:0;color:var(--mc-text);font-size:21px;font-weight:720;letter-spacing:-.045em}
+    .ms-contact-form-heading p{margin:9px 0 0;color:var(--mc-muted);font-size:12px;line-height:1.8}
+    .ms-contact-required{padding:8px 11px;border:1px solid var(--mc-line);border-radius:999px;color:#b1beb4;font-size:9px;white-space:nowrap}
+    .ms-contact-alert{display:flex;gap:11px;margin:0 0 22px;padding:14px 16px;border:1px solid transparent;border-radius:13px;font-size:12px;line-height:1.65}
+    .ms-contact-alert-success{border-color:rgba(92,190,119,.3);background:rgba(55,142,79,.13);color:#bcebc6}
+    .ms-contact-alert-error{border-color:rgba(239,100,100,.27);background:rgba(170,52,52,.12);color:#ffbaba}
+    .ms-contact-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 17px}
+    .ms-contact-field-full{grid-column:1/-1}
+    .ms-contact-field label{display:block;margin:0 0 10px;color:#dce8de;font-size:11px;font-weight:720;letter-spacing:.025em}
+    .ms-contact-field label span{color:#829087;font-weight:500}
+    .ms-contact-input,.ms-contact-textarea{display:block;width:100%;box-sizing:border-box;border:1px solid rgba(210,235,215,.13);border-radius:12px;outline:none;
+        background:rgba(3,8,5,.48);color:#f4f8f3;font:inherit;font-size:13px;transition:border-color .22s,box-shadow .22s,background .22s}
+    .ms-contact-input{min-height:53px;padding:0 16px}
+    .ms-contact-textarea{min-height:174px;padding:16px;resize:vertical;line-height:1.75}
+    .ms-contact-input::placeholder,.ms-contact-textarea::placeholder{color:#657369}
+    .ms-contact-input:focus,.ms-contact-textarea:focus{border-color:rgba(164,231,177,.75);background:rgba(8,19,11,.88);box-shadow:0 0 0 4px rgba(105,190,128,.11),0 8px 25px rgba(0,0,0,.12)}
+    .ms-contact-input.is-invalid,.ms-contact-textarea.is-invalid{border-color:rgba(255,112,112,.75)}
+    .ms-contact-error{margin-top:7px;color:#ff9f9f;font-size:11px;line-height:1.5}
+    .ms-contact-form-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:25px}
+    .ms-contact-privacy-note{max-width:300px;margin:0;color:#87968b;font-size:10px;line-height:1.75}
+    .ms-contact-submit{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:52px;padding:0 23px;border:1px solid rgba(195,245,205,.38);
+        border-radius:12px;background:linear-gradient(125deg,#b2edbb,#72ca88 72%,#5bb875);box-shadow:0 12px 30px rgba(65,159,91,.2),inset 0 1px rgba(255,255,255,.45);
+        color:#07130a;cursor:pointer;font-size:11px;font-weight:850;letter-spacing:.015em;transition:transform .22s,box-shadow .22s,filter .22s}
+    .ms-contact-submit:hover{transform:translateY(-3px);box-shadow:0 17px 36px rgba(65,159,91,.3);filter:brightness(1.04)}
+    .ms-contact-submit:active{transform:translateY(-1px)}
+    .ms-contact-submit:focus-visible{outline:2px solid #d2f7d8;outline-offset:4px}
+    .ms-contact-submit svg{width:16px;height:16px;transition:transform .2s}
+    .ms-contact-submit:hover svg{transform:translateX(3px)}
+    .ms-contact-aside{display:grid;gap:15px}
+    .ms-contact-info-card{padding:24px;overflow:hidden}
+    .ms-contact-info-card h2{margin-bottom:11px;font-size:15px}
+    .ms-contact-info-card p{margin:0;color:var(--mc-muted);font-size:11px;line-height:1.85}
+    .ms-contact-email{display:block;margin-top:16px;color:var(--mc-green);font-size:12px;font-weight:750;overflow-wrap:anywhere;text-decoration:none}
+    .ms-contact-email:hover{color:#c1f2ca;text-decoration:underline;text-underline-offset:4px}
+    .ms-contact-divider{height:1px;margin:19px 0;background:var(--mc-line)}
+    .ms-contact-help-list{display:grid;gap:14px;margin:17px 0 0;padding:0;list-style:none}
+    .ms-contact-help-list li{display:flex;align-items:flex-start;gap:11px;color:#c5d0c7;font-size:11px;line-height:1.6}
+    .ms-contact-help-list li:before{flex:0 0 auto;width:7px;height:7px;margin-top:5px;border-radius:2px;content:"";background:var(--mc-green);box-shadow:0 0 0 4px rgba(164,231,177,.09);transform:rotate(45deg)}
+    .ms-contact-security{border-color:rgba(164,231,177,.2);background:radial-gradient(ellipse at 100% 0,rgba(80,160,100,.14),transparent 70%),linear-gradient(145deg,rgba(72,143,91,.10),rgba(255,255,255,.015)),var(--mc-panel)}
+    .ms-contact-security .ms-contact-email{display:inline;margin-top:0;font-size:inherit}
+    .ms-contact-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:21px;padding:19px 22px;border:1px solid var(--mc-line);border-radius:15px;
+        background:rgba(255,255,255,.018);color:#8e9b91;font-size:10px;line-height:1.75}
+    .ms-contact-bottom a{color:#b8eac2;text-decoration:none;white-space:nowrap}
+    .ms-contact-bottom a:hover{text-decoration:underline;text-underline-offset:4px}
+    @media(max-width:900px){.ms-contact-hero{display:block}.ms-contact-status{margin-top:24px}.ms-contact-layout{grid-template-columns:1fr}.ms-contact-aside{grid-template-columns:repeat(2,minmax(0,1fr))}.ms-contact-security{grid-column:1/-1}}
+    @media(max-width:600px){.ms-contact{padding:48px 0 65px}.ms-contact-shell{width:calc(100% - 28px)}.ms-contact-title{font-size:clamp(46px,13vw,64px)}
+        .ms-contact-lead{font-size:13px}.ms-contact-hero{margin-bottom:32px}.ms-contact-form-panel{padding:23px 17px;border-radius:19px}
+        .ms-contact-form-heading{display:block}.ms-contact-required{display:inline-flex;margin-top:15px}.ms-contact-form-grid,.ms-contact-aside{grid-template-columns:1fr}
+        .ms-contact-field-full,.ms-contact-security{grid-column:auto}.ms-contact-form-footer,.ms-contact-bottom{align-items:stretch;flex-direction:column}
+        .ms-contact-submit{width:100%}.ms-contact-bottom a{white-space:normal}.ms-contact-info-card{padding:21px}}
+    @media(prefers-reduced-motion:reduce){.ms-contact *,.ms-contact *:before,.ms-contact *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 
-    .ms-contact::before {
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        content: "";
-        pointer-events: none;
-        opacity: .16;
-        background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-        background-size: 58px 58px;
-        mask-image: linear-gradient(to bottom, black, transparent 75%);
-    }
-
-    .ms-contact-shell {
-        width: min(1120px, calc(100% - 48px));
-        margin: 0 auto;
-    }
-
-    .ms-contact-hero {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 30px;
-        margin-bottom: 38px;
-    }
-
-    .ms-contact-eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        margin-bottom: 20px;
-        color: var(--mc-green);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: .19em;
-        text-transform: uppercase;
-    }
-
-    .ms-contact-eyebrow::before {
-        width: 26px;
-        height: 1px;
-        content: "";
-        background: var(--mc-green);
-    }
-
-    .ms-contact-title {
-        max-width: 760px;
-        margin: 0;
-        color: var(--mc-text);
-        font-size: clamp(43px, 7vw, 78px);
-        font-weight: 750;
-        letter-spacing: -.065em;
-        line-height: .98;
-    }
-
-    .ms-contact-title span {
-        color: var(--mc-green);
-    }
-
-    .ms-contact-lead {
-        max-width: 620px;
-        margin: 20px 0 0;
-        color: var(--mc-muted);
-        font-size: 14px;
-        line-height: 1.85;
-    }
-
-    .ms-contact-status {
-        display: inline-flex;
-        flex: 0 0 auto;
-        align-items: center;
-        gap: 9px;
-        margin-bottom: 7px;
-        padding: 11px 15px;
-        border: 1px solid rgba(139, 213, 160, .18);
-        border-radius: 999px;
-        background: rgba(139, 213, 160, .055);
-        color: #c5e8ce;
-        font-size: 11px;
-        font-weight: 650;
-        white-space: nowrap;
-    }
-
-    .ms-contact-status::before {
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        content: "";
-        background: #79ce91;
-        box-shadow: 0 0 0 4px rgba(121, 206, 145, .11);
-    }
-
-    .ms-contact-layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr);
-        align-items: start;
-        gap: 20px;
-    }
-
-    .ms-contact-form-panel,
-    .ms-contact-info-card {
-        border: 1px solid var(--mc-line);
-        border-radius: 25px;
-        background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.014)), var(--mc-panel);
-        box-shadow: 0 24px 70px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.025);
-    }
-
-    .ms-contact-form-panel {
-        padding: clamp(23px, 4vw, 40px);
-    }
-
-    .ms-contact-form-heading {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 18px;
-        margin-bottom: 28px;
-    }
-
-    .ms-contact-form-heading h2,
-    .ms-contact-info-card h2 {
-        margin: 0;
-        color: var(--mc-text);
-        font-size: 21px;
-        font-weight: 700;
-        letter-spacing: -.035em;
-    }
-
-    .ms-contact-form-heading p {
-        margin: 8px 0 0;
-        color: var(--mc-muted);
-        font-size: 12px;
-        line-height: 1.7;
-    }
-
-    .ms-contact-required {
-        padding: 7px 10px;
-        border: 1px solid var(--mc-line);
-        border-radius: 999px;
-        color: #aeb9b0;
-        font-size: 10px;
-        white-space: nowrap;
-    }
-
-    .ms-contact-alert {
-        display: flex;
-        gap: 11px;
-        margin: 0 0 22px;
-        padding: 14px 16px;
-        border: 1px solid transparent;
-        border-radius: 13px;
-        font-size: 12px;
-        line-height: 1.65;
-    }
-
-    .ms-contact-alert-success {
-        border-color: rgba(92, 190, 119, .28);
-        background: rgba(55, 142, 79, .12);
-        color: #b7e9c2;
-    }
-
-    .ms-contact-alert-error {
-        border-color: rgba(239, 100, 100, .25);
-        background: rgba(170, 52, 52, .11);
-        color: #ffb6b6;
-    }
-
-    .ms-contact-form-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 19px 16px;
-    }
-
-    .ms-contact-field-full {
-        grid-column: 1 / -1;
-    }
-
-    .ms-contact-field label {
-        display: block;
-        margin: 0 0 9px;
-        color: #dce5dd;
-        font-size: 11px;
-        font-weight: 700;
-        letter-spacing: .015em;
-    }
-
-    .ms-contact-field label span {
-        color: #829087;
-        font-weight: 500;
-    }
-
-    .ms-contact-input,
-    .ms-contact-textarea {
-        display: block;
-        width: 100%;
-        box-sizing: border-box;
-        border: 1px solid rgba(221, 239, 225, .12);
-        border-radius: 13px;
-        outline: none;
-        background: rgba(4, 8, 5, .42);
-        color: #f4f7f3;
-        font: inherit;
-        font-size: 13px;
-        transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
-    }
-
-    .ms-contact-input {
-        min-height: 51px;
-        padding: 0 15px;
-    }
-
-    .ms-contact-textarea {
-        min-height: 180px;
-        padding: 15px;
-        resize: vertical;
-        line-height: 1.7;
-    }
-
-    .ms-contact-input::placeholder,
-    .ms-contact-textarea::placeholder {
-        color: #68756b;
-    }
-
-    .ms-contact-input:focus,
-    .ms-contact-textarea:focus {
-        border-color: rgba(139, 213, 160, .65);
-        background: rgba(9, 17, 11, .8);
-        box-shadow: 0 0 0 4px rgba(104, 190, 128, .10);
-    }
-
-    .ms-contact-input.is-invalid,
-    .ms-contact-textarea.is-invalid {
-        border-color: rgba(255, 112, 112, .72);
-    }
-
-    .ms-contact-error {
-        margin-top: 7px;
-        color: #ff9f9f;
-        font-size: 11px;
-        line-height: 1.5;
-    }
-
-    .ms-contact-form-footer {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 18px;
-        margin-top: 22px;
-    }
-
-    .ms-contact-privacy-note {
-        max-width: 290px;
-        margin: 0;
-        color: #87948a;
-        font-size: 10px;
-        line-height: 1.65;
-    }
-
-    .ms-contact-submit {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 11px;
-        min-height: 49px;
-        padding: 0 21px;
-        border: 1px solid rgba(177, 235, 190, .35);
-        border-radius: 12px;
-        background: linear-gradient(135deg, #9be0aa, #5fb87a);
-        box-shadow: 0 10px 28px rgba(65, 159, 91, .18);
-        color: #07120a;
-        cursor: pointer;
-        font-size: 12px;
-        font-weight: 850;
-        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
-    }
-
-    .ms-contact-submit:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 15px 32px rgba(65, 159, 91, .25);
-        filter: brightness(1.04);
-    }
-
-    .ms-contact-submit:active {
-        transform: translateY(0);
-    }
-
-    .ms-contact-submit svg {
-        width: 15px;
-        height: 15px;
-    }
-
-    .ms-contact-aside {
-        display: grid;
-        gap: 16px;
-    }
-
-    .ms-contact-info-card {
-        padding: 23px;
-    }
-
-    .ms-contact-info-card h2 {
-        margin-bottom: 10px;
-        font-size: 16px;
-    }
-
-    .ms-contact-info-card p {
-        margin: 0;
-        color: var(--mc-muted);
-        font-size: 11px;
-        line-height: 1.8;
-    }
-
-    .ms-contact-email {
-        display: block;
-        margin-top: 15px;
-        color: var(--mc-green);
-        font-size: 12px;
-        font-weight: 700;
-        overflow-wrap: anywhere;
-        text-decoration: none;
-    }
-
-    .ms-contact-email:hover {
-        color: #b8edc4;
-        text-decoration: underline;
-        text-underline-offset: 4px;
-    }
-
-    .ms-contact-divider {
-        height: 1px;
-        margin: 18px 0;
-        background: var(--mc-line);
-    }
-
-    .ms-contact-help-list {
-        display: grid;
-        gap: 13px;
-        margin: 16px 0 0;
-        padding: 0;
-        list-style: none;
-    }
-
-    .ms-contact-help-list li {
-        display: flex;
-        align-items: flex-start;
-        gap: 10px;
-        color: #c0cbc2;
-        font-size: 11px;
-        line-height: 1.55;
-    }
-
-    .ms-contact-help-list li::before {
-        flex: 0 0 auto;
-        width: 6px;
-        height: 6px;
-        margin-top: 5px;
-        border-radius: 50%;
-        content: "";
-        background: var(--mc-green);
-        box-shadow: 0 0 0 4px rgba(139, 213, 160, .08);
-    }
-
-    .ms-contact-security {
-        border-color: rgba(139, 213, 160, .16);
-        background: linear-gradient(145deg, rgba(72, 143, 91, .12), rgba(255,255,255,.015)), var(--mc-panel);
-    }
-
-    .ms-contact-bottom {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        margin-top: 20px;
-        padding: 18px 21px;
-        border: 1px solid var(--mc-line);
-        border-radius: 16px;
-        color: #8e9b91;
-        font-size: 10px;
-        line-height: 1.7;
-    }
-
-    .ms-contact-bottom a {
-        color: #b4e5bf;
-        text-decoration: none;
-        white-space: nowrap;
-    }
-
-    .ms-contact-bottom a:hover {
-        text-decoration: underline;
-        text-underline-offset: 4px;
-    }
-
-    @media (max-width: 850px) {
-        .ms-contact-hero {
-            display: block;
-        }
-
-        .ms-contact-status {
-            margin-top: 22px;
-        }
-
-        .ms-contact-layout {
-            grid-template-columns: 1fr;
-        }
-
-        .ms-contact-aside {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .ms-contact-security {
-            grid-column: 1 / -1;
-        }
-    }
-
-    @media (max-width: 600px) {
-        .ms-contact {
-            padding: 48px 0 68px;
-        }
-
-        .ms-contact-shell {
-            width: min(100% - 28px, 1120px);
-        }
-
-        .ms-contact-title {
-            font-size: clamp(42px, 13vw, 60px);
-        }
-
-        .ms-contact-lead {
-            font-size: 13px;
-        }
-
-        .ms-contact-form-panel {
-            padding: 21px 17px;
-            border-radius: 19px;
-        }
-
-        .ms-contact-form-heading {
-            display: block;
-        }
-
-        .ms-contact-required {
-            display: inline-flex;
-            margin-top: 14px;
-        }
-
-        .ms-contact-form-grid,
-        .ms-contact-aside {
-            grid-template-columns: 1fr;
-        }
-
-        .ms-contact-field-full,
-        .ms-contact-security {
-            grid-column: auto;
-        }
-
-        .ms-contact-form-footer,
-        .ms-contact-bottom {
-            align-items: stretch;
-            flex-direction: column;
-        }
-
-        .ms-contact-submit {
-            width: 100%;
-        }
-
-        .ms-contact-bottom a {
-            white-space: normal;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .ms-contact *,
-        .ms-contact *::before,
-        .ms-contact *::after {
-            scroll-behavior: auto !important;
-            transition-duration: .01ms !important;
-            animation-duration: .01ms !important;
-            animation-iteration-count: 1 !important;
-        }
-    }
 </style>
 @endpush
 
