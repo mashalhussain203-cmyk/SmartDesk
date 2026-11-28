@@ -7175,6 +7175,97 @@
       }
     </style>
 
+
+    <style id="mashal-navigation-final-override">
+      /* Final high-specificity override: force the real Blade controls to use the new responsive treatment. */
+      @media screen and (max-width: 1280px) {
+        #studioHeader #studioMenuToggle {
+          display: grid !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          position: relative !important;
+          z-index: 5 !important;
+          flex: 0 0 50px !important;
+          width: 50px !important;
+          height: 50px !important;
+          margin-inline-start: auto !important;
+          place-items: center !important;
+          border: 1px solid rgba(106,240,189,.48) !important;
+          border-radius: 15px !important;
+          background: linear-gradient(145deg,#193c2b,#0b1710) !important;
+          box-shadow: 0 0 0 4px rgba(54,211,154,.07),0 12px 28px rgba(0,0,0,.32) !important;
+        }
+        #studioHeader .expert-nav-center,
+        #studioHeader .expert-new-project { display: none !important; }
+        #studioHeader .expert-nav {
+          display: flex !important;
+          justify-content: space-between !important;
+          align-items: center !important;
+          min-height: 68px !important;
+        }
+      }
+      @media screen and (min-width: 1281px) {
+        #studioHeader #studioMenuToggle { display: none !important; }
+      }
+      #studioHeader #studioMenuToggle .studio-menu-lines {
+        display: flex !important; width: 22px !important; height: 18px !important;
+        flex-direction: column !important; justify-content: space-between !important;
+        align-items: flex-start !important; position: relative !important; z-index: 2 !important;
+      }
+      #studioHeader #studioMenuToggle .studio-menu-line {
+        display: block !important; height: 2px !important; border-radius: 10px !important;
+        background: #baffd5 !important; box-shadow: 0 0 8px rgba(106,240,189,.4) !important;
+      }
+      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(1) { width: 22px !important; }
+      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(2) { width: 14px !important; }
+      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(3) { width: 19px !important; }
+      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(1) { transform: translateY(8px) rotate(45deg) !important; width: 22px !important; }
+      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(2) { opacity: 0 !important; }
+      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg) !important; width: 22px !important; }
+      #studioMobileOverlay { z-index: 1900 !important; }
+      #studioMobileDrawer { z-index: 2000 !important; }
+      #studioMobileDrawer.expert-mobile-drawer {
+        display: flex !important;
+        width: min(440px, 92vw) !important;
+        height: 100dvh !important; max-height: 100dvh !important;
+        padding: max(22px,env(safe-area-inset-top)) 20px max(22px,env(safe-area-inset-bottom)) !important;
+        border-left: 1px solid rgba(106,240,189,.22) !important;
+        border-radius: 25px 0 0 25px !important;
+        background: radial-gradient(ellipse at 100% 0%,rgba(54,211,154,.18),transparent 44%),linear-gradient(155deg,#102219,#080e0b 70%) !important;
+      }
+      #studioMobileDrawer .expert-mobile-label {
+        margin: 22px 4px 9px !important;
+        color: #70dca6 !important; font-size: 10px !important;
+        font-weight: 850 !important; letter-spacing: .16em !important;
+        text-transform: uppercase !important;
+      }
+      #studioMobileDrawer a.expert-mobile-link {
+        display: flex !important; align-items: center !important; gap: 13px !important;
+        min-height: 62px !important; margin: 5px 0 !important; padding: 9px 13px !important;
+        border: 1px solid rgba(218,255,232,.075) !important; border-radius: 16px !important;
+        background: rgba(255,255,255,.035) !important; color: #e8f5ed !important;
+      }
+      #studioMobileDrawer a.expert-mobile-link > span:nth-child(2) {
+        display: flex !important; min-width: 0 !important; flex: 1 !important;
+        flex-direction: column !important; gap: 3px !important;
+      }
+      #studioMobileDrawer a.expert-mobile-link strong { color: #f0fff5 !important; font-size: 13px !important; }
+      #studioMobileDrawer a.expert-mobile-link small { color: #91a99a !important; font-size: 10px !important; }
+      #studioMobileDrawer a.expert-mobile-link .expert-mobile-link-icon {
+        display: grid !important; flex: 0 0 38px !important; width: 38px !important; height: 38px !important;
+        place-items: center !important; border: 1px solid rgba(106,240,189,.17) !important;
+        border-radius: 12px !important; color: #8df0b8 !important; background: rgba(54,211,154,.10) !important;
+      }
+      #studioMobileDrawer a.expert-mobile-link.active {
+        border-color: rgba(106,240,189,.32) !important; background: rgba(54,211,154,.11) !important;
+      }
+      @media screen and (max-width: 480px) {
+        #studioHeader .studio-shell { width: calc(100% - 24px) !important; }
+        #studioHeader .expert-brand-copy small { display: none !important; }
+        #studioMobileDrawer.expert-mobile-drawer { width: 100vw !important; border-radius: 0 !important; }
+      }
+    </style>
+
 </head>
 
 <body>
