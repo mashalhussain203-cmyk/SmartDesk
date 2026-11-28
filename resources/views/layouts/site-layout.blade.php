@@ -7567,6 +7567,138 @@
       }
     </style>
 
+    <style id="mashal-navbar-final">
+      /* Mashal Studio navbar + drawer — final layer (forest green). Markup, routes and JS hooks unchanged. */
+      :root{--mn-bg:#07100b;--mn-surface:#0d1912;--mn-raise:#13241a;--mn-line:rgba(170,235,200,.13);--mn-line-2:rgba(170,235,200,.26);--mn-text:#eaf6ee;--mn-muted:#8fa89a;--mn-accent:#3ddc97;--mn-accent-ink:#04180e;--mn-h:68px}
+      #studioHeader.studio-header-expert{position:sticky!important;top:0!important;z-index:1500!important;padding-top:env(safe-area-inset-top)!important;background:rgba(7,16,11,.88)!important;-webkit-backdrop-filter:saturate(1.4) blur(16px)!important;backdrop-filter:saturate(1.4) blur(16px)!important;border-bottom:1px solid var(--mn-line)!important;box-shadow:none!important;transition:background .25s,border-color .25s}
+      #studioHeader.is-scrolled{background:rgba(7,16,11,.96)!important;border-bottom-color:var(--mn-line-2)!important}
+      #studioHeader .studio-shell{width:min(1360px,100% - 48px)!important;margin-inline:auto!important;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+      #studioHeader .expert-nav{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;min-height:var(--mn-h)!important}
+      #studioHeader .expert-nav-left,#studioHeader .expert-nav-right{display:flex!important;align-items:center;gap:12px;min-width:0}
+      #studioHeader .expert-nav-right{justify-content:flex-end}
+      #studioHeader .expert-nav-center{display:flex!important;justify-content:center;align-items:center;gap:2px;min-width:0;overflow:hidden}
+      /* brand */
+      #studioHeader .expert-brand{display:inline-flex;align-items:center;gap:11px;color:var(--mn-text)!important;text-decoration:none!important;flex:none}
+      #studioHeader .expert-brand-mark{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#1f5a3b,#0e2d1e)!important;border:1px solid var(--mn-line-2)!important;box-shadow:none!important}
+      #studioHeader .expert-brand-glyph{color:#c9ffe1!important;font:800 18px/1 inherit;letter-spacing:-.02em}
+      #studioHeader .expert-brand-status{position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--mn-accent);border:2px solid var(--mn-bg)}
+      #studioHeader .expert-brand-copy{display:flex;flex-direction:column;line-height:1.05}
+      #studioHeader .expert-brand-copy strong{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--mn-text)}
+      #studioHeader .expert-brand-copy small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mn-accent);margin-top:3px}
+      #studioHeader .expert-brand-divider{display:none!important}
+      /* desktop links */
+      #studioHeader .expert-nav-link{position:relative;display:inline-flex!important;align-items:center;gap:7px;height:40px;padding:0 11px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--mn-muted)!important;font-size:13px;font-weight:600;white-space:nowrap;text-decoration:none!important;transition:color .18s,background .18s;box-shadow:none!important}
+      #studioHeader .expert-nav-link-icon{display:none!important}
+      #studioHeader .expert-nav-link:hover{color:var(--mn-text)!important;background:rgba(61,220,151,.08)!important}
+      #studioHeader .expert-nav-link.active{color:var(--mn-text)!important}
+      #studioHeader .expert-nav-link.active::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--mn-accent)}
+      /* command trigger */
+      #studioHeader .expert-command-trigger{display:inline-flex!important;align-items:center;gap:9px;height:40px;padding:0 10px!important;border:1px solid var(--mn-line)!important;border-radius:11px!important;background:var(--mn-surface)!important;color:var(--mn-muted)!important;box-shadow:none!important;cursor:pointer}
+      #studioHeader .expert-command-trigger:hover{border-color:var(--mn-line-2)!important;color:var(--mn-text)!important}
+      #studioHeader .expert-command-copy small{display:none!important}
+      #studioHeader .expert-command-copy strong{font-size:12px;font-weight:600}
+      #studioHeader .expert-command-key{padding:2px 6px;border:1px solid var(--mn-line);border-radius:6px;font-size:10px}
+      /* right controls */
+      #studioHeader .expert-new-project{display:inline-grid!important;place-items:center;width:40px;height:40px;border-radius:11px!important;background:var(--mn-accent)!important;color:var(--mn-accent-ink)!important;font-weight:800;border:0!important;box-shadow:none!important;text-decoration:none!important}
+      #studioHeader .expert-new-project:hover{filter:brightness(1.08)}
+      #studioHeader .expert-auth-link{display:inline-flex;align-items:center;height:40px;padding:0 16px!important;border:1px solid var(--mn-line-2)!important;border-radius:999px!important;background:transparent!important;color:var(--mn-text)!important;font-size:13px;font-weight:650;text-decoration:none!important;white-space:nowrap}
+      #studioHeader .expert-auth-link:hover{background:rgba(61,220,151,.1)!important}
+      #studioHeader .expert-auth-link-primary{background:var(--mn-accent)!important;color:var(--mn-accent-ink)!important;border-color:var(--mn-accent)!important}
+      .expert-language-switcher{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--mn-line);border-radius:999px;background:var(--mn-surface)}
+      .expert-language-switcher form{margin:0}
+      .expert-language-button{min-width:38px;height:30px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--mn-muted);font-size:12px;font-weight:700;cursor:pointer}
+      .expert-language-button[aria-pressed="true"]{background:var(--mn-accent);color:var(--mn-accent-ink)}
+      .expert-language-button:not([aria-pressed="true"]):hover{color:var(--mn-text)}
+      /* account */
+      #studioHeader .expert-account-wrap{position:relative}
+      #studioHeader .expert-account-trigger{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 10px 0 5px!important;border:1px solid var(--mn-line)!important;border-radius:999px!important;background:var(--mn-surface)!important;color:var(--mn-text)!important;box-shadow:none!important;cursor:pointer}
+      #studioHeader .expert-account-trigger:hover,#studioHeader .expert-account-trigger[aria-expanded="true"]{border-color:var(--mn-line-2)!important}
+      .expert-account-avatar,.expert-account-menu-avatar{display:grid;place-items:center;overflow:hidden;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#2a7a50,#134029);color:#eafff3;font-size:12px;font-weight:800}
+      .expert-account-avatar img,.expert-account-menu-avatar img{width:100%;height:100%;object-fit:cover}
+      .expert-account-copy{display:flex;flex-direction:column;text-align:start;line-height:1.15;max-width:130px}
+      .expert-account-copy strong{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .expert-account-copy small{font-size:10px;color:var(--mn-muted)}
+      #studioHeader .expert-account-menu{position:absolute!important;inset-inline-end:0;top:calc(100% + 10px)!important;width:min(340px,calc(100vw - 24px));padding:10px;border:1px solid var(--mn-line-2)!important;border-radius:18px!important;background:var(--mn-surface)!important;box-shadow:0 24px 60px rgba(0,0,0,.5)!important;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
+      #studioHeader .expert-account-menu.is-open{opacity:1!important;visibility:visible!important;transform:none!important}
+      .expert-account-hero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 12px}
+      .expert-account-identity{display:flex;align-items:center;gap:10px;min-width:0}
+      .expert-account-identity strong,.expert-account-identity small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
+      .expert-account-identity small{color:var(--mn-muted);font-size:11px}
+      .expert-plan-chip{padding:3px 9px;border-radius:999px;background:rgba(61,220,151,.12);color:var(--mn-accent);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+      .expert-account-section{padding:6px 0;border-top:1px solid var(--mn-line)}
+      .expert-account-section-label,.expert-mobile-label{padding:6px 8px;color:var(--mn-accent);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+      .expert-account-item{display:flex;align-items:center;gap:11px;padding:9px 8px;border-radius:12px;color:var(--mn-text)!important;text-decoration:none!important}
+      .expert-account-item:hover,.expert-account-item:focus-visible{background:rgba(61,220,151,.09)}
+      .expert-account-item-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--mn-raise);color:var(--mn-accent)}
+      .expert-account-item-copy{display:flex;flex-direction:column;flex:1;min-width:0}
+      .expert-account-item-copy strong{font-size:13px}
+      .expert-account-item-copy small{font-size:11px;color:var(--mn-muted)}
+      .expert-account-item-meta{color:var(--mn-muted);font-size:12px}
+      .expert-account-footer{padding-top:8px;border-top:1px solid var(--mn-line)}
+      .expert-logout-button,.expert-mobile-logout{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:46px;padding:0 16px;border:1px solid rgba(255,120,120,.3);border-radius:12px;background:rgba(255,90,90,.07);color:#ffb4b4;font-weight:650;cursor:pointer}
+      .expert-logout-button:hover,.expert-mobile-logout:hover{background:rgba(255,90,90,.14)}
+      /* hamburger */
+      #studioHeader #studioMenuToggle{display:none!important;position:relative;width:46px!important;height:46px!important;place-items:center;border:1px solid var(--mn-line-2)!important;border-radius:13px!important;background:var(--mn-surface)!important;box-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
+      #studioHeader #studioMenuToggle .studio-menu-orbit{display:none!important}
+      #studioHeader #studioMenuToggle .studio-menu-lines{display:flex!important;flex-direction:column;justify-content:space-between;width:20px!important;height:14px!important}
+      #studioHeader #studioMenuToggle .studio-menu-line{display:block!important;width:20px!important;height:2px!important;border-radius:2px!important;background:var(--mn-text)!important;box-shadow:none!important;transition:transform .25s,opacity .2s}
+      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(2){width:14px!important}
+      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(1){transform:translateY(6px) rotate(45deg)!important;width:20px!important}
+      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(2){opacity:0!important}
+      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(3){transform:translateY(-6px) rotate(-45deg)!important;width:20px!important}
+      /* focus */
+      #studioHeader :is(a,button):focus-visible,#studioMobileDrawer :is(a,button):focus-visible{outline:2px solid var(--mn-accent)!important;outline-offset:2px!important}
+      /* drawer */
+      #studioMobileOverlay.expert-mobile-overlay{position:fixed!important;inset:0!important;z-index:1900!important;background:rgba(2,8,5,.66)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s,visibility .28s}
+      #studioMobileOverlay.expert-mobile-overlay.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+      #studioMobileDrawer.expert-mobile-drawer{position:fixed!important;top:0!important;bottom:0!important;inset-inline-end:0!important;inset-inline-start:auto!important;left:auto;right:0;z-index:2000!important;display:flex!important;flex-direction:column;gap:0;width:min(420px,92vw)!important;height:100vh!important;height:100dvh!important;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(18px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))!important;border:0!important;border-inline-start:1px solid var(--mn-line-2)!important;border-radius:0!important;background:var(--mn-bg)!important;box-shadow:-30px 0 80px rgba(0,0,0,.5)!important;transform:translateX(104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility .34s}
+      [dir="rtl"] #studioMobileDrawer.expert-mobile-drawer{left:0;right:auto;transform:translateX(-104%)}
+      #studioMobileDrawer.expert-mobile-drawer.is-open{transform:none!important;visibility:visible!important}
+      .expert-mobile-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--mn-line)}
+      .expert-mobile-brand{display:flex;align-items:center;gap:12px;color:var(--mn-text)!important;text-decoration:none!important}
+      .expert-mobile-brand strong{display:block;font-size:16px}
+      .expert-mobile-brand small{display:block;font-size:11px;color:var(--mn-muted)}
+      .expert-mobile-close{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid var(--mn-line-2);border-radius:13px;background:var(--mn-surface);color:var(--mn-text);font-size:24px;line-height:1;cursor:pointer}
+      #studioMobileDrawer .expert-mobile-language{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0!important;padding:10px 12px!important;border:1px solid var(--mn-line)!important;border-radius:14px!important;background:var(--mn-surface)!important}
+      .expert-mobile-language-copy{display:flex;align-items:center;gap:8px;font-size:13px}
+      #studioMobileDrawer .expert-mobile-upload{display:flex!important;align-items:center;gap:13px;margin:12px 0 0!important;padding:13px 14px!important;min-height:60px;border:0!important;border-radius:16px!important;background:var(--mn-accent)!important;color:var(--mn-accent-ink)!important;text-decoration:none!important}
+      #studioMobileDrawer .expert-mobile-upload span:nth-child(2){flex:1;display:flex;flex-direction:column}
+      #studioMobileDrawer .expert-mobile-upload small{color:rgba(4,24,14,.7)!important;font-size:11px}
+      #studioMobileDrawer .expert-mobile-upload-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(4,24,14,.14);font-weight:800}
+      #studioMobileDrawer .expert-mobile-user{display:flex!important;align-items:center;gap:12px;margin:12px 0 0!important;padding:10px 12px!important;border:1px solid var(--mn-line)!important;border-radius:14px!important;background:var(--mn-surface)!important}
+      .expert-mobile-user-copy{display:flex;flex-direction:column;min-width:0}
+      .expert-mobile-user-copy strong,.expert-mobile-user-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+      .expert-mobile-user-copy small{font-size:11px;color:var(--mn-muted)}
+      #studioMobileDrawer .expert-mobile-nav{display:block;flex:1}
+      #studioMobileDrawer .expert-mobile-label{margin:20px 2px 6px!important;color:var(--mn-accent)!important}
+      #studioMobileDrawer a.expert-mobile-link{display:flex!important;align-items:center;gap:13px;min-height:58px!important;margin:4px 0!important;padding:8px 12px!important;border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;color:var(--mn-text)!important;text-decoration:none!important;transition:background .18s,border-color .18s}
+      #studioMobileDrawer a.expert-mobile-link:hover,#studioMobileDrawer a.expert-mobile-link:focus-visible{background:rgba(61,220,151,.08)!important}
+      #studioMobileDrawer a.expert-mobile-link.active{background:rgba(61,220,151,.12)!important;border-color:var(--mn-line-2)!important}
+      #studioMobileDrawer a.expert-mobile-link strong{color:var(--mn-text)!important;font-size:14px!important}
+      #studioMobileDrawer a.expert-mobile-link small{color:var(--mn-muted)!important;font-size:11px!important}
+      #studioMobileDrawer a.expert-mobile-link .expert-mobile-link-icon{display:grid!important;place-items:center;flex:0 0 38px!important;width:38px!important;height:38px!important;border:0!important;border-radius:11px!important;background:var(--mn-raise)!important;color:var(--mn-accent)!important}
+      #studioMobileDrawer a.expert-mobile-link>span:nth-child(2){display:flex!important;flex-direction:column;flex:1;min-width:0;gap:2px}
+      #studioMobileDrawer a.expert-mobile-link>span:last-child{color:var(--mn-muted)}
+      .expert-mobile-footer{display:flex;flex-direction:column;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--mn-line)}
+      .expert-mobile-footer form{margin:0}
+      .expert-mobile-auth{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--mn-line-2);border-radius:14px;color:var(--mn-text)!important;font-weight:650;text-decoration:none!important}
+      .expert-mobile-auth-primary{background:var(--mn-accent);border-color:var(--mn-accent);color:var(--mn-accent-ink)!important}
+      /* breakpoints: >1280 desktop bar, <=1280 hamburger (tablet + phone) */
+      @media (max-width:1280px){
+        #studioHeader #studioMenuToggle{display:grid!important}
+        #studioHeader .expert-nav{grid-template-columns:minmax(0,1fr) auto!important;gap:12px}
+        #studioHeader .expert-nav-center,#studioHeader .expert-command-trigger,#studioHeader .expert-nav-right>:not(#studioMenuToggle){display:none!important}
+      }
+      @media (min-width:1281px){#studioHeader #studioMenuToggle,#studioMobileDrawer,#studioMobileOverlay{display:none!important}}
+      @media (max-width:1440px) and (min-width:1281px){#studioHeader .expert-account-copy{display:none}#studioHeader .expert-nav-link{padding:0 8px!important}}
+      @media (max-width:640px){
+        :root{--mn-h:60px}
+        #studioHeader .studio-shell{width:calc(100% - 28px)!important}
+        #studioHeader .expert-brand-copy small{display:none}
+        #studioMobileDrawer.expert-mobile-drawer{width:100vw!important;border-inline-start:0!important}
+      }
+      @media (prefers-reduced-motion:reduce){#studioMobileDrawer.expert-mobile-drawer,#studioMobileOverlay.expert-mobile-overlay,#studioHeader .studio-menu-line{transition:none!important}}
+    </style>
 </head>
 
 <body>
@@ -8173,8 +8305,11 @@
     <aside
         class="studio-mobile-drawer expert-mobile-drawer"
         id="studioMobileDrawer"
+        role="dialog"
+        aria-modal="true"
         aria-hidden="true"
         aria-label="{{ __('Mobiele navigatie') }}"
+        inert
     >
         <div class="expert-mobile-head">
             <a
@@ -8247,7 +8382,7 @@
             </div>
         @endauth
 
-        <nav class="expert-mobile-nav">
+        <nav class="expert-mobile-nav" aria-label="{{ __('Mobiele navigatie') }}">
             <div class="expert-mobile-label">
                 {{ __('Workspace') }}
             </div>
@@ -8288,6 +8423,11 @@
                     <span class="expert-mobile-link-icon">↓</span><span><strong>TikTok Downloader</strong><small>{{ __('Video, MP3 en foto’s opslaan') }}</small></span><span>→</span>
                 </a>
             @endif
+            @if ($hasYouTubeDownloader)
+                <a class="expert-mobile-link {{ request()->routeIs('youtube-downloader.*') ? 'active' : '' }}" href="{{ route('youtube-downloader.index') }}">
+                    <span class="expert-mobile-link-icon" aria-hidden="true">▶</span><span><strong>YouTube Downloader</strong></span><span aria-hidden="true">→</span>
+                </a>
+            @endif
             <a class="expert-mobile-link {{ request()->routeIs('tiktok-studio.*') ? 'active' : '' }}"
                href="{{ route('tiktok-studio.index') }}">
                 <span class="expert-mobile-link-icon">♫</span>
@@ -8310,6 +8450,12 @@
                     </a>
                 @endif
 
+
+                @if (\Illuminate\Support\Facades\Route::has('images.photext'))
+                    <a class="expert-mobile-link {{ request()->routeIs('images.photext') ? 'active' : '' }}" href="{{ route('images.photext') }}">
+                        <span class="expert-mobile-link-icon" aria-hidden="true">✎</span><span><strong>AI Text Editor</strong></span><span aria-hidden="true">→</span>
+                    </a>
+                @endif
 
                 <div class="expert-mobile-label">
                     {{ __('Account') }}
@@ -8929,6 +9075,9 @@
                     }
 
                     if (mobileDrawer) {
+                        mobileDrawer.inert =
+                            !mobileMenuOpen;
+
                         mobileDrawer.classList.toggle(
                             'is-open',
                             mobileMenuOpen
@@ -9137,8 +9286,47 @@
                 document.addEventListener(
                     'keydown',
                     function (event) {
+                        if (
+                            event.key === 'Tab' &&
+                            mobileMenuOpen &&
+                            mobileDrawer
+                        ) {
+                            const focusable = Array.from(
+                                mobileDrawer.querySelectorAll(
+                                    'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
+                                )
+                            );
+
+                            if (focusable.length) {
+                                const first = focusable[0];
+                                const last = focusable[focusable.length - 1];
+
+                                if (
+                                    event.shiftKey &&
+                                    document.activeElement === first
+                                ) {
+                                    event.preventDefault();
+                                    last.focus();
+                                } else if (
+                                    !event.shiftKey &&
+                                    document.activeElement === last
+                                ) {
+                                    event.preventDefault();
+                                    first.focus();
+                                }
+                            }
+
+                            return;
+                        }
+
                         if (event.key !== 'Escape') {
                             return;
+                        }
+
+                        if (mobileMenuOpen) {
+                            menuToggle?.focus({
+                                preventScroll: true
+                            });
                         }
 
                         setMobileMenu(false);
@@ -9427,7 +9615,7 @@
 
                         if (
                             window.innerWidth >
-                            1120
+                            1280
                         ) {
                             setMobileMenu(false);
                         }
