@@ -2238,3 +2238,147 @@ body {
     color: #101710;
     background: #d7c18e;
 }
+
+
+/* ==========================================================================
+   MASHAL STUDIO — EDITORIAL SIGNATURE REDESIGN
+   Warm paper / deep forest / brushed brass. Homepage only.
+   ========================================================================== */
+:root {
+  --studio-bg:#f3f1e9 !important;
+  --studio-bg-deep:#f3f1e9 !important;
+  --studio-bg-soft:#e9e7dc !important;
+  --studio-surface:#fffdf7 !important;
+  --studio-surface-2:#f7f5ed !important;
+  --studio-surface-3:#e9eee5 !important;
+  --studio-text:#14251b !important;
+  --studio-text-soft:#435248 !important;
+  --studio-muted:#68756b !important;
+  --studio-muted-2:#879087 !important;
+  --studio-line:rgba(25,49,34,.12) !important;
+  --studio-line-strong:rgba(25,49,34,.2) !important;
+  --studio-gold:#b59658 !important;
+  --studio-gold-light:#d3bc87 !important;
+  --studio-purple:#376b4a !important;
+}
+html,body { background:#f3f1e9 !important; color:#14251b !important; }
+body { font-family:Inter,"Avenir Next",Avenir,system-ui,sans-serif !important; }
+#msHome {
+  --ms-bg:#f3f1e9; --ms-bg-2:#e9e7dc; --ms-panel:#fffdf7;
+  --ms-panel-2:#f7f5ed; --ms-panel-3:#e9eee5;
+  --ms-text:#14251b; --ms-text-2:#435248; --ms-muted:#68756b;
+  --ms-muted-2:#879087; --ms-line:rgba(25,49,34,.12);
+  --ms-line-2:rgba(25,49,34,.2); --ms-accent:#285a3b;
+  --ms-accent-2:#b59658; --ms-accent-3:#a9c5a9;
+  color:#14251b !important;
+  background:
+    radial-gradient(ellipse at 86% 8%,rgba(180,157,103,.17),transparent 30rem),
+    radial-gradient(ellipse at 8% 30%,rgba(87,132,94,.10),transparent 34rem),
+    #f3f1e9 !important;
+}
+#msHome::before { opacity:.22; background-image:linear-gradient(rgba(24,52,34,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(24,52,34,.045) 1px,transparent 1px); background-size:56px 56px; }
+#msHome::after { display:none; }
+#msHome .ms-shell { width:min(calc(100% - 64px),1440px); }
+#msHome .ms-hero { min-height:760px; padding:92px 0 84px; }
+#msHome .ms-hero-grid { grid-template-columns:minmax(0,.92fr) minmax(500px,1.08fr); gap:clamp(38px,6vw,100px); }
+#msHome .ms-kicker { color:#8d7040; font-size:10px; letter-spacing:.22em; }
+#msHome .ms-kicker::before { background:#b59658; box-shadow:none; width:24px; height:1px; border-radius:0; }
+#msHome .ms-hero-title { color:#14251b; font-size:clamp(58px,6.6vw,98px); line-height:.94; letter-spacing:-.078em; font-weight:740; }
+#msHome .ms-hero-title .muted { color:#879087; }
+#msHome .ms-hero-title .gradient { color:#285a3b; background:none; -webkit-text-fill-color:#285a3b; }
+#msHome .ms-hero-lead { color:#657267; max-width:540px; font-size:15px; line-height:1.9; }
+#msHome .ms-hero-actions { gap:12px; }
+#msHome .ms-button { min-height:56px; padding:0 23px; border-radius:5px; font-size:11px; letter-spacing:.035em; }
+#msHome .ms-button--primary { --btn-bg:#214b32; --btn-border:#214b32; --btn-color:#fffdf7; color:#fffdf7; background:#214b32; box-shadow:0 14px 34px rgba(27,65,42,.18); }
+#msHome .ms-button--primary:hover { background:#173b27; box-shadow:0 18px 40px rgba(27,65,42,.24); }
+#msHome .ms-button--ghost { color:#214b32; border-color:rgba(33,75,50,.25); background:rgba(255,253,247,.58); }
+#msHome .ms-button--ghost:hover { border-color:#214b32; background:#fffdf7; }
+#msHome .ms-proof { gap:12px 20px; }
+#msHome .ms-proof-item { color:#718075; font-size:10px; }
+#msHome .ms-proof-item::before { background:#6b956e; box-shadow:0 0 0 4px rgba(107,149,110,.12); }
+#msHome .ms-hero-orbit { width:760px; height:760px; top:-230px; right:-250px; border-color:rgba(33,75,50,.10); }
+#msHome .ms-hero-orbit::before,#msHome .ms-hero-orbit::after { border-color:rgba(181,150,88,.15); }
+#msHome .ms-studio-glow { opacity:.75; filter:blur(75px); background:radial-gradient(circle at 30% 20%,rgba(97,139,99,.28),transparent 48%),radial-gradient(circle at 80% 75%,rgba(181,150,88,.22),transparent 46%); }
+#msHome .ms-studio-card { padding:12px; border:1px solid rgba(35,68,45,.16); border-radius:8px; background:rgba(255,253,247,.78); box-shadow:0 38px 90px rgba(38,51,38,.16),0 5px 16px rgba(38,51,38,.06); }
+#msHome .ms-studio-window { border:1px solid rgba(30,61,40,.12); border-radius:4px; background:#fffdf7; }
+#msHome .ms-windowbar { min-height:54px; background:#f4f2e9; border-bottom:1px solid rgba(30,61,40,.12); }
+#msHome .ms-window-dot:nth-child(1) { background:#b59658; }
+#msHome .ms-window-dot:nth-child(2) { background:#6f956f; }
+#msHome .ms-window-dot:nth-child(3) { background:#c7c9b9; }
+#msHome .ms-window-title { color:#667568; }
+#msHome .ms-window-secure { color:#53745b; }
+#msHome .ms-window-body { padding:14px; }
+#msHome .ms-dropzone { min-height:410px; border:1px dashed rgba(45,99,61,.38); border-radius:4px; background:radial-gradient(circle at 50% 30%,rgba(115,157,112,.10),transparent 19rem),#faf9f3; }
+#msHome .ms-dropzone::before { opacity:.35; background-image:linear-gradient(rgba(34,75,48,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(34,75,48,.045) 1px,transparent 1px); }
+#msHome .ms-dropzone::after { border-color:rgba(181,150,88,.23); }
+#msHome .ms-dropzone:hover,#msHome .ms-dropzone.is-dragging { border-color:#b59658; background:radial-gradient(circle at 50% 30%,rgba(115,157,112,.14),transparent 19rem),#fffdf7; }
+#msHome .ms-upload-icon { color:#9b7a42; border:1px solid rgba(181,150,88,.35); border-radius:5px; background:linear-gradient(145deg,rgba(181,150,88,.12),rgba(83,126,87,.08)); box-shadow:0 10px 24px rgba(37,69,44,.07); }
+#msHome .ms-upload-icon::after { border-color:rgba(83,126,87,.13); }
+#msHome .ms-upload-empty h2 { color:#1b3525; font-size:27px; letter-spacing:-.045em; }
+#msHome .ms-upload-empty p { color:#7a857a; }
+#msHome .ms-upload-choose,#msHome .ms-preview-submit { color:#fffdf7; border:1px solid #214b32; border-radius:4px; background:#214b32; box-shadow:0 10px 24px rgba(33,75,50,.14); }
+#msHome .ms-format { color:#6c796d; border-color:rgba(35,68,45,.14); background:#fffdf7; border-radius:3px; }
+#msHome .ms-upload-foot { color:#7c887c; }
+#msHome .ms-alert--success { color:#315d3b; background:#edf5eb; border-color:#d5e6d2; }
+#msHome .ms-alert--error { color:#8b4038; background:#fbefeb; border-color:#efd5ce; }
+#msHome .ms-preview-frame { border-color:rgba(35,68,45,.12); }
+#msHome .ms-preview-file strong { color:#1b3525; }
+#msHome .ms-preview-file span { color:#758176; }
+#msHome .ms-preview-change { color:#31553a; border-color:rgba(35,68,45,.18); background:#f7f5ed; }
+#msHome .ms-corporate,#msHome .ms-section--soft { border-color:rgba(25,49,34,.10); background:rgba(255,253,247,.52); }
+#msHome .ms-corporate { padding:90px 0 96px; }
+#msHome .ms-corporate-head h2 { color:#183321; font-size:clamp(35px,4.3vw,58px); letter-spacing:-.06em; line-height:1.02; }
+#msHome .ms-corporate-head p { color:#718075; }
+#msHome .ms-service-card,#msHome .ms-bento-card { min-height:250px; padding:28px; border:1px solid rgba(35,68,45,.12); border-radius:5px; background:#fffdf7; box-shadow:0 10px 28px rgba(37,54,39,.045); }
+#msHome .ms-service-card:hover,#msHome .ms-bento-card:hover { transform:translateY(-6px); border-color:rgba(181,150,88,.48); background:#fffefa; box-shadow:0 24px 48px rgba(37,54,39,.10); }
+#msHome .ms-service-icon,#msHome .ms-editor-tool-icon { color:#9a7840; border:1px solid rgba(181,150,88,.22); border-radius:4px; background:#f6f1e5; }
+#msHome .ms-service-card h3 { color:#1c3826; font-size:21px; letter-spacing:-.035em; }
+#msHome .ms-service-card p { color:#748075; line-height:1.8; }
+#msHome .ms-service-arrow { color:#a1834d; }
+#msHome .ms-corporate-note { color:#8b958a; }
+#msHome .ms-signal { border-color:rgba(25,49,34,.10); background:#e9e7dc; }
+#msHome .ms-signal-item + .ms-signal-item { border-color:rgba(25,49,34,.12); }
+#msHome .ms-signal-icon { color:#967744; border-color:rgba(181,150,88,.20); background:#f4f0e5; }
+#msHome .ms-signal-item strong { color:#294633; }
+#msHome .ms-signal-item span { color:#788478; }
+#msHome .ms-heading,#msHome .ms-flow-copy h2,#msHome .ms-faq-side h2 { color:#183321; }
+#msHome .ms-heading em { color:#819084; }
+#msHome .ms-copy { color:#718075; }
+#msHome .ms-editor-shell { border:1px solid rgba(35,68,45,.14); border-radius:6px; background:#fffdf7; box-shadow:0 32px 80px rgba(37,54,39,.10); }
+#msHome .ms-editor-sidebar,#msHome .ms-editor-inspector { background:#f3f1e9; }
+#msHome .ms-editor-sidebar { border-color:rgba(35,68,45,.10); }
+#msHome .ms-editor-inspector { border-color:rgba(35,68,45,.10); }
+#msHome .ms-editor-label { color:#879186; }
+#msHome .ms-editor-tool { color:#69766b; }
+#msHome .ms-editor-tool.active { color:#234a30; background:rgba(92,137,94,.10); }
+#msHome .ms-editor-tool.active::after { background:linear-gradient(180deg,#b59658,#4f805a); }
+#msHome .ms-editor-canvas { background-color:#e8e7dd; }
+#msHome .ms-bento-index,#msHome .ms-flow-number { color:#a1834d; }
+#msHome .ms-flow-step { border-color:rgba(35,68,45,.13); }
+#msHome .ms-flow-step:hover { border-color:rgba(181,150,88,.42); background:rgba(255,253,247,.75); }
+#msHome .ms-workspace { border-color:rgba(35,68,45,.12); background:linear-gradient(120deg,#e7ede3,#f8f5eb); }
+#msHome .ms-library-window { border-color:rgba(35,68,45,.12); background:#fffdf7; }
+#msHome .ms-library-head { background:#f1efe6; }
+#msHome .ms-library-thumb { background-color:#e5e9df; }
+#msHome .ms-faq-item { border-color:rgba(35,68,45,.14); }
+#msHome .ms-faq-question { color:#284632; }
+#msHome .ms-faq-question:hover { color:#a1834d; }
+#msHome .ms-faq-icon::before,#msHome .ms-faq-icon::after { background:#a1834d; }
+#msHome .ms-final-panel { border:1px solid rgba(181,150,88,.26); border-radius:5px; background:radial-gradient(ellipse at 88% 18%,rgba(155,187,145,.20),transparent 24rem),linear-gradient(125deg,#1d402a,#102a1b 65%,#173522); box-shadow:0 28px 65px rgba(24,51,32,.16); }
+#msHome .ms-final-panel h2,#msHome .ms-final-panel p { color:#f5f2e8; }
+#msHome .ms-final-panel .ms-button--primary { color:#183321; background:#d3bc87; border-color:#d3bc87; }
+#msHome a:focus-visible,#msHome button:focus-visible,#msHome [tabindex]:focus-visible { outline:2px solid #b59658; outline-offset:4px; }
+@media(max-width:1050px) {
+ #msHome .ms-shell { width:min(calc(100% - 40px),1440px); }
+ #msHome .ms-hero { min-height:auto; padding:74px 0 70px; }
+ #msHome .ms-hero-grid { grid-template-columns:1fr; gap:46px; }
+ #msHome .ms-studio-wrap { width:min(100%,820px); margin-inline:auto; }
+}
+@media(max-width:680px) {
+ #msHome .ms-shell { width:calc(100% - 30px); }
+ #msHome .ms-hero { padding:48px 0 52px; }
+ #msHome .ms-hero-title { font-size:clamp(46px,12.4vw,68px); }
+ #msHome .ms-dropzone { min-height:330px; }
+ #msHome .ms-corporate { padding:62px 0; }
+ #msHome .ms-service-card,#msHome .ms-bento-card { min-height:210px; padding:22px; }
+}
