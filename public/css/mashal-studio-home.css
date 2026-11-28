@@ -2198,3 +2198,43 @@ body {
         transition-duration: .01ms !important;
     }
 }
+
+
+/* Homepage-wide brand tokens: prevent inherited purple/blue site chrome. */
+:root {
+    --studio-bg: #080d0a;
+    --studio-bg-deep: #070b09;
+    --studio-bg-soft: #0a100d;
+    --studio-surface: #0e1712;
+    --studio-surface-2: #142019;
+    --studio-surface-3: #1a2a20;
+    --studio-text: #f5f4ed;
+    --studio-text-soft: #d8dfd7;
+    --studio-muted: #929e93;
+    --studio-muted-2: #667368;
+    --studio-muted-3: #4c5a50;
+    --studio-line: rgba(224, 232, 219, .09);
+    --studio-line-strong: rgba(224, 232, 219, .16);
+    --studio-gold: #c8a96b;
+    --studio-gold-light: #d7c18e;
+    --studio-gold-deep: #6f9c7d;
+    --studio-gold-soft: rgba(200, 169, 107, .09);
+    --studio-cyan: #a8c9ae;
+    --studio-purple: #83b69a;
+    --studio-success: #91d6a8;
+    --studio-success-soft: rgba(145, 214, 168, .08);
+    --studio-warning: #d7c18e;
+    --studio-warning-soft: rgba(215, 193, 142, .08);
+    --studio-danger: #d98b83;
+    --studio-danger-soft: rgba(217, 139, 131, .08);
+}
+html, body {
+    background: #080d0a;
+}
+body {
+    color: #f5f4ed;
+}
+::selection {
+    color: #101710;
+    background: #d7c18e;
+}
