@@ -4,662 +4,680 @@
 
 @push('styles')
 <style>
-    .legal-page {
-        min-height: 72vh;
-        padding: 86px 0 110px;
+    .ms-contact {
+        --mc-bg: #080b09;
+        --mc-panel: #101612;
+        --mc-panel-soft: #131b16;
+        --mc-line: rgba(224, 242, 228, .10);
+        --mc-text: #f4f7f3;
+        --mc-muted: #9aa79d;
+        --mc-green: #8bd5a0;
+        --mc-green-strong: #4ca96b;
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 76vh;
+        padding: clamp(52px, 7vw, 94px) 0 100px;
+        color: var(--mc-text);
         background:
-            radial-gradient(circle at 12% 4%, rgba(122, 108, 255, .10), transparent 26rem),
-            radial-gradient(circle at 92% 16%, rgba(77, 136, 255, .06), transparent 28rem),
-            #08090b;
+            radial-gradient(ellipse at 12% 0%, rgba(73, 156, 98, .17), transparent 34rem),
+            radial-gradient(ellipse at 100% 34%, rgba(73, 156, 98, .08), transparent 30rem),
+            var(--mc-bg);
     }
 
-    .legal-shell {
-        width: min(100% - 48px, 1040px);
-        margin-inline: auto;
+    .ms-contact::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        content: "";
+        pointer-events: none;
+        opacity: .16;
+        background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+        background-size: 58px 58px;
+        mask-image: linear-gradient(to bottom, black, transparent 75%);
     }
 
-    .legal-hero {
-        margin-bottom: 34px;
+    .ms-contact-shell {
+        width: min(1120px, calc(100% - 48px));
+        margin: 0 auto;
     }
 
-    .legal-kicker {
+    .ms-contact-hero {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 38px;
+    }
+
+    .ms-contact-eyebrow {
         display: inline-flex;
         align-items: center;
         gap: 10px;
-        margin-bottom: 14px;
-        color: #8f82ff;
-        font-size: 9px;
-        font-weight: 900;
-        letter-spacing: .2em;
+        margin-bottom: 20px;
+        color: var(--mc-green);
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .19em;
         text-transform: uppercase;
     }
 
-    .legal-kicker::before {
-        content: "";
-        width: 30px;
+    .ms-contact-eyebrow::before {
+        width: 26px;
         height: 1px;
-        background: linear-gradient(
-            90deg,
-            #8f82ff,
-            #4d88ff
-        );
+        content: "";
+        background: var(--mc-green);
     }
 
-    .legal-title {
+    .ms-contact-title {
+        max-width: 760px;
         margin: 0;
-        color: #fff;
-        font-size: clamp(42px, 7vw, 76px);
-        line-height: .96;
-        letter-spacing: -.055em;
-        font-weight: 950;
+        color: var(--mc-text);
+        font-size: clamp(43px, 7vw, 78px);
+        font-weight: 750;
+        letter-spacing: -.065em;
+        line-height: .98;
     }
 
-    .legal-title span {
-        color: #a99fff;
+    .ms-contact-title span {
+        color: var(--mc-green);
     }
 
-    .legal-intro {
-        max-width: 800px;
-        margin: 18px 0 0;
-        color: #858b92;
+    .ms-contact-lead {
+        max-width: 620px;
+        margin: 20px 0 0;
+        color: var(--mc-muted);
         font-size: 14px;
         line-height: 1.85;
     }
 
-    .legal-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .legal-card {
-        margin-bottom: 18px;
-        padding: 24px;
-        border: 1px solid rgba(255, 255, 255, .075);
-        border-radius: 22px;
-        background: linear-gradient(
-            145deg,
-            rgba(255, 255, 255, .038),
-            rgba(255, 255, 255, .014)
-        );
-        box-shadow: 0 14px 36px rgba(0, 0, 0, .16);
-    }
-
-    .legal-card h2 {
-        margin: 0 0 10px;
-        color: #fff;
-        font-size: 19px;
-        letter-spacing: -.025em;
-    }
-
-    .legal-card p,
-    .legal-card li {
-        color: #8a9097;
-        font-size: 12px;
-        line-height: 1.8;
-    }
-
-    .legal-card p {
-        margin: 0 0 12px;
-    }
-
-    .legal-card p:last-child {
-        margin-bottom: 0;
-    }
-
-    .legal-card ul {
-        margin: 10px 0 0;
-        padding-left: 20px;
-    }
-
-    .legal-card li + li {
-        margin-top: 6px;
-    }
-
-    .contact-box {
-        padding: 18px;
-        border: 1px solid rgba(122, 108, 255, .18);
-        border-radius: 16px;
-        background: rgba(122, 108, 255, .055);
-    }
-
-    .contact-box strong {
-        display: block;
-        margin-bottom: 5px;
-        color: #fff;
-        font-size: 13px;
-    }
-
-    .contact-box span {
-        display: block;
-        color: #8f949a;
-        font-size: 11px;
-        line-height: 1.6;
-        word-break: break-word;
-    }
-
-    .contact-form-card {
-        margin-bottom: 18px;
-        padding: 28px;
-        border: 1px solid rgba(143, 130, 255, .16);
-        border-radius: 24px;
-        background:
-            linear-gradient(
-                145deg,
-                rgba(143, 130, 255, .06),
-                rgba(77, 136, 255, .025)
-            ),
-            rgba(255, 255, 255, .018);
-        box-shadow:
-            0 18px 45px rgba(0, 0, 0, .20),
-            inset 0 1px 0 rgba(255, 255, 255, .025);
-    }
-
-    .contact-form-card h2 {
-        margin: 0 0 8px;
-        color: #fff;
-        font-size: 22px;
-        letter-spacing: -.03em;
-    }
-
-    .contact-form-intro {
-        margin: 0 0 24px;
-        color: #858b92;
-        font-size: 12px;
-        line-height: 1.75;
-    }
-
-    .contact-form-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .contact-field {
-        margin-bottom: 16px;
-    }
-
-    .contact-field-full {
-        grid-column: 1 / -1;
-    }
-
-    .contact-label {
-        display: block;
-        margin-bottom: 8px;
-        color: #d8d9df;
-        font-size: 11px;
-        font-weight: 800;
-    }
-
-    .contact-input,
-    .contact-textarea {
-        width: 100%;
-        box-sizing: border-box;
-        border: 1px solid rgba(255, 255, 255, .09);
-        outline: none;
-        border-radius: 14px;
-        background: rgba(255, 255, 255, .035);
-        color: #fff;
-        font: inherit;
-        font-size: 13px;
-        transition:
-            border-color .2s ease,
-            background .2s ease,
-            box-shadow .2s ease;
-    }
-
-    .contact-input {
-        min-height: 48px;
-        padding: 0 14px;
-    }
-
-    .contact-textarea {
-        min-height: 170px;
-        padding: 14px;
-        resize: vertical;
-        line-height: 1.6;
-    }
-
-    .contact-input::placeholder,
-    .contact-textarea::placeholder {
-        color: #5e646b;
-    }
-
-    .contact-input:focus,
-    .contact-textarea:focus {
-        border-color: rgba(143, 130, 255, .65);
-        background: rgba(143, 130, 255, .045);
-        box-shadow: 0 0 0 4px rgba(143, 130, 255, .08);
-    }
-
-    .contact-input.is-invalid,
-    .contact-textarea.is-invalid {
-        border-color: rgba(239, 68, 68, .55);
-    }
-
-    .contact-error {
-        margin-top: 7px;
-        color: #ff8f8f;
-        font-size: 10px;
-        line-height: 1.55;
-    }
-
-    .contact-submit {
+    .ms-contact-status {
         display: inline-flex;
+        flex: 0 0 auto;
         align-items: center;
-        justify-content: center;
-        min-height: 46px;
-        padding: 0 21px;
-        border: 1px solid rgba(169, 159, 255, .25);
+        gap: 9px;
+        margin-bottom: 7px;
+        padding: 11px 15px;
+        border: 1px solid rgba(139, 213, 160, .18);
         border-radius: 999px;
-        background: linear-gradient(
-            135deg,
-            #8f82ff,
-            #6f63e8,
-            #4d88ff
-        );
-        color: #f8f8ff;
-        cursor: pointer;
+        background: rgba(139, 213, 160, .055);
+        color: #c5e8ce;
         font-size: 11px;
-        font-weight: 900;
-        letter-spacing: .01em;
-        transition:
-            transform .2s ease,
-            box-shadow .2s ease,
-            opacity .2s ease;
+        font-weight: 650;
+        white-space: nowrap;
     }
 
-    .contact-submit:hover {
-        transform: translateY(-1px);
-        box-shadow: 0 12px 28px rgba(111, 99, 232, .24);
+    .ms-contact-status::before {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        content: "";
+        background: #79ce91;
+        box-shadow: 0 0 0 4px rgba(121, 206, 145, .11);
     }
 
-    .contact-submit:active {
-        transform: translateY(0);
+    .ms-contact-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.55fr) minmax(260px, .75fr);
+        align-items: start;
+        gap: 20px;
     }
 
-    .contact-alert {
-        margin-bottom: 20px;
+    .ms-contact-form-panel,
+    .ms-contact-info-card {
+        border: 1px solid var(--mc-line);
+        border-radius: 25px;
+        background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.014)), var(--mc-panel);
+        box-shadow: 0 24px 70px rgba(0,0,0,.24), inset 0 1px 0 rgba(255,255,255,.025);
+    }
+
+    .ms-contact-form-panel {
+        padding: clamp(23px, 4vw, 40px);
+    }
+
+    .ms-contact-form-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 18px;
+        margin-bottom: 28px;
+    }
+
+    .ms-contact-form-heading h2,
+    .ms-contact-info-card h2 {
+        margin: 0;
+        color: var(--mc-text);
+        font-size: 21px;
+        font-weight: 700;
+        letter-spacing: -.035em;
+    }
+
+    .ms-contact-form-heading p {
+        margin: 8px 0 0;
+        color: var(--mc-muted);
+        font-size: 12px;
+        line-height: 1.7;
+    }
+
+    .ms-contact-required {
+        padding: 7px 10px;
+        border: 1px solid var(--mc-line);
+        border-radius: 999px;
+        color: #aeb9b0;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .ms-contact-alert {
+        display: flex;
+        gap: 11px;
+        margin: 0 0 22px;
         padding: 14px 16px;
-        border-radius: 14px;
-        font-size: 11px;
+        border: 1px solid transparent;
+        border-radius: 13px;
+        font-size: 12px;
         line-height: 1.65;
     }
 
-    .contact-alert-success {
-        border: 1px solid rgba(34, 197, 94, .25);
-        background: rgba(34, 197, 94, .08);
-        color: #8de8a8;
+    .ms-contact-alert-success {
+        border-color: rgba(92, 190, 119, .28);
+        background: rgba(55, 142, 79, .12);
+        color: #b7e9c2;
     }
 
-    .contact-alert-error {
-        border: 1px solid rgba(239, 68, 68, .25);
-        background: rgba(239, 68, 68, .08);
-        color: #ff9e9e;
+    .ms-contact-alert-error {
+        border-color: rgba(239, 100, 100, .25);
+        background: rgba(170, 52, 52, .11);
+        color: #ffb6b6;
     }
 
-    .contact-button {
+    .ms-contact-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 19px 16px;
+    }
+
+    .ms-contact-field-full {
+        grid-column: 1 / -1;
+    }
+
+    .ms-contact-field label {
+        display: block;
+        margin: 0 0 9px;
+        color: #dce5dd;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .015em;
+    }
+
+    .ms-contact-field label span {
+        color: #829087;
+        font-weight: 500;
+    }
+
+    .ms-contact-input,
+    .ms-contact-textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid rgba(221, 239, 225, .12);
+        border-radius: 13px;
+        outline: none;
+        background: rgba(4, 8, 5, .42);
+        color: #f4f7f3;
+        font: inherit;
+        font-size: 13px;
+        transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+
+    .ms-contact-input {
+        min-height: 51px;
+        padding: 0 15px;
+    }
+
+    .ms-contact-textarea {
+        min-height: 180px;
+        padding: 15px;
+        resize: vertical;
+        line-height: 1.7;
+    }
+
+    .ms-contact-input::placeholder,
+    .ms-contact-textarea::placeholder {
+        color: #68756b;
+    }
+
+    .ms-contact-input:focus,
+    .ms-contact-textarea:focus {
+        border-color: rgba(139, 213, 160, .65);
+        background: rgba(9, 17, 11, .8);
+        box-shadow: 0 0 0 4px rgba(104, 190, 128, .10);
+    }
+
+    .ms-contact-input.is-invalid,
+    .ms-contact-textarea.is-invalid {
+        border-color: rgba(255, 112, 112, .72);
+    }
+
+    .ms-contact-error {
+        margin-top: 7px;
+        color: #ff9f9f;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .ms-contact-form-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: 22px;
+    }
+
+    .ms-contact-privacy-note {
+        max-width: 290px;
+        margin: 0;
+        color: #87948a;
+        font-size: 10px;
+        line-height: 1.65;
+    }
+
+    .ms-contact-submit {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-height: 42px;
-        margin-top: 14px;
-        padding: 0 16px;
-        border: 1px solid rgba(122, 108, 255, .28);
-        border-radius: 999px;
-        background: rgba(122, 108, 255, .08);
-        color: #a99fff;
+        gap: 11px;
+        min-height: 49px;
+        padding: 0 21px;
+        border: 1px solid rgba(177, 235, 190, .35);
+        border-radius: 12px;
+        background: linear-gradient(135deg, #9be0aa, #5fb87a);
+        box-shadow: 0 10px 28px rgba(65, 159, 91, .18);
+        color: #07120a;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 850;
+        transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+    }
+
+    .ms-contact-submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 15px 32px rgba(65, 159, 91, .25);
+        filter: brightness(1.04);
+    }
+
+    .ms-contact-submit:active {
+        transform: translateY(0);
+    }
+
+    .ms-contact-submit svg {
+        width: 15px;
+        height: 15px;
+    }
+
+    .ms-contact-aside {
+        display: grid;
+        gap: 16px;
+    }
+
+    .ms-contact-info-card {
+        padding: 23px;
+    }
+
+    .ms-contact-info-card h2 {
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .ms-contact-info-card p {
+        margin: 0;
+        color: var(--mc-muted);
+        font-size: 11px;
+        line-height: 1.8;
+    }
+
+    .ms-contact-email {
+        display: block;
+        margin-top: 15px;
+        color: var(--mc-green);
+        font-size: 12px;
+        font-weight: 700;
+        overflow-wrap: anywhere;
         text-decoration: none;
-        font-size: 10px;
-        font-weight: 900;
-        transition:
-            background .2s ease,
-            border-color .2s ease,
-            transform .2s ease;
     }
 
-    .contact-button:hover {
-        background: rgba(122, 108, 255, .14);
-        border-color: rgba(122, 108, 255, .48);
-        transform: translateY(-1px);
+    .ms-contact-email:hover {
+        color: #b8edc4;
+        text-decoration: underline;
+        text-underline-offset: 4px;
     }
 
-    .legal-link {
-        color: #a99fff;
-        text-decoration: none;
-        border-bottom: 1px solid rgba(169, 159, 255, .35);
-        transition: border-color .2s ease;
+    .ms-contact-divider {
+        height: 1px;
+        margin: 18px 0;
+        background: var(--mc-line);
     }
 
-    .legal-link:hover {
-        border-color: rgba(169, 159, 255, .8);
+    .ms-contact-help-list {
+        display: grid;
+        gap: 13px;
+        margin: 16px 0 0;
+        padding: 0;
+        list-style: none;
     }
 
-    .contact-note {
-        color: #666d74;
+    .ms-contact-help-list li {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        color: #c0cbc2;
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .ms-contact-help-list li::before {
+        flex: 0 0 auto;
+        width: 6px;
+        height: 6px;
+        margin-top: 5px;
+        border-radius: 50%;
+        content: "";
+        background: var(--mc-green);
+        box-shadow: 0 0 0 4px rgba(139, 213, 160, .08);
+    }
+
+    .ms-contact-security {
+        border-color: rgba(139, 213, 160, .16);
+        background: linear-gradient(145deg, rgba(72, 143, 91, .12), rgba(255,255,255,.015)), var(--mc-panel);
+    }
+
+    .ms-contact-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 20px;
+        padding: 18px 21px;
+        border: 1px solid var(--mc-line);
+        border-radius: 16px;
+        color: #8e9b91;
         font-size: 10px;
         line-height: 1.7;
     }
 
-    @media (max-width: 720px) {
-        .legal-page {
-            padding: 62px 0 82px;
+    .ms-contact-bottom a {
+        color: #b4e5bf;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .ms-contact-bottom a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    @media (max-width: 850px) {
+        .ms-contact-hero {
+            display: block;
         }
 
-        .legal-shell {
-            width: min(100% - 30px, 1040px);
+        .ms-contact-status {
+            margin-top: 22px;
         }
 
-        .legal-grid,
-        .contact-form-grid {
+        .ms-contact-layout {
             grid-template-columns: 1fr;
         }
 
-        .legal-card,
-        .contact-form-card {
-            padding: 19px;
+        .ms-contact-aside {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
-        .contact-field-full {
+        .ms-contact-security {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .ms-contact {
+            padding: 48px 0 68px;
+        }
+
+        .ms-contact-shell {
+            width: min(100% - 28px, 1120px);
+        }
+
+        .ms-contact-title {
+            font-size: clamp(42px, 13vw, 60px);
+        }
+
+        .ms-contact-lead {
+            font-size: 13px;
+        }
+
+        .ms-contact-form-panel {
+            padding: 21px 17px;
+            border-radius: 19px;
+        }
+
+        .ms-contact-form-heading {
+            display: block;
+        }
+
+        .ms-contact-required {
+            display: inline-flex;
+            margin-top: 14px;
+        }
+
+        .ms-contact-form-grid,
+        .ms-contact-aside {
+            grid-template-columns: 1fr;
+        }
+
+        .ms-contact-field-full,
+        .ms-contact-security {
             grid-column: auto;
+        }
+
+        .ms-contact-form-footer,
+        .ms-contact-bottom {
+            align-items: stretch;
+            flex-direction: column;
+        }
+
+        .ms-contact-submit {
+            width: 100%;
+        }
+
+        .ms-contact-bottom a {
+            white-space: normal;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .ms-contact *,
+        .ms-contact *::before,
+        .ms-contact *::after {
+            scroll-behavior: auto !important;
+            transition-duration: .01ms !important;
+            animation-duration: .01ms !important;
+            animation-iteration-count: 1 !important;
         }
     }
 </style>
 @endpush
 
 @section('content')
-<section class="legal-page">
-    <div class="legal-shell">
-
-        <header class="legal-hero">
-            <span class="legal-kicker">
-                Mashal Studio
-            </span>
-
-            <h1 class="legal-title">
-                {{ __('Neem') }} <span>{{ __('contact op.') }}</span>
-            </h1>
-
-            <p class="legal-intro">
-                {{ __('Heb je een vraag over je account, privacy, beveiliging of het gebruik van Mashal Studio? Vul het formulier hieronder in. We hebben je bericht dan direct binnen en nemen zo snel mogelijk contact met je op.') }}
-            </p>
+<main class="ms-contact">
+    <div class="ms-contact-shell">
+        <header class="ms-contact-hero">
+            <div>
+                <span class="ms-contact-eyebrow">Mashal Studio · Support</span>
+                <h1 class="ms-contact-title">{{ __('We horen') }} <span>{{ __('graag van je.') }}</span></h1>
+                <p class="ms-contact-lead">
+                    {{ __('Een vraag, idee of iets dat niet helemaal werkt? Stuur ons een bericht. We helpen je graag verder met je account, je privacy of alles rondom Mashal Studio.') }}
+                </p>
+            </div>
+            <div class="ms-contact-status">{{ __('Ondersteuning voor Mashal Studio') }}</div>
         </header>
 
-        <section class="contact-form-card">
-            <h2>{{ __('Stuur ons een bericht') }}</h2>
-
-            <p class="contact-form-intro">
-                {{ __('Vul je gegevens en toelichting in. Na het verzenden ontvang je automatisch een bevestiging op het opgegeven e-mailadres.') }}
-            </p>
-
-            @if (request()->query('session_expired') === '1')
-                <div class="contact-alert contact-alert-error" role="alert">
-                    {{ __('Je sessie was verlopen. Het bericht is niet verzonden. Vul het formulier opnieuw in en probeer het nog een keer.') }}
+        <div class="ms-contact-layout">
+            <section class="ms-contact-form-panel" aria-labelledby="ms-contact-form-title">
+                <div class="ms-contact-form-heading">
+                    <div>
+                        <h2 id="ms-contact-form-title">{{ __('Stuur ons een bericht') }}</h2>
+                        <p>{{ __('Vertel ons kort waar je hulp bij nodig hebt. We sturen een ontvangstbevestiging naar je e-mailadres.') }}</p>
+                    </div>
+                    <span class="ms-contact-required">{{ __('Alle velden zijn verplicht') }}</span>
                 </div>
-            @endif
 
-            @if (session('success'))
-                <div class="contact-alert contact-alert-success">
-                    {{ session('success') }}
-                </div>
-            @endif
+                @if (request()->query('session_expired') === '1')
+                    <div class="ms-contact-alert ms-contact-alert-error" role="alert">
+                        {{ __('Je sessie was verlopen. Het bericht is niet verzonden. Vul het formulier opnieuw in en probeer het nog een keer.') }}
+                    </div>
+                @endif
 
-            @if (session('error'))
-                <div class="contact-alert contact-alert-error">
-                    {{ session('error') }}
-                </div>
-            @endif
+                @if (session('success'))
+                    <div class="ms-contact-alert ms-contact-alert-success" role="status" aria-live="polite">
+                        {{ session('success') }}
+                    </div>
+                @endif
 
-            @if ($errors->any())
-                <div class="contact-alert contact-alert-error">
-                    {{ __('Controleer de ingevulde gegevens en probeer het opnieuw.') }}
-                </div>
-            @endif
+                @if (session('error'))
+                    <div class="ms-contact-alert ms-contact-alert-error" role="alert">
+                        {{ session('error') }}
+                    </div>
+                @endif
 
-            <form
-                method="POST"
-                action="{{ route('contact.send') }}"
-                novalidate
-            >
-                @csrf
+                @if ($errors->any())
+                    <div class="ms-contact-alert ms-contact-alert-error" role="alert">
+                        {{ __('Controleer de ingevulde gegevens en probeer het opnieuw.') }}
+                    </div>
+                @endif
 
-                <div class="contact-form-grid">
+                <form method="POST" action="{{ route('contact.send') }}">
+                    @csrf
+                    <div class="ms-contact-form-grid">
+                        <div class="ms-contact-field">
+                            <label for="first_name">{{ __('Voornaam') }}</label>
+                            <input
+                                class="ms-contact-input @error('first_name') is-invalid @enderror"
+                                id="first_name"
+                                type="text"
+                                name="first_name"
+                                value="{{ old('first_name', auth()->user()?->first_name ?? auth()->user()?->name) }}"
+                                maxlength="100"
+                                autocomplete="given-name"
+                                placeholder="{{ __('Je voornaam') }}"
+                                required
+                                @error('first_name') aria-invalid="true" aria-describedby="first_name_error" @enderror
+                            >
+                            @error('first_name')
+                                <div class="ms-contact-error" id="first_name_error">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                    <div class="contact-field">
-                        <label
-                            class="contact-label"
-                            for="first_name"
-                        >
-                            {{ __('Voornaam') }}
-                        </label>
+                        <div class="ms-contact-field">
+                            <label for="last_name">{{ __('Achternaam') }}</label>
+                            <input
+                                class="ms-contact-input @error('last_name') is-invalid @enderror"
+                                id="last_name"
+                                type="text"
+                                name="last_name"
+                                value="{{ old('last_name', auth()->user()?->last_name) }}"
+                                maxlength="100"
+                                autocomplete="family-name"
+                                placeholder="{{ __('Je achternaam') }}"
+                                required
+                                @error('last_name') aria-invalid="true" aria-describedby="last_name_error" @enderror
+                            >
+                            @error('last_name')
+                                <div class="ms-contact-error" id="last_name_error">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                        <input
-                            class="contact-input @error('first_name') is-invalid @enderror"
-                            id="first_name"
-                            type="text"
-                            name="first_name"
-                            value="{{ old('first_name', auth()->user()?->first_name ?? auth()->user()?->name) }}"
-                            maxlength="100"
-                            autocomplete="given-name"
-                            placeholder="{{ __('Je voornaam') }}"
-                            required
-                        >
+                        <div class="ms-contact-field ms-contact-field-full">
+                            <label for="email">{{ __('E-mailadres') }}</label>
+                            <input
+                                class="ms-contact-input @error('email') is-invalid @enderror"
+                                id="email"
+                                type="email"
+                                name="email"
+                                value="{{ old('email', auth()->user()?->email) }}"
+                                maxlength="255"
+                                autocomplete="email"
+                                placeholder="jij@example.com"
+                                required
+                                @error('email') aria-invalid="true" aria-describedby="email_error" @enderror
+                            >
+                            @error('email')
+                                <div class="ms-contact-error" id="email_error">{{ $message }}</div>
+                            @enderror
+                        </div>
 
-                        @error('first_name')
-                            <div class="contact-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
+                        <div class="ms-contact-field ms-contact-field-full">
+                            <label for="message">{{ __('Waar kunnen we je mee helpen?') }}</label>
+                            <textarea
+                                class="ms-contact-textarea @error('message') is-invalid @enderror"
+                                id="message"
+                                name="message"
+                                minlength="10"
+                                maxlength="5000"
+                                placeholder="{{ __('Omschrijf je vraag of probleem zo duidelijk mogelijk...') }}"
+                                required
+                                @error('message') aria-invalid="true" aria-describedby="message_error" @enderror
+                            >{{ old('message') }}</textarea>
+                            @error('message')
+                                <div class="ms-contact-error" id="message_error">{{ $message }}</div>
+                            @enderror
+                        </div>
                     </div>
 
-                    <div class="contact-field">
-                        <label
-                            class="contact-label"
-                            for="last_name"
-                        >
-                            {{ __('Achternaam') }}
-                        </label>
-
-                        <input
-                            class="contact-input @error('last_name') is-invalid @enderror"
-                            id="last_name"
-                            type="text"
-                            name="last_name"
-                            value="{{ old('last_name', auth()->user()?->last_name) }}"
-                            maxlength="100"
-                            autocomplete="family-name"
-                            placeholder="{{ __('Je achternaam') }}"
-                            required
-                        >
-
-                        @error('last_name')
-                            <div class="contact-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
+                    <div class="ms-contact-form-footer">
+                        <p class="ms-contact-privacy-note">
+                            {{ __('Je gegevens worden alleen gebruikt om je bericht te behandelen. Deel nooit je wachtwoord of verificatiecodes.') }}
+                        </p>
+                        <button class="ms-contact-submit" type="submit">
+                            {{ __('Bericht versturen') }}
+                            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </button>
                     </div>
-
-                    <div class="contact-field contact-field-full">
-                        <label
-                            class="contact-label"
-                            for="email"
-                        >
-                            {{ __('E-mailadres') }}
-                        </label>
-
-                        <input
-                            class="contact-input @error('email') is-invalid @enderror"
-                            id="email"
-                            type="email"
-                            name="email"
-                            value="{{ old('email', auth()->user()?->email) }}"
-                            maxlength="255"
-                            autocomplete="email"
-                            placeholder="jij@example.com"
-                            required
-                        >
-
-                        @error('email')
-                            <div class="contact-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-
-                    <div class="contact-field contact-field-full">
-                        <label
-                            class="contact-label"
-                            for="message"
-                        >
-                            {{ __('Toelichting') }}
-                        </label>
-
-                        <textarea
-                            class="contact-textarea @error('message') is-invalid @enderror"
-                            id="message"
-                            name="message"
-                            minlength="10"
-                            maxlength="5000"
-                            placeholder="{{ __('Vertel ons waarmee we je kunnen helpen...') }}"
-                            required
-                        >{{ old('message') }}</textarea>
-
-                        @error('message')
-                            <div class="contact-error">
-                                {{ $message }}
-                            </div>
-                        @enderror
-                    </div>
-
-                </div>
-
-                <button
-                    class="contact-submit"
-                    type="submit"
-                >
-                    {{ __('Bericht versturen') }}
-                </button>
-            </form>
-        </section>
-
-        <div class="legal-grid">
-
-            <section class="legal-card">
-                <h2>{{ __('Contact') }}</h2>
-
-                <div class="contact-box">
-                    <strong>{{ __('E-mailadres') }}</strong>
-
-                    <span>
-                        mashalhussain203@gmail.com
-                    </span>
-
-                    <a
-                        class="contact-button"
-                        href="mailto:mashalhussain203@gmail.com"
-                    >
-                        {{ __('E-mail sturen') }}
-                    </a>
-                </div>
+                </form>
             </section>
 
-            <section class="legal-card">
-                <h2>{{ __('Waarmee kunnen we helpen?') }}</h2>
+            <aside class="ms-contact-aside">
+                <section class="ms-contact-info-card">
+                    <h2>{{ __('Liever rechtstreeks mailen?') }}</h2>
+                    <p>{{ __('Je kunt ons ook rechtstreeks bereiken via e-mail. Vermeld bij voorkeur het e-mailadres van je Mashal Studio-account.') }}</p>
+                    <a class="ms-contact-email" href="mailto:mashalhussain203@gmail.com">mashalhussain203@gmail.com</a>
+                </section>
 
-                <ul>
-                    <li>{{ __('problemen met inloggen of toegang tot je account;') }}</li>
-                    <li>{{ __('vragen over TikTok-login of andere inlogmethoden;') }}</li>
-                    <li>{{ __('vragen over passkeys of Authenticator;') }}</li>
-                    <li>{{ __('privacy- en gegevensverzoeken;') }}</li>
-                    <li>{{ __('technische problemen met Mashal Studio;') }}</li>
-                    <li>{{ __('beveiligingsmeldingen;') }}</li>
-                    <li>{{ __('algemene vragen, feedback en suggesties.') }}</li>
-                </ul>
-            </section>
+                <section class="ms-contact-info-card">
+                    <h2>{{ __('Waarmee kunnen we helpen?') }}</h2>
+                    <ul class="ms-contact-help-list">
+                        <li>{{ __('Account, registratie en inloggen') }}</li>
+                        <li>{{ __('TikTok-login, passkeys en beveiliging') }}</li>
+                        <li>{{ __('Technische problemen en foutmeldingen') }}</li>
+                        <li>{{ __('Privacy en persoonsgegevens') }}</li>
+                        <li>{{ __('Feedback, ideeën en suggesties') }}</li>
+                    </ul>
+                </section>
 
+                <section class="ms-contact-info-card ms-contact-security">
+                    <h2>{{ __('Je veiligheid staat voorop') }}</h2>
+                    <p>{{ __('Stuur nooit je wachtwoord, Authenticator-code, recoverycode of andere geheime beveiligingsgegevens mee. Voor privacyverzoeken kun je ook ons') }} <a class="ms-contact-email" href="{{ route('privacy') }}">{{ __('Privacybeleid bekijken') }}</a>.</p>
+                    <div class="ms-contact-divider"></div>
+                    <p>{{ __('We proberen ieder bericht zo snel mogelijk te beoordelen. De reactietijd kan afhangen van de aard van je vraag.') }}</p>
+                </section>
+            </aside>
         </div>
 
-        <section class="legal-card">
-            <h2>{{ __('Account en inloggen') }}</h2>
-
-            <p>
-                {{ __('Heb je problemen met inloggen, het aanmaken van een account of het gebruiken van een externe inlogmethode zoals TikTok? Beschrijf het probleem dan zo duidelijk mogelijk in het formulier.') }}
-            </p>
-
-            <p>
-                {{ __('Deel daarbij nooit je wachtwoord, Authenticator-code, recoverycode of andere geheime beveiligingsgegevens.') }}
-            </p>
-        </section>
-
-        <section class="legal-card">
-            <h2>{{ __('Privacy- en gegevensverzoeken') }}</h2>
-
-            <p>
-                {{ __('Voor vragen over je persoonsgegevens, inzage, correctie, verwijdering van gegevens of andere privacygerelateerde verzoeken kun je het contactformulier gebruiken of e-mailen naar') }}
-                <a
-                    class="legal-link"
-                    href="mailto:mashalhussain203@gmail.com"
-                >
-                    mashalhussain203@gmail.com
-                </a>.
-            </p>
-
-            <p>
-                {{ __('Meer informatie over hoe Mashal Studio persoonsgegevens verwerkt, vind je in ons') }}
-                <a
-                    class="legal-link"
-                    href="{{ route('privacy') }}"
-                >
-                    {{ __('Privacybeleid') }}
-                </a>.
-            </p>
-        </section>
-
-        <section class="legal-card">
-            <h2>{{ __('Beveiligingsmeldingen') }}</h2>
-
-            <p>
-                {{ __('Denk je dat er sprake is van ongeautoriseerde toegang, misbruik, een kwetsbaarheid of een ander beveiligingsprobleem binnen Mashal Studio? Neem dan zo snel mogelijk contact met ons op.') }}
-            </p>
-
-            <p>
-                {{ __('Beschrijf zo duidelijk mogelijk wat je hebt waargenomen. Deel geen wachtwoorden, verificatiecodes, recoverycodes of andere vertrouwelijke inloggegevens.') }}
-            </p>
-        </section>
-
-        <section class="legal-card">
-            <h2>{{ __('Juridische informatie') }}</h2>
-
-            <p>
-                {{ __('Bekijk voor meer informatie ook ons') }}
-                <a
-                    class="legal-link"
-                    href="{{ route('privacy') }}"
-                >
-                    {{ __('Privacybeleid') }}
-                </a>
-                {{ __('en onze') }}
-                <a
-                    class="legal-link"
-                    href="{{ route('terms') }}"
-                >
-                    {{ __('Gebruiksvoorwaarden') }}
-                </a>.
-            </p>
-        </section>
-
-        <section class="legal-card">
-            <h2>{{ __('Reactietijd') }}</h2>
-
-            <p>
-                {{ __('We proberen vragen en verzoeken zo snel mogelijk te beoordelen en te beantwoorden. De reactietijd kan verschillen afhankelijk van het onderwerp, de complexiteit van het verzoek en de beschikbaarheid van ondersteuning.') }}
-            </p>
-
-            <p class="contact-note">
-                {{ __('Na het verzenden van het formulier ontvang je automatisch een bevestigingsmail op het opgegeven e-mailadres.') }}
-            </p>
-        </section>
-
+        <footer class="ms-contact-bottom">
+            <span>{{ __('Door contact op te nemen ga je ermee akkoord dat we je gegevens gebruiken om op je verzoek te reageren.') }}</span>
+            <a href="{{ route('terms') }}">{{ __('Gebruiksvoorwaarden') }} <span aria-hidden="true">↗</span></a>
+        </footer>
     </div>
-</section>
+</main>
 @endsection
