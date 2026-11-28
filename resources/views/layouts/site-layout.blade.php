@@ -7015,690 +7015,282 @@
     </style>
 
 
-    <style id="mashal-studio-mobile-navigation-v3">
-      /* Responsive navigation: desktop first, compact drawer on touch screens */
-      .studio-header.studio-header-expert { z-index: 1600 !important; }
-      .studio-header-expert .expert-menu-toggle {
-        display: none !important;
-        position: relative !important;
-        isolation: isolate !important;
-        width: 50px !important;
-        height: 50px !important;
-        min-width: 50px !important;
-        padding: 0 !important;
-        place-items: center !important;
-        border: 1px solid rgba(106,240,189,.34) !important;
-        border-radius: 16px !important;
-        color: #eafff4 !important;
-        background:
-          radial-gradient(circle at 50% 0%,rgba(106,240,189,.19),transparent 68%),
-          linear-gradient(145deg,#14251d,#0a120e) !important;
-        box-shadow: 0 8px 26px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.09), 0 0 0 3px rgba(54,211,154,.045) !important;
-        cursor: pointer !important;
-        -webkit-tap-highlight-color: transparent;
-        transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+    <style id="mashal-navbar">
+      /* Mashal Studio navbar + drawer. Bespoke, dependency-free, forest-green. */
+      :root {
+        --msn-ink: #07140d;
+        --msn-forest: #0d2418;
+        --msn-forest-2: #12301f;
+        --msn-line: rgba(173, 235, 197, .14);
+        --msn-text: #e9f6ee;
+        --msn-muted: #8fb09d;
+        --msn-green: #3fbf79;
+        --msn-green-bright: #7be3a8;
+        --msn-green-deep: #14683d;
+        --msn-strip-h: 34px;
+        --msn-bar-h: 72px;
+        --msn-ease: cubic-bezier(.22, .8, .24, 1);
       }
-      .studio-header-expert .expert-menu-toggle:hover,
-      .studio-header-expert .expert-menu-toggle:focus-visible {
-        border-color: rgba(106,240,189,.75) !important;
-        box-shadow: 0 10px 30px rgba(0,0,0,.38), 0 0 0 5px rgba(54,211,154,.10) !important;
-      }
-      .studio-header-expert .expert-menu-toggle:active { transform: scale(.94) !important; }
-      .studio-header-expert .expert-menu-toggle .studio-menu-lines {
-        width: 21px !important; height: 17px !important;
-        display: flex !important; flex-direction: column !important;
-        align-items: flex-start !important; justify-content: space-between !important;
-        position: relative !important; z-index: 2 !important;
-      }
-      .studio-header-expert .expert-menu-toggle .studio-menu-line {
-        display: block !important; height: 2px !important; border-radius: 20px !important;
-        background: #c9ffe0 !important; box-shadow: 0 0 9px rgba(106,240,189,.35) !important;
-        transition: width .22s ease, transform .28s ease, opacity .18s ease !important;
-      }
-      .studio-header-expert .expert-menu-toggle .studio-menu-line:nth-child(1) { width: 21px !important; }
-      .studio-header-expert .expert-menu-toggle .studio-menu-line:nth-child(2) { width: 14px !important; }
-      .studio-header-expert .expert-menu-toggle .studio-menu-line:nth-child(3) { width: 18px !important; }
-      .studio-header-expert .expert-menu-toggle:hover .studio-menu-line:nth-child(2) { width: 21px !important; }
-      .studio-header-expert .expert-menu-toggle[aria-expanded="true"] .studio-menu-line:nth-child(1) { transform: translateY(7.5px) rotate(45deg) !important; }
-      .studio-header-expert .expert-menu-toggle[aria-expanded="true"] .studio-menu-line:nth-child(2) { opacity: 0 !important; width: 0 !important; }
-      .studio-header-expert .expert-menu-toggle[aria-expanded="true"] .studio-menu-line:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg) !important; width: 21px !important; }
 
-      #studioMobileOverlay.expert-mobile-overlay {
-        position: fixed !important; inset: 0 !important; z-index: 1700 !important;
-        display: block !important; background: rgba(1,8,5,.72) !important;
-        -webkit-backdrop-filter: blur(9px) !important; backdrop-filter: blur(9px) !important;
-        opacity: 0 !important; visibility: hidden !important; pointer-events: none !important;
-        transition: opacity .28s ease, visibility .28s ease !important;
+      #studioHeader.msn-header {
+        position: sticky; top: 0; z-index: 1800;
+        width: 100%; margin: 0; padding: 0;
+        color: var(--msn-text);
+        background: var(--msn-forest);
+        border: 0; border-bottom: 1px solid var(--msn-line);
+        box-shadow: 0 10px 30px rgba(2, 12, 6, .28);
+        transition: box-shadow .25s ease, background .25s ease;
       }
-      #studioMobileOverlay.expert-mobile-overlay.is-open {
-        opacity: 1 !important; visibility: visible !important; pointer-events: auto !important;
-      }
-      #studioMobileDrawer.expert-mobile-drawer {
-        position: fixed !important; inset: 0 0 0 auto !important; z-index: 1800 !important;
-        display: flex !important; flex-direction: column !important;
-        width: min(430px, 91vw) !important; max-width: 100% !important;
-        min-height: 100dvh !important; max-height: 100dvh !important;
-        padding: max(22px,env(safe-area-inset-top)) 22px max(22px,env(safe-area-inset-bottom)) !important;
-        overflow-x: hidden !important; overflow-y: auto !important;
-        overscroll-behavior: contain !important; -webkit-overflow-scrolling: touch !important;
-        border: 1px solid rgba(106,240,189,.16) !important; border-right: 0 !important;
-        border-radius: 26px 0 0 26px !important;
-        background:
-          radial-gradient(ellipse at 100% 0%,rgba(54,211,154,.16),transparent 42%),
-          linear-gradient(160deg,#101d16 0%,#09110d 48%,#070b09 100%) !important;
-        box-shadow: -30px 0 90px rgba(0,0,0,.55), inset 1px 0 0 rgba(255,255,255,.035) !important;
-        transform: translate3d(105%,0,0) !important;
-        opacity: 1 !important; visibility: hidden !important; pointer-events: none !important;
-        transition: transform .42s cubic-bezier(.2,.8,.2,1), visibility .42s ease !important;
-      }
-      #studioMobileDrawer.expert-mobile-drawer.is-open {
-        transform: translate3d(0,0,0) !important;
-        visibility: visible !important; pointer-events: auto !important;
-      }
-      #studioMobileDrawer .expert-mobile-head {
-        min-height: 68px !important; padding-bottom: 18px !important;
-        border-bottom: 1px solid rgba(210,255,229,.10) !important;
-      }
-      #studioMobileDrawer .expert-mobile-close {
-        width: 44px !important; height: 44px !important; border-radius: 14px !important;
-        border: 1px solid rgba(106,240,189,.20) !important;
-        color: #dffff0 !important; background: rgba(255,255,255,.045) !important;
-        font-size: 25px !important; cursor: pointer !important;
-      }
-      #studioMobileDrawer .expert-mobile-language,
-      #studioMobileDrawer .expert-mobile-user {
-        border: 1px solid rgba(210,255,229,.09) !important;
-        border-radius: 17px !important; background: rgba(255,255,255,.035) !important;
-        padding: 14px !important; margin-top: 16px !important;
-      }
-      #studioMobileDrawer .expert-mobile-upload {
-        min-height: 70px !important; margin: 16px 0 !important;
-        border: 1px solid rgba(106,240,189,.28) !important; border-radius: 18px !important;
-        background: linear-gradient(110deg,rgba(54,211,154,.18),rgba(54,211,154,.055)) !important;
-        box-shadow: inset 0 1px 0 rgba(255,255,255,.05) !important;
-      }
-      #studioMobileDrawer .expert-mobile-link {
-        min-height: 58px !important; margin: 5px 0 !important; padding: 0 15px !important;
-        border: 1px solid transparent !important; border-radius: 15px !important;
-        color: #dcebe2 !important; background: rgba(255,255,255,.025) !important;
-        transition: background .2s ease,border-color .2s ease,transform .2s ease !important;
-      }
-      #studioMobileDrawer .expert-mobile-link:hover,
-      #studioMobileDrawer .expert-mobile-link:focus-visible {
-        border-color: rgba(106,240,189,.20) !important;
-        background: rgba(54,211,154,.09) !important; transform: translateX(-2px) !important;
-      }
-      #studioMobileDrawer .expert-mobile-link.active,
-      #studioMobileDrawer .expert-mobile-link[aria-current="page"] {
-        border-color: rgba(106,240,189,.25) !important;
-        color: #a9f6ca !important; background: rgba(54,211,154,.12) !important;
-      }
-      body.studio-menu-open { overflow: hidden !important; }
+      #studioHeader.msn-header::before,
+      #studioHeader.msn-header::after { content: none; display: none; }
+      #studioHeader.msn-header.is-scrolled { background: rgba(10, 29, 19, .96); box-shadow: 0 14px 36px rgba(2, 12, 6, .4); }
+      #studioHeader.msn-header.is-scrolled .msn-strip { max-height: 0; opacity: 0; border-color: transparent; }
 
-      @media (max-width: 1120px) {
-        .studio-header-expert .expert-nav-center,
-        .studio-header-expert .expert-new-project { display: none !important; }
-        .studio-header-expert .expert-menu-toggle { display: grid !important; }
-        .studio-header-expert .expert-nav {
-          grid-template-columns: minmax(0,1fr) auto !important;
-          gap: 12px !important;
-        }
+      .msn-header *, .msn-drawer * { box-sizing: border-box; }
+      :where(.msn-header, .msn-drawer) a { color: inherit; text-decoration: none; }
+      :where(.msn-header, .msn-drawer) button { font: inherit; color: inherit; cursor: pointer; }
+      .msn-header ul { list-style: none; margin: 0; padding: 0; }
+      .msn-header :focus-visible, .msn-drawer :focus-visible { outline: 2px solid var(--msn-green-bright); outline-offset: 2px; }
+
+      .msn-wrap {
+        width: min(100% - 48px, 1440px); margin-inline: auto;
+        padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+      }
+
+      /* Top strip */
+      .msn-strip {
+        max-height: var(--msn-strip-h); overflow: hidden;
+        background: var(--msn-ink); border-bottom: 1px solid var(--msn-line);
+        transition: max-height .25s ease, opacity .2s ease;
+      }
+      .msn-strip-inner { min-height: var(--msn-strip-h); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .msn-strip-text { margin: 0; display: inline-flex; align-items: center; gap: 9px; color: var(--msn-muted); font-size: 11.5px; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .msn-strip-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--msn-green); box-shadow: 0 0 0 3px rgba(63, 191, 121, .18); flex: none; }
+      .msn-strip-tools { display: flex; align-items: center; }
+
+      /* Language switcher (shared partial), restyled in place */
+      .msn-header .expert-language-switcher,
+      .msn-drawer .expert-language-switcher {
+        display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--msn-line);
+        border-radius: 999px; background: rgba(255, 255, 255, .04);
+      }
+      .msn-header .expert-language-button,
+      .msn-drawer .expert-language-button {
+        min-width: 40px; height: 26px; padding: 0 11px; border: 0; border-radius: 999px;
+        background: transparent; color: var(--msn-muted); font-size: 11px; font-weight: 700;
+      }
+      .msn-header .expert-language-button:hover,
+      .msn-drawer .expert-language-button:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+      .msn-header .expert-language-button[aria-pressed="true"],
+      .msn-drawer .expert-language-button[aria-pressed="true"] { color: var(--msn-ink); background: var(--msn-green-bright); border: 0; }
+
+      /* Main bar */
+      .msn-bar { min-height: var(--msn-bar-h); display: flex; align-items: center; gap: 28px; }
+
+      .msn-brand { display: inline-flex; align-items: center; gap: 12px; flex: none; min-width: 0; }
+      .msn-brand-mark {
+        width: 40px; height: 40px; display: grid; place-items: center; border-radius: 12px; flex: none;
+        color: var(--msn-ink); font-weight: 900; font-size: 19px; letter-spacing: -.04em;
+        background: linear-gradient(145deg, #b7f0cd, var(--msn-green));
+        box-shadow: inset 0 -3px 0 rgba(7, 20, 13, .14), 0 6px 16px rgba(63, 191, 121, .22);
+      }
+      .msn-brand-copy { display: flex; flex-direction: column; line-height: 1.1; min-width: 0; }
+      .msn-brand-copy strong { color: #fff; font-size: 16px; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
+      .msn-brand-copy small { margin-top: 4px; color: var(--msn-muted); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+
+      .msn-nav { flex: 1 1 auto; min-width: 0; }
+      .msn-nav-list { display: flex; align-items: center; justify-content: center; flex-wrap: nowrap; gap: 2px; }
+      .msn-nav-link {
+        position: relative; display: inline-flex; align-items: center; gap: 7px; height: 40px; padding: 0 12px;
+        border-radius: 10px; color: #bcd5c6; font-size: 13px; font-weight: 600; white-space: nowrap;
+        transition: color .18s ease, background .18s ease;
+      }
+      .msn-nav-link::after {
+        content: ""; position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; border-radius: 2px;
+        background: var(--msn-green-bright); transform: scaleX(0); transform-origin: left; transition: transform .25s var(--msn-ease);
+      }
+      .msn-nav-link:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+      .msn-nav-link:hover::after, .msn-nav-link[aria-current="page"]::after { transform: scaleX(1); }
+      .msn-nav-link[aria-current="page"] { color: #fff; }
+      .msn-badge { min-width: 20px; padding: 2px 6px; border-radius: 99px; background: var(--msn-green); color: var(--msn-ink); font-size: 10px; font-weight: 800; text-align: center; }
+
+      .msn-actions { display: flex; align-items: center; gap: 8px; margin-inline-start: auto; flex: none; }
+      .msn-nav + .msn-actions { margin-inline-start: 0; }
+
+      .msn-icon-btn, .msn-burger, .msn-close {
+        width: 42px; height: 42px; display: inline-grid; place-items: center; padding: 0;
+        border: 1px solid var(--msn-line); border-radius: 12px; background: rgba(255, 255, 255, .04); color: var(--msn-text);
+        transition: background .18s ease, border-color .18s ease;
+      }
+      .msn-icon-btn:hover, .msn-burger:hover, .msn-close:hover,
+      .msn-icon-btn[aria-expanded="true"] { background: rgba(123, 227, 168, .12); border-color: rgba(123, 227, 168, .4); }
+
+      .msn-upload, .msn-btn {
+        display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 42px; padding: 0 16px;
+        border-radius: 12px; border: 1px solid transparent; font-size: 13px; font-weight: 700; white-space: nowrap;
+        transition: background .18s ease, border-color .18s ease, transform .18s ease;
+      }
+      .msn-upload, .msn-btn-solid { background: var(--msn-green-bright); color: var(--msn-ink); }
+      .msn-upload:hover, .msn-btn-solid:hover { background: #a1f0c3; transform: translateY(-1px); }
+      .msn-btn-ghost { border-color: var(--msn-line); color: var(--msn-text); background: transparent; }
+      .msn-btn-ghost:hover { background: rgba(255, 255, 255, .07); }
+
+      /* Account */
+      .msn-account { position: relative; }
+      .msn-account-trigger {
+        display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 12px 0 5px;
+        border: 1px solid var(--msn-line); border-radius: 999px; background: rgba(255, 255, 255, .04);
+        transition: background .18s ease, border-color .18s ease;
+      }
+      .msn-account-trigger:hover, .msn-account-trigger[aria-expanded="true"] { background: rgba(123, 227, 168, .1); border-color: rgba(123, 227, 168, .4); }
+      .msn-account-trigger[aria-expanded="true"] .msn-chevron { transform: rotate(180deg); }
+      .msn-chevron { color: var(--msn-muted); transition: transform .2s ease; }
+      .msn-avatar {
+        width: 32px; height: 32px; display: grid; place-items: center; overflow: hidden; flex: none; border-radius: 50%;
+        background: var(--msn-green); color: var(--msn-ink); font-size: 12px; font-weight: 800;
+      }
+      .msn-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .msn-avatar-lg { width: 44px; height: 44px; font-size: 15px; }
+      .msn-account-copy { display: flex; flex-direction: column; line-height: 1.15; text-align: start; max-width: 130px; }
+      .msn-account-copy strong { font-size: 12px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .msn-account-copy small { margin-top: 2px; color: var(--msn-muted); font-size: 10px; }
+
+      .msn-account-menu {
+        position: absolute; top: calc(100% + 12px); inset-inline-end: 0; width: 320px; max-width: calc(100vw - 32px);
+        padding: 8px; border: 1px solid var(--msn-line); border-radius: 18px; background: var(--msn-forest-2);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, .5);
+        opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.98); transform-origin: top right; pointer-events: none;
+        transition: opacity .18s ease, transform .2s var(--msn-ease), visibility 0s linear .2s;
+      }
+      .msn-account-menu.is-open { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+      .msn-account-head, .msn-drawer-user { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 12px; background: rgba(255, 255, 255, .04); }
+      .msn-account-id { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+      .msn-account-id strong { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .msn-account-id small { color: var(--msn-muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+      .msn-menu-group { padding: 8px 0 2px; }
+      .msn-menu-label { margin: 0; padding: 6px 12px; color: var(--msn-muted); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+      .msn-menu-item { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 12px; border-radius: 10px; transition: background .15s ease; }
+      .msn-menu-item:hover { background: rgba(123, 227, 168, .1); }
+      .msn-menu-item span { display: flex; flex-direction: column; line-height: 1.25; }
+      .msn-menu-item strong { font-size: 13px; font-weight: 650; }
+      .msn-menu-item small { color: var(--msn-muted); font-size: 11px; }
+      .msn-menu-item em { color: var(--msn-green-bright); font-style: normal; font-size: 13px; }
+      .msn-menu-foot { margin: 6px 0 0; padding: 8px 0 0; border-top: 1px solid var(--msn-line); }
+      .msn-logout {
+        width: 100%; display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 14px;
+        border: 1px solid rgba(255, 138, 138, .22); border-radius: 12px; background: rgba(255, 110, 110, .06); color: #ffb4b4;
+        font-size: 13px; font-weight: 700; transition: background .15s ease;
+      }
+      .msn-logout:hover { background: rgba(255, 110, 110, .14); }
+
+      /* Burger */
+      .msn-burger { display: none; }
+      .msn-burger-lines { position: relative; width: 20px; height: 14px; display: block; }
+      .msn-burger-lines i { position: absolute; left: 0; width: 100%; height: 2px; border-radius: 2px; background: var(--msn-green-bright); transition: transform .28s var(--msn-ease), opacity .2s ease, width .2s ease; }
+      .msn-burger-lines i:nth-child(1) { top: 0; }
+      .msn-burger-lines i:nth-child(2) { top: 6px; width: 70%; }
+      .msn-burger-lines i:nth-child(3) { top: 12px; }
+      .msn-burger[aria-expanded="true"] i:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+      .msn-burger[aria-expanded="true"] i:nth-child(2) { opacity: 0; }
+      .msn-burger[aria-expanded="true"] i:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+      /* Drawer */
+      .msn-overlay {
+        position: fixed; inset: 0; z-index: 1900; background: rgba(3, 12, 7, .62);
+        -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+        opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s;
+      }
+      .msn-overlay.is-open { opacity: 1; visibility: visible; transition-delay: 0s; }
+      .msn-drawer {
+        position: fixed; top: 0; bottom: 0; inset-inline-end: 0; z-index: 2000;
+        width: min(400px, 92vw); height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+        color: var(--msn-text); background: var(--msn-forest); border-inline-start: 1px solid var(--msn-line);
+        box-shadow: -24px 0 60px rgba(0, 0, 0, .45);
+        transform: translateX(105%); visibility: hidden;
+        transition: transform .38s var(--msn-ease), visibility 0s linear .38s;
+      }
+      [dir="rtl"] .msn-drawer { transform: translateX(-105%); }
+      .msn-drawer.is-open { transform: none; visibility: visible; transition-delay: 0s; }
+      .msn-drawer-head {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; flex: none;
+        padding: calc(16px + env(safe-area-inset-top)) calc(20px + env(safe-area-inset-right)) 16px calc(20px + env(safe-area-inset-left));
+        border-bottom: 1px solid var(--msn-line);
+      }
+      .msn-drawer-body {
+        flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+        padding: 18px calc(20px + env(safe-area-inset-right)) 18px calc(20px + env(safe-area-inset-left));
+        display: flex; flex-direction: column; gap: 14px;
+      }
+      .msn-drawer-lang { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--msn-line); border-radius: 14px; }
+      .msn-drawer-lang strong { color: var(--msn-muted); font-size: 12px; font-weight: 600; }
+      .msn-drawer-cta {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border-radius: 14px;
+        background: var(--msn-green-bright); color: var(--msn-ink);
+      }
+      .msn-drawer-cta span:first-child { display: flex; flex-direction: column; line-height: 1.25; }
+      .msn-drawer-cta strong { font-size: 14px; font-weight: 800; }
+      .msn-drawer-cta small { font-size: 11px; opacity: .72; }
+      .msn-drawer-cta span:last-child { font-size: 22px; font-weight: 700; }
+      .msn-drawer-nav { display: flex; flex-direction: column; gap: 2px; }
+      .msn-drawer-nav .msn-menu-label { padding-top: 14px; }
+      .msn-drawer-nav .msn-menu-label:first-child { padding-top: 2px; }
+      .msn-drawer-link {
+        display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 14px;
+        border-radius: 12px; border: 1px solid transparent; transition: background .15s ease, border-color .15s ease;
+      }
+      .msn-drawer-link span { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+      .msn-drawer-link strong { font-size: 15px; font-weight: 650; }
+      .msn-drawer-link small { color: var(--msn-muted); font-size: 11.5px; }
+      .msn-drawer-link i { color: var(--msn-muted); font-style: normal; transition: transform .2s ease, color .2s ease; }
+      .msn-drawer-link:hover, .msn-drawer-link[aria-current="page"] { background: rgba(123, 227, 168, .09); border-color: rgba(123, 227, 168, .22); }
+      .msn-drawer-link[aria-current="page"] { box-shadow: inset 3px 0 0 var(--msn-green-bright); }
+      .msn-drawer-link:hover i { color: var(--msn-green-bright); transform: translateX(3px); }
+      .msn-drawer-foot {
+        flex: none; display: flex; flex-direction: column; gap: 10px;
+        padding: 14px calc(20px + env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom)) calc(20px + env(safe-area-inset-left));
+        border-top: 1px solid var(--msn-line); background: var(--msn-ink);
+      }
+      .msn-drawer-foot form { margin: 0; }
+      .msn-drawer-foot .msn-btn { width: 100%; height: 48px; }
+
+      /* Responsive */
+      @media (max-width: 1520px) {
+        .msn-account-copy { display: none; }
+        .msn-account-trigger { padding: 0 10px 0 5px; }
+        .msn-upload-label { display: none; }
+        .msn-upload { width: 42px; padding: 0; }
+      }
+      @media (max-width: 1240px) {
+        .msn-bar { gap: 16px; }
+        .msn-nav-link { padding: 0 9px; font-size: 12.5px; }
+        .msn-brand-copy small { display: none; }
+      }
+      @media (max-width: 1100px) {
+        .msn-nav, .msn-desktop-only { display: none !important; }
+        .msn-burger { display: inline-grid; }
+        .msn-nav + .msn-actions, .msn-actions { margin-inline-start: auto; }
+        .msn-bar { min-height: 64px; }
+        .msn-brand-copy small { display: block; }
       }
       @media (max-width: 760px) {
-        .studio-header-expert .studio-shell { width: calc(100% - 28px) !important; }
-        .studio-header-expert .expert-nav { min-height: 66px !important; }
-        .studio-header-expert .expert-nav-left { min-width: 0 !important; gap: 10px !important; }
-        .studio-header-expert .expert-brand-mark { width: 42px !important; height: 42px !important; }
-        .studio-header-expert .expert-menu-toggle { width: 48px !important; height: 48px !important; }
-        #studioMobileDrawer.expert-mobile-drawer { width: min(410px, 94vw) !important; }
+        .msn-strip-tools { display: none; }
+        .msn-strip-inner { justify-content: center; }
+        .msn-wrap { width: calc(100% - 28px); }
+        .msn-upload { display: none; }
       }
       @media (max-width: 420px) {
-        .studio-header-expert .studio-shell { width: calc(100% - 22px) !important; }
-        .studio-header-expert .expert-brand-copy small { display: none !important; }
-        #studioMobileDrawer.expert-mobile-drawer {
-          width: 100vw !important; border-radius: 0 !important;
-          padding-inline: 18px !important;
-        }
+        .msn-brand-copy small { display: none; }
+        .msn-drawer { width: 100vw; border-inline-start: 0; }
+      }
+      @media (max-height: 520px) and (orientation: landscape) {
+        .msn-strip { display: none; }
       }
       @media (prefers-reduced-motion: reduce) {
-        #studioMobileDrawer.expert-mobile-drawer,
-        #studioMobileOverlay.expert-mobile-overlay,
-        .studio-header-expert .expert-menu-toggle,
-        .studio-header-expert .expert-menu-toggle * { transition: none !important; }
+        .msn-header *, .msn-drawer, .msn-overlay { transition-duration: .01ms !important; transition-delay: 0s !important; }
       }
+      body.msn-lock { overflow: hidden; }
     </style>
 
-
-    <style id="mashal-navigation-final-override">
-      /* Final high-specificity override: force the real Blade controls to use the new responsive treatment. */
-      @media screen and (max-width: 1280px) {
-        #studioHeader #studioMenuToggle {
-          display: grid !important;
-          visibility: visible !important;
-          opacity: 1 !important;
-          position: relative !important;
-          z-index: 5 !important;
-          flex: 0 0 50px !important;
-          width: 50px !important;
-          height: 50px !important;
-          margin-inline-start: auto !important;
-          place-items: center !important;
-          border: 1px solid rgba(106,240,189,.48) !important;
-          border-radius: 15px !important;
-          background: linear-gradient(145deg,#193c2b,#0b1710) !important;
-          box-shadow: 0 0 0 4px rgba(54,211,154,.07),0 12px 28px rgba(0,0,0,.32) !important;
-        }
-        #studioHeader .expert-nav-center,
-        #studioHeader .expert-new-project { display: none !important; }
-        #studioHeader .expert-nav {
-          display: flex !important;
-          justify-content: space-between !important;
-          align-items: center !important;
-          min-height: 68px !important;
-        }
-      }
-      @media screen and (min-width: 1281px) {
-        #studioHeader #studioMenuToggle { display: none !important; }
-      }
-      #studioHeader #studioMenuToggle .studio-menu-lines {
-        display: flex !important; width: 22px !important; height: 18px !important;
-        flex-direction: column !important; justify-content: space-between !important;
-        align-items: flex-start !important; position: relative !important; z-index: 2 !important;
-      }
-      #studioHeader #studioMenuToggle .studio-menu-line {
-        display: block !important; height: 2px !important; border-radius: 10px !important;
-        background: #baffd5 !important; box-shadow: 0 0 8px rgba(106,240,189,.4) !important;
-      }
-      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(1) { width: 22px !important; }
-      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(2) { width: 14px !important; }
-      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(3) { width: 19px !important; }
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(1) { transform: translateY(8px) rotate(45deg) !important; width: 22px !important; }
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(2) { opacity: 0 !important; }
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg) !important; width: 22px !important; }
-      #studioMobileOverlay { z-index: 1900 !important; }
-      #studioMobileDrawer { z-index: 2000 !important; }
-      #studioMobileDrawer.expert-mobile-drawer {
-        display: flex !important;
-        width: min(440px, 92vw) !important;
-        height: 100dvh !important; max-height: 100dvh !important;
-        padding: max(22px,env(safe-area-inset-top)) 20px max(22px,env(safe-area-inset-bottom)) !important;
-        border-left: 1px solid rgba(106,240,189,.22) !important;
-        border-radius: 25px 0 0 25px !important;
-        background: radial-gradient(ellipse at 100% 0%,rgba(54,211,154,.18),transparent 44%),linear-gradient(155deg,#102219,#080e0b 70%) !important;
-      }
-      #studioMobileDrawer .expert-mobile-label {
-        margin: 22px 4px 9px !important;
-        color: #70dca6 !important; font-size: 10px !important;
-        font-weight: 850 !important; letter-spacing: .16em !important;
-        text-transform: uppercase !important;
-      }
-      #studioMobileDrawer a.expert-mobile-link {
-        display: flex !important; align-items: center !important; gap: 13px !important;
-        min-height: 62px !important; margin: 5px 0 !important; padding: 9px 13px !important;
-        border: 1px solid rgba(218,255,232,.075) !important; border-radius: 16px !important;
-        background: rgba(255,255,255,.035) !important; color: #e8f5ed !important;
-      }
-      #studioMobileDrawer a.expert-mobile-link > span:nth-child(2) {
-        display: flex !important; min-width: 0 !important; flex: 1 !important;
-        flex-direction: column !important; gap: 3px !important;
-      }
-      #studioMobileDrawer a.expert-mobile-link strong { color: #f0fff5 !important; font-size: 13px !important; }
-      #studioMobileDrawer a.expert-mobile-link small { color: #91a99a !important; font-size: 10px !important; }
-      #studioMobileDrawer a.expert-mobile-link .expert-mobile-link-icon {
-        display: grid !important; flex: 0 0 38px !important; width: 38px !important; height: 38px !important;
-        place-items: center !important; border: 1px solid rgba(106,240,189,.17) !important;
-        border-radius: 12px !important; color: #8df0b8 !important; background: rgba(54,211,154,.10) !important;
-      }
-      #studioMobileDrawer a.expert-mobile-link.active {
-        border-color: rgba(106,240,189,.32) !important; background: rgba(54,211,154,.11) !important;
-      }
-      @media screen and (max-width: 480px) {
-        #studioHeader .studio-shell { width: calc(100% - 24px) !important; }
-        #studioHeader .expert-brand-copy small { display: none !important; }
-        #studioMobileDrawer.expert-mobile-drawer { width: 100vw !important; border-radius: 0 !important; }
-      }
-
-      /* The hamburger lives INSIDE .expert-nav-right. Keep that parent visible on mobile. */
-      @media screen and (max-width: 1280px) {
-        #studioHeader .expert-nav {
-          grid-template-columns: minmax(0, 1fr) auto !important;
-        }
-        #studioHeader .expert-nav-right {
-          display: flex !important;
-          min-width: 50px !important;
-          justify-content: flex-end !important;
-          align-items: center !important;
-          visibility: visible !important;
-          opacity: 1 !important;
-        }
-        #studioHeader .expert-nav-right > :not(#studioMenuToggle) {
-          display: none !important;
-        }
-        #studioHeader #studioMenuToggle {
-          display: grid !important;
-          visibility: visible !important;
-          opacity: 1 !important;
-          position: relative !important;
-          inset: auto !important;
-          margin: 0 !important;
-          flex: 0 0 50px !important;
-        }
-      }
-
-    <style id="mashal-mobile-drawer-premium">
-      /* Dedicated Mashal Studio mobile navigation — visual-only; Laravel routes/forms stay intact. */
-      @media screen and (max-width: 1280px) {
-        #studioMobileDrawer.expert-mobile-drawer {
-          box-sizing: border-box !important;
-          display: flex !important;
-          flex-direction: column !important;
-          gap: 0 !important;
-          width: min(440px, 100vw) !important;
-          max-width: 100vw !important;
-          height: 100dvh !important;
-          max-height: 100dvh !important;
-          padding: calc(20px + env(safe-area-inset-top)) 22px calc(18px + env(safe-area-inset-bottom)) !important;
-          overflow-x: hidden !important;
-          overflow-y: auto !important;
-          overscroll-behavior: contain !important;
-          -webkit-overflow-scrolling: touch !important;
-          background:
-            radial-gradient(ellipse at 8% 0%, rgba(52,211,153,.16), transparent 42%),
-            radial-gradient(ellipse at 100% 52%, rgba(28,110,75,.12), transparent 38%),
-            linear-gradient(160deg, #0b1712 0%, #08100d 48%, #060b09 100%) !important;
-          border: 1px solid rgba(126,231,177,.13) !important;
-          border-right: 0 !important;
-          border-radius: 26px 0 0 26px !important;
-          box-shadow: -28px 0 90px rgba(0,0,0,.58), inset 1px 0 0 rgba(255,255,255,.035) !important;
-          color: #e8f4ed !important;
-          scrollbar-width: thin;
-          scrollbar-color: rgba(99,190,139,.32) transparent;
-        }
-        #studioMobileDrawer .expert-mobile-head {
-          min-height: 70px !important;
-          flex: 0 0 auto !important;
-          padding: 0 0 18px !important;
-          border-bottom: 1px solid rgba(166,221,188,.12) !important;
-        }
-        #studioMobileDrawer .expert-mobile-brand { gap: 13px !important; }
-        #studioMobileDrawer .expert-mobile-brand .expert-brand-mark {
-          width: 48px !important; height: 48px !important; flex-basis: 48px !important;
-          border: 1px solid rgba(118,235,174,.42) !important;
-          border-radius: 16px !important;
-          color: #082015 !important;
-          background: linear-gradient(145deg,#b2f6d0,#54d99b 58%,#229b68) !important;
-          box-shadow: 0 8px 26px rgba(48,204,130,.18), inset 0 1px 0 rgba(255,255,255,.55) !important;
-        }
-        #studioMobileDrawer .expert-mobile-brand strong {
-          color: #f0fff6 !important; font-size: 15px !important; font-weight: 850 !important;
-          letter-spacing: -.035em !important;
-        }
-        #studioMobileDrawer .expert-mobile-brand small {
-          color: #83a994 !important; font-size: 10px !important; letter-spacing: .13em !important;
-          text-transform: uppercase !important; margin-top: 5px !important;
-        }
-        #studioMobileDrawer .expert-mobile-close {
-          width: 44px !important; height: 44px !important; border-radius: 14px !important;
-          border: 1px solid rgba(164,218,185,.16) !important;
-          color: #c5e7d2 !important; background: rgba(255,255,255,.045) !important;
-          font-size: 25px !important; font-weight: 300 !important;
-          -webkit-tap-highlight-color: transparent;
-        }
-        #studioMobileDrawer .expert-mobile-language {
-          order: 4 !important;
-          flex: 0 0 auto !important;
-          display: flex !important; align-items: center !important; justify-content: space-between !important;
-          gap: 12px !important; margin: 18px 0 0 !important; padding: 13px 14px !important;
-          border: 1px solid rgba(152,211,174,.13) !important; border-radius: 16px !important;
-          background: rgba(255,255,255,.035) !important;
-        }
-        #studioMobileDrawer .expert-mobile-language-copy strong {
-          color: #cce5d5 !important; font-size: 11px !important; font-weight: 750 !important;
-        }
-        #studioMobileDrawer .expert-mobile-upload {
-          order: 1 !important; flex: 0 0 auto !important;
-          min-height: 78px !important; margin: 20px 0 0 !important; padding: 14px 15px !important;
-          grid-template-columns: 46px minmax(0,1fr) auto !important; gap: 13px !important;
-          border: 1px solid rgba(105,231,163,.34) !important; border-radius: 18px !important;
-          color: #f2fff7 !important;
-          background: linear-gradient(110deg,rgba(49,191,119,.20),rgba(22,99,65,.13)) !important;
-          box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 12px 30px rgba(0,0,0,.15) !important;
-        }
-        #studioMobileDrawer .expert-mobile-upload-icon {
-          width: 46px !important; height: 46px !important; border-radius: 14px !important;
-          color: #082015 !important; font-size: 25px !important;
-          background: linear-gradient(145deg,#b4f7d0,#55d99b) !important;
-          box-shadow: 0 6px 18px rgba(60,211,139,.18) !important;
-        }
-        #studioMobileDrawer .expert-mobile-upload strong { color: #edfff4 !important; font-size: 13px !important; font-weight: 800 !important; }
-        #studioMobileDrawer .expert-mobile-upload small { color: #94c5a8 !important; font-size: 10px !important; margin-top: 5px !important; }
-        #studioMobileDrawer .expert-mobile-upload > span:last-child { color: #9af0bd !important; font-size: 17px !important; }
-        #studioMobileDrawer .expert-mobile-user {
-          order: 2 !important; flex: 0 0 auto !important; margin: 14px 0 0 !important; padding: 13px !important;
-          border: 1px solid rgba(152,211,174,.12) !important; border-radius: 16px !important;
-          background: rgba(255,255,255,.028) !important;
-        }
-        #studioMobileDrawer .expert-mobile-user-copy strong { color: #e5f7eb !important; font-size: 12px !important; }
-        #studioMobileDrawer .expert-mobile-user-copy small { color: #7f9d8b !important; font-size: 10px !important; }
-        #studioMobileDrawer .expert-mobile-nav {
-          order: 3 !important; flex: 0 0 auto !important;
-          margin: 22px 0 0 !important; gap: 7px !important;
-        }
-        #studioMobileDrawer .expert-mobile-label {
-          margin: 0 4px 8px !important; padding-top: 7px !important;
-          color: #77aa8c !important; font-size: 9px !important; font-weight: 850 !important;
-          letter-spacing: .17em !important;
-        }
-        #studioMobileDrawer .expert-mobile-link {
-          min-height: 66px !important; padding: 9px 11px !important;
-          grid-template-columns: 42px minmax(0,1fr) auto !important; gap: 12px !important;
-          border: 1px solid transparent !important; border-radius: 15px !important;
-          color: #e4f2e9 !important; background: rgba(255,255,255,.018) !important;
-          transition: background .2s ease,border-color .2s ease,transform .2s ease !important;
-          -webkit-tap-highlight-color: transparent;
-        }
-        #studioMobileDrawer .expert-mobile-link:active { transform: scale(.985) !important; }
-        #studioMobileDrawer .expert-mobile-link.active {
-          border-color: rgba(105,231,163,.25) !important;
-          background: linear-gradient(100deg,rgba(49,191,119,.17),rgba(49,191,119,.045)) !important;
-          box-shadow: inset 3px 0 0 #62dfa0 !important;
-        }
-        #studioMobileDrawer .expert-mobile-link-icon {
-          width: 42px !important; height: 42px !important; border-radius: 13px !important;
-          border: 1px solid rgba(151,211,173,.14) !important;
-          color: #9be9b8 !important; background: rgba(71,171,111,.09) !important;
-          font-size: 17px !important;
-        }
-        #studioMobileDrawer .expert-mobile-link strong { color: #e8f5ed !important; font-size: 12px !important; font-weight: 760 !important; }
-        #studioMobileDrawer .expert-mobile-link small { color: #829d8b !important; font-size: 10px !important; margin-top: 4px !important; }
-        #studioMobileDrawer .expert-mobile-link > span:last-child { color: #78b994 !important; font-size: 15px !important; }
-        #studioMobileDrawer .expert-mobile-footer {
-          order: 5 !important; flex: 0 0 auto !important;
-          margin: 20px 0 0 !important; padding: 16px 0 calc(4px + env(safe-area-inset-bottom)) !important;
-          border-top: 1px solid rgba(166,221,188,.12) !important;
-        }
-        #studioMobileDrawer .expert-mobile-footer form { margin: 0 !important; }
-        #studioMobileDrawer .expert-mobile-auth,
-        #studioMobileDrawer .expert-mobile-logout {
-          min-height: 50px !important; border-radius: 14px !important;
-          border: 1px solid rgba(164,218,185,.16) !important;
-          color: #d7eee0 !important; background: rgba(255,255,255,.04) !important;
-          font-size: 12px !important; font-weight: 760 !important;
-        }
-        #studioMobileDrawer .expert-mobile-auth-primary {
-          border-color: rgba(105,231,163,.35) !important; color: #082015 !important;
-          background: linear-gradient(135deg,#a8f0c5,#4dce91) !important;
-        }
-        #studioMobileDrawer .expert-mobile-logout {
-          justify-content: space-between !important; padding: 0 15px !important;
-          color: #f0b5b5 !important; cursor: pointer !important;
-        }
-      }
-      @media screen and (max-width: 480px) {
-        #studioMobileDrawer.expert-mobile-drawer {
-          width: 100vw !important; max-width: 100vw !important;
-          border-radius: 0 !important; border: 0 !important;
-          padding-left: 20px !important; padding-right: 20px !important;
-        }
-      }
-      @media (prefers-reduced-motion: reduce) {
-        #studioMobileDrawer .expert-mobile-link { transition: none !important; }
-      }
-    </style>
-    </style>
-
-
-    <style id="mashal-shopify-navbar">
-      /* Mashal Studio custom HTML navigation: Shopify-inspired, lightweight and responsive. */
-      #studioHeader {
-        position: sticky !important; top: 0 !important; z-index: 1800 !important;
-        color: #17231c !important; background: rgba(255,255,255,.96) !important;
-        border-bottom: 1px solid #e8eee9 !important; box-shadow: 0 4px 22px rgba(20,48,31,.045) !important;
-        backdrop-filter: blur(18px) saturate(140%) !important;
-        -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
-      }
-      #studioHeader.is-scrolled { background: rgba(255,255,255,.985) !important; border-color:#dfe9e2 !important; box-shadow:0 8px 28px rgba(20,48,31,.07) !important; }
-      #studioHeader .studio-shell { width:min(100% - 48px, 1440px) !important; }
-      #studioHeader .expert-nav { min-height:76px !important; display:grid !important; grid-template-columns:auto minmax(0,1fr) auto !important; align-items:center !important; gap:30px !important; }
-      #studioHeader .expert-brand { gap:11px !important; text-decoration:none !important; }
-      #studioHeader .expert-brand-mark { width:42px !important; height:42px !important; flex-basis:42px !important; border:0 !important; border-radius:13px !important; color:#073b25 !important; background:linear-gradient(145deg,#c9f5d9,#63d493) !important; box-shadow:0 5px 14px rgba(39,160,91,.15) !important; }
-      #studioHeader .expert-brand-glyph { color:#073b25 !important; font-size:17px !important; font-weight:900 !important; }
-      #studioHeader .expert-brand-status { background:#16834d !important; border-color:#fff !important; }
-      #studioHeader .expert-brand-copy strong { color:#14251b !important; font-size:16px !important; font-weight:850 !important; letter-spacing:-.045em !important; }
-      #studioHeader .expert-brand-copy small { color:#718078 !important; font-size:9px !important; letter-spacing:.16em !important; }
-      #studioHeader .expert-brand-divider { height:30px !important; background:#e8eee9 !important; }
-      #studioHeader .expert-command-trigger { min-height:39px !important; border:1px solid #e7eee8 !important; border-radius:10px !important; color:#53645a !important; background:#f8faf8 !important; box-shadow:none !important; }
-      #studioHeader .expert-command-icon { color:#16834d !important; }
-      #studioHeader .expert-nav-center { display:flex !important; justify-content:center !important; align-items:center !important; gap:5px !important; }
-      #studioHeader .expert-nav-link { min-height:40px !important; padding:0 12px !important; border:1px solid transparent !important; border-radius:9px !important; color:#58675e !important; background:transparent !important; font-size:12px !important; font-weight:650 !important; letter-spacing:0 !important; text-decoration:none !important; }
-      #studioHeader .expert-nav-link:hover { color:#116b3d !important; background:#f2f8f4 !important; }
-      #studioHeader .expert-nav-link.active { color:#116b3d !important; border-color:#dceee2 !important; background:#edf7f0 !important; }
-      #studioHeader .expert-nav-link.active::after { display:none !important; }
-      #studioHeader .expert-nav-link-icon { color:#238553 !important; font-size:14px !important; }
-      #studioHeader .expert-nav-right { display:flex !important; align-items:center !important; justify-content:flex-end !important; gap:10px !important; }
-      #studioHeader .expert-language-switcher { border:1px solid #e6ede7 !important; border-radius:10px !important; background:#f8faf8 !important; }
-      #studioHeader .expert-language-button { color:#58675e !important; }
-      #studioHeader .expert-language-button[aria-pressed="true"], #studioHeader .expert-language-button.active { color:#126b3e !important; background:#eaf6ee !important; }
-      #studioHeader .expert-new-project { width:42px !important; height:42px !important; min-height:42px !important; display:grid !important; place-items:center !important; border:0 !important; border-radius:10px !important; color:#fff !important; background:#16834d !important; box-shadow:0 5px 14px rgba(22,131,77,.18) !important; font-size:21px !important; text-decoration:none !important; }
-      #studioHeader .expert-new-project:hover { background:#116b3e !important; transform:translateY(-1px) !important; }
-      #studioHeader .expert-auth-link { min-height:40px !important; padding:0 13px !important; border:1px solid #e2eae4 !important; border-radius:9px !important; color:#34483b !important; background:#fff !important; font-size:12px !important; font-weight:700 !important; text-decoration:none !important; }
-      #studioHeader .expert-auth-link-primary { color:#fff !important; border-color:#16834d !important; background:#16834d !important; }
-      #studioHeader .expert-account-trigger { border:1px solid #e5ece6 !important; border-radius:999px !important; color:#24372b !important; background:#fff !important; box-shadow:none !important; }
-      #studioHeader .expert-account-avatar { color:#126b3e !important; border:0 !important; background:#e8f6ed !important; }
-      #studioHeader .expert-account-copy strong { color:#24372b !important; font-size:11px !important; }
-      #studioHeader .expert-account-copy small { color:#7a8a80 !important; }
-      #studioHeader .expert-account-chevron { color:#64766a !important; }
-      #studioHeader .expert-account-menu { color:#26382d !important; border:1px solid #e5ece6 !important; border-radius:16px !important; background:#fff !important; box-shadow:0 22px 65px rgba(19,48,30,.16) !important; }
-      #studioHeader .expert-account-hero { background:#f4faf6 !important; border-color:#e8efe9 !important; }
-      #studioHeader .expert-account-identity strong { color:#1e3326 !important; }
-      #studioHeader .expert-account-identity small, #studioHeader .expert-account-section-label { color:#77877c !important; }
-      #studioHeader .expert-account-item { color:#42564a !important; border-radius:10px !important; }
-      #studioHeader .expert-account-item:hover { background:#f0f8f2 !important; border-color:#e2efe5 !important; }
-      #studioHeader .expert-account-item-icon { color:#16834d !important; background:#edf7f0 !important; }
-      #studioHeader .expert-logout-button { color:#b64b4b !important; }
-      #studioHeader #studioMenuToggle {
-        --menu-size:44px !important;
-        width:44px !important; height:44px !important; display:none; place-items:center !important;
-        border:1px solid #dfe9e2 !important; border-radius:11px !important;
-        color:#176b40 !important; background:#f6faf7 !important; box-shadow:none !important;
-        transform:none !important; overflow:hidden !important;
-      }
-      #studioHeader #studioMenuToggle::before, #studioHeader #studioMenuToggle::after { display:none !important; }
-      #studioHeader #studioMenuToggle .studio-menu-orbit { display:none !important; }
-      #studioHeader #studioMenuToggle .studio-menu-lines { width:21px !important; height:18px !important; transform:none !important; }
-      #studioHeader #studioMenuToggle .studio-menu-line { left:0 !important; height:2px !important; border-radius:4px !important; background:#176b40 !important; box-shadow:none !important; transform:none !important; }
-      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(1) { width:21px !important; top:1px !important; }
-      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(2) { width:15px !important; top:8px !important; }
-      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(3) { width:21px !important; top:15px !important; }
-      #studioHeader #studioMenuToggle:hover { background:#edf7f0 !important; border-color:#b9ddc6 !important; }
-      #studioHeader #studioMenuToggle[aria-expanded="true"] { background:#e8f6ed !important; border-color:#a9d8b9 !important; transform:none !important; }
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line { top:8px !important; width:21px !important; background:#176b40 !important; }
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(1) { transform:rotate(45deg) !important; }
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(2) { opacity:0 !important; }
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(3) { transform:rotate(-45deg) !important; }
-      #studioMobileOverlay { background:rgba(13,28,18,.38) !important; backdrop-filter:blur(4px) !important; -webkit-backdrop-filter:blur(4px) !important; }
-      #studioMobileDrawer.expert-mobile-drawer {
-        width:min(390px,92vw) !important; padding:calc(22px + env(safe-area-inset-top)) 22px calc(22px + env(safe-area-inset-bottom)) !important;
-        color:#1b2c21 !important; background:#fff !important; border:0 !important; border-left:1px solid #e7eee8 !important;
-        border-radius:18px 0 0 18px !important; box-shadow:-18px 0 55px rgba(18,45,28,.16) !important;
-      }
-      #studioMobileDrawer .expert-mobile-head { min-height:62px !important; padding-bottom:16px !important; border-color:#e9efea !important; }
-      #studioMobileDrawer .expert-mobile-brand strong { color:#182b1e !important; font-size:15px !important; font-weight:800 !important; }
-      #studioMobileDrawer .expert-mobile-brand small { color:#7c8b80 !important; font-size:9px !important; letter-spacing:.12em !important; }
-      #studioMobileDrawer .expert-mobile-brand .expert-brand-mark { width:42px !important; height:42px !important; flex-basis:42px !important; border:0 !important; border-radius:12px !important; color:#0d4228 !important; background:linear-gradient(145deg,#c8f3d7,#68d69a) !important; }
-      #studioMobileDrawer .expert-mobile-close { width:40px !important; height:40px !important; border:1px solid #e5ece6 !important; border-radius:10px !important; color:#496052 !important; background:#f8faf8 !important; font-size:22px !important; }
-      #studioMobileDrawer .expert-mobile-language { border:1px solid #e7eee8 !important; border-radius:12px !important; background:#f8faf8 !important; }
-      #studioMobileDrawer .expert-mobile-language-copy strong { color:#526459 !important; font-size:11px !important; }
-      #studioMobileDrawer .expert-mobile-upload { border:1px solid #cce8d4 !important; border-radius:13px !important; color:#183b27 !important; background:#eff9f2 !important; box-shadow:none !important; }
-      #studioMobileDrawer .expert-mobile-upload-icon { color:#fff !important; background:#16834d !important; box-shadow:none !important; }
-      #studioMobileDrawer .expert-mobile-upload strong { color:#183b27 !important; font-size:12px !important; }
-      #studioMobileDrawer .expert-mobile-upload small { color:#708278 !important; }
-      #studioMobileDrawer .expert-mobile-upload > span:last-child { color:#16834d !important; }
-      #studioMobileDrawer .expert-mobile-user { border:1px solid #e7eee8 !important; border-radius:12px !important; background:#fbfcfb !important; }
-      #studioMobileDrawer .expert-mobile-user-copy strong { color:#263b2d !important; }
-      #studioMobileDrawer .expert-mobile-user-copy small { color:#78887d !important; }
-      #studioMobileDrawer .expert-mobile-label { color:#849188 !important; font-size:9px !important; letter-spacing:.13em !important; }
-      #studioMobileDrawer .expert-mobile-link { min-height:54px !important; border:1px solid transparent !important; border-radius:10px !important; color:#3e5145 !important; background:transparent !important; }
-      #studioMobileDrawer .expert-mobile-link:hover, #studioMobileDrawer .expert-mobile-link.active { border-color:#dceee2 !important; color:#126b3e !important; background:#eff8f2 !important; box-shadow:inset 3px 0 0 #16834d !important; }
-      #studioMobileDrawer .expert-mobile-link-icon { width:34px !important; height:34px !important; border:0 !important; border-radius:9px !important; color:#16834d !important; background:#edf7f0 !important; }
-      #studioMobileDrawer .expert-mobile-link strong { color:#2b4032 !important; font-size:11px !important; font-weight:700 !important; }
-      #studioMobileDrawer .expert-mobile-link small { color:#829087 !important; font-size:9px !important; }
-      #studioMobileDrawer .expert-mobile-link > span:last-child { color:#91a096 !important; }
-      #studioMobileDrawer .expert-mobile-footer { border-color:#e8eee9 !important; }
-      #studioMobileDrawer .expert-mobile-auth { border:1px solid #dfe9e2 !important; border-radius:10px !important; color:#365141 !important; background:#fff !important; }
-      #studioMobileDrawer .expert-mobile-auth-primary { border-color:#16834d !important; color:#fff !important; background:#16834d !important; }
-      #studioMobileDrawer .expert-mobile-logout { border:1px solid #f0dfdf !important; border-radius:10px !important; color:#a34c4c !important; background:#fffafa !important; }
-      @media (max-width:1120px) {
-        #studioHeader .expert-nav { grid-template-columns:minmax(0,1fr) auto !important; gap:12px !important; }
-        #studioHeader .expert-nav-center { display:none !important; }
-        #studioHeader .expert-nav-right { display:flex !important; min-width:44px !important; }
-        #studioHeader .expert-nav-right > :not(#studioMenuToggle) { display:none !important; }
-        #studioHeader #studioMenuToggle { display:grid !important; visibility:visible !important; opacity:1 !important; }
-        #studioMobileOverlay, #studioMobileDrawer { display:flex !important; }
-      }
-      @media (max-width:520px) {
-        #studioHeader .studio-shell { width:calc(100% - 28px) !important; }
-        #studioHeader .expert-nav { min-height:66px !important; }
-        #studioHeader .expert-brand-copy small { display:none !important; }
-        #studioMobileDrawer.expert-mobile-drawer { width:100vw !important; max-width:100vw !important; border-radius:0 !important; }
-      }
-      @media (prefers-reduced-motion:reduce) {
-        #studioHeader #studioMenuToggle, #studioMobileDrawer .expert-mobile-link { transition:none !important; }
-      }
-    </style>
-
-    <style id="mashal-navbar-final">
-      /* Mashal Studio navbar + drawer — final layer (forest green). Markup, routes and JS hooks unchanged. */
-      :root{--mn-bg:#07100b;--mn-surface:#0d1912;--mn-raise:#13241a;--mn-line:rgba(170,235,200,.13);--mn-line-2:rgba(170,235,200,.26);--mn-text:#eaf6ee;--mn-muted:#8fa89a;--mn-accent:#3ddc97;--mn-accent-ink:#04180e;--mn-h:68px}
-      #studioHeader.studio-header-expert{position:sticky!important;top:0!important;z-index:1500!important;padding-top:env(safe-area-inset-top)!important;background:rgba(7,16,11,.88)!important;-webkit-backdrop-filter:saturate(1.4) blur(16px)!important;backdrop-filter:saturate(1.4) blur(16px)!important;border-bottom:1px solid var(--mn-line)!important;box-shadow:none!important;transition:background .25s,border-color .25s}
-      #studioHeader.is-scrolled{background:rgba(7,16,11,.96)!important;border-bottom-color:var(--mn-line-2)!important}
-      #studioHeader .studio-shell{width:min(1360px,100% - 48px)!important;margin-inline:auto!important;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
-      #studioHeader .expert-nav{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;min-height:var(--mn-h)!important}
-      #studioHeader .expert-nav-left,#studioHeader .expert-nav-right{display:flex!important;align-items:center;gap:12px;min-width:0}
-      #studioHeader .expert-nav-right{justify-content:flex-end}
-      #studioHeader .expert-nav-center{display:flex!important;justify-content:center;align-items:center;gap:2px;min-width:0;overflow:hidden}
-      /* brand */
-      #studioHeader .expert-brand{display:inline-flex;align-items:center;gap:11px;color:var(--mn-text)!important;text-decoration:none!important;flex:none}
-      #studioHeader .expert-brand-mark{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#1f5a3b,#0e2d1e)!important;border:1px solid var(--mn-line-2)!important;box-shadow:none!important}
-      #studioHeader .expert-brand-glyph{color:#c9ffe1!important;font:800 18px/1 inherit;letter-spacing:-.02em}
-      #studioHeader .expert-brand-status{position:absolute;right:-3px;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--mn-accent);border:2px solid var(--mn-bg)}
-      #studioHeader .expert-brand-copy{display:flex;flex-direction:column;line-height:1.05}
-      #studioHeader .expert-brand-copy strong{font-size:16px;font-weight:800;letter-spacing:-.01em;color:var(--mn-text)}
-      #studioHeader .expert-brand-copy small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--mn-accent);margin-top:3px}
-      #studioHeader .expert-brand-divider{display:none!important}
-      /* desktop links */
-      #studioHeader .expert-nav-link{position:relative;display:inline-flex!important;align-items:center;gap:7px;height:40px;padding:0 11px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--mn-muted)!important;font-size:13px;font-weight:600;white-space:nowrap;text-decoration:none!important;transition:color .18s,background .18s;box-shadow:none!important}
-      #studioHeader .expert-nav-link-icon{display:none!important}
-      #studioHeader .expert-nav-link:hover{color:var(--mn-text)!important;background:rgba(61,220,151,.08)!important}
-      #studioHeader .expert-nav-link.active{color:var(--mn-text)!important}
-      #studioHeader .expert-nav-link.active::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;border-radius:2px;background:var(--mn-accent)}
-      /* command trigger */
-      #studioHeader .expert-command-trigger{display:inline-flex!important;align-items:center;gap:9px;height:40px;padding:0 10px!important;border:1px solid var(--mn-line)!important;border-radius:11px!important;background:var(--mn-surface)!important;color:var(--mn-muted)!important;box-shadow:none!important;cursor:pointer}
-      #studioHeader .expert-command-trigger:hover{border-color:var(--mn-line-2)!important;color:var(--mn-text)!important}
-      #studioHeader .expert-command-copy small{display:none!important}
-      #studioHeader .expert-command-copy strong{font-size:12px;font-weight:600}
-      #studioHeader .expert-command-key{padding:2px 6px;border:1px solid var(--mn-line);border-radius:6px;font-size:10px}
-      /* right controls */
-      #studioHeader .expert-new-project{display:inline-grid!important;place-items:center;width:40px;height:40px;border-radius:11px!important;background:var(--mn-accent)!important;color:var(--mn-accent-ink)!important;font-weight:800;border:0!important;box-shadow:none!important;text-decoration:none!important}
-      #studioHeader .expert-new-project:hover{filter:brightness(1.08)}
-      #studioHeader .expert-auth-link{display:inline-flex;align-items:center;height:40px;padding:0 16px!important;border:1px solid var(--mn-line-2)!important;border-radius:999px!important;background:transparent!important;color:var(--mn-text)!important;font-size:13px;font-weight:650;text-decoration:none!important;white-space:nowrap}
-      #studioHeader .expert-auth-link:hover{background:rgba(61,220,151,.1)!important}
-      #studioHeader .expert-auth-link-primary{background:var(--mn-accent)!important;color:var(--mn-accent-ink)!important;border-color:var(--mn-accent)!important}
-      .expert-language-switcher{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--mn-line);border-radius:999px;background:var(--mn-surface)}
-      .expert-language-switcher form{margin:0}
-      .expert-language-button{min-width:38px;height:30px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:var(--mn-muted);font-size:12px;font-weight:700;cursor:pointer}
-      .expert-language-button[aria-pressed="true"]{background:var(--mn-accent);color:var(--mn-accent-ink)}
-      .expert-language-button:not([aria-pressed="true"]):hover{color:var(--mn-text)}
-      /* account */
-      #studioHeader .expert-account-wrap{position:relative}
-      #studioHeader .expert-account-trigger{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 10px 0 5px!important;border:1px solid var(--mn-line)!important;border-radius:999px!important;background:var(--mn-surface)!important;color:var(--mn-text)!important;box-shadow:none!important;cursor:pointer}
-      #studioHeader .expert-account-trigger:hover,#studioHeader .expert-account-trigger[aria-expanded="true"]{border-color:var(--mn-line-2)!important}
-      .expert-account-avatar,.expert-account-menu-avatar{display:grid;place-items:center;overflow:hidden;width:34px;height:34px;border-radius:50%;background:linear-gradient(145deg,#2a7a50,#134029);color:#eafff3;font-size:12px;font-weight:800}
-      .expert-account-avatar img,.expert-account-menu-avatar img{width:100%;height:100%;object-fit:cover}
-      .expert-account-copy{display:flex;flex-direction:column;text-align:start;line-height:1.15;max-width:130px}
-      .expert-account-copy strong{font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .expert-account-copy small{font-size:10px;color:var(--mn-muted)}
-      #studioHeader .expert-account-menu{position:absolute!important;inset-inline-end:0;top:calc(100% + 10px)!important;width:min(340px,calc(100vw - 24px));padding:10px;border:1px solid var(--mn-line-2)!important;border-radius:18px!important;background:var(--mn-surface)!important;box-shadow:0 24px 60px rgba(0,0,0,.5)!important;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .18s,transform .18s,visibility .18s}
-      #studioHeader .expert-account-menu.is-open{opacity:1!important;visibility:visible!important;transform:none!important}
-      .expert-account-hero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 8px 12px}
-      .expert-account-identity{display:flex;align-items:center;gap:10px;min-width:0}
-      .expert-account-identity strong,.expert-account-identity small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:170px}
-      .expert-account-identity small{color:var(--mn-muted);font-size:11px}
-      .expert-plan-chip{padding:3px 9px;border-radius:999px;background:rgba(61,220,151,.12);color:var(--mn-accent);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
-      .expert-account-section{padding:6px 0;border-top:1px solid var(--mn-line)}
-      .expert-account-section-label,.expert-mobile-label{padding:6px 8px;color:var(--mn-accent);font-size:10px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-      .expert-account-item{display:flex;align-items:center;gap:11px;padding:9px 8px;border-radius:12px;color:var(--mn-text)!important;text-decoration:none!important}
-      .expert-account-item:hover,.expert-account-item:focus-visible{background:rgba(61,220,151,.09)}
-      .expert-account-item-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--mn-raise);color:var(--mn-accent)}
-      .expert-account-item-copy{display:flex;flex-direction:column;flex:1;min-width:0}
-      .expert-account-item-copy strong{font-size:13px}
-      .expert-account-item-copy small{font-size:11px;color:var(--mn-muted)}
-      .expert-account-item-meta{color:var(--mn-muted);font-size:12px}
-      .expert-account-footer{padding-top:8px;border-top:1px solid var(--mn-line)}
-      .expert-logout-button,.expert-mobile-logout{display:flex;width:100%;align-items:center;justify-content:space-between;min-height:46px;padding:0 16px;border:1px solid rgba(255,120,120,.3);border-radius:12px;background:rgba(255,90,90,.07);color:#ffb4b4;font-weight:650;cursor:pointer}
-      .expert-logout-button:hover,.expert-mobile-logout:hover{background:rgba(255,90,90,.14)}
-      /* hamburger */
-      #studioHeader #studioMenuToggle{display:none!important;position:relative;width:46px!important;height:46px!important;place-items:center;border:1px solid var(--mn-line-2)!important;border-radius:13px!important;background:var(--mn-surface)!important;box-shadow:none!important;cursor:pointer;-webkit-tap-highlight-color:transparent}
-      #studioHeader #studioMenuToggle .studio-menu-orbit{display:none!important}
-      #studioHeader #studioMenuToggle .studio-menu-lines{display:flex!important;flex-direction:column;justify-content:space-between;width:20px!important;height:14px!important}
-      #studioHeader #studioMenuToggle .studio-menu-line{display:block!important;width:20px!important;height:2px!important;border-radius:2px!important;background:var(--mn-text)!important;box-shadow:none!important;transition:transform .25s,opacity .2s}
-      #studioHeader #studioMenuToggle .studio-menu-line:nth-child(2){width:14px!important}
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(1){transform:translateY(6px) rotate(45deg)!important;width:20px!important}
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(2){opacity:0!important}
-      #studioHeader #studioMenuToggle[aria-expanded="true"] .studio-menu-line:nth-child(3){transform:translateY(-6px) rotate(-45deg)!important;width:20px!important}
-      /* focus */
-      #studioHeader :is(a,button):focus-visible,#studioMobileDrawer :is(a,button):focus-visible{outline:2px solid var(--mn-accent)!important;outline-offset:2px!important}
-      /* drawer */
-      #studioMobileOverlay.expert-mobile-overlay{position:fixed!important;inset:0!important;z-index:1900!important;background:rgba(2,8,5,.66)!important;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s,visibility .28s}
-      #studioMobileOverlay.expert-mobile-overlay.is-open{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-      #studioMobileDrawer.expert-mobile-drawer{position:fixed!important;top:0!important;bottom:0!important;inset-inline-end:0!important;inset-inline-start:auto!important;left:auto;right:0;z-index:2000!important;display:flex!important;flex-direction:column;gap:0;width:min(420px,92vw)!important;height:100vh!important;height:100dvh!important;max-height:none!important;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:max(18px,env(safe-area-inset-top)) 18px max(20px,env(safe-area-inset-bottom))!important;border:0!important;border-inline-start:1px solid var(--mn-line-2)!important;border-radius:0!important;background:var(--mn-bg)!important;box-shadow:-30px 0 80px rgba(0,0,0,.5)!important;transform:translateX(104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility .34s}
-      [dir="rtl"] #studioMobileDrawer.expert-mobile-drawer{left:0;right:auto;transform:translateX(-104%)}
-      #studioMobileDrawer.expert-mobile-drawer.is-open{transform:none!important;visibility:visible!important}
-      .expert-mobile-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:16px;border-bottom:1px solid var(--mn-line)}
-      .expert-mobile-brand{display:flex;align-items:center;gap:12px;color:var(--mn-text)!important;text-decoration:none!important}
-      .expert-mobile-brand strong{display:block;font-size:16px}
-      .expert-mobile-brand small{display:block;font-size:11px;color:var(--mn-muted)}
-      .expert-mobile-close{display:grid;place-items:center;flex:none;width:46px;height:46px;border:1px solid var(--mn-line-2);border-radius:13px;background:var(--mn-surface);color:var(--mn-text);font-size:24px;line-height:1;cursor:pointer}
-      #studioMobileDrawer .expert-mobile-language{display:flex!important;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0!important;padding:10px 12px!important;border:1px solid var(--mn-line)!important;border-radius:14px!important;background:var(--mn-surface)!important}
-      .expert-mobile-language-copy{display:flex;align-items:center;gap:8px;font-size:13px}
-      #studioMobileDrawer .expert-mobile-upload{display:flex!important;align-items:center;gap:13px;margin:12px 0 0!important;padding:13px 14px!important;min-height:60px;border:0!important;border-radius:16px!important;background:var(--mn-accent)!important;color:var(--mn-accent-ink)!important;text-decoration:none!important}
-      #studioMobileDrawer .expert-mobile-upload span:nth-child(2){flex:1;display:flex;flex-direction:column}
-      #studioMobileDrawer .expert-mobile-upload small{color:rgba(4,24,14,.7)!important;font-size:11px}
-      #studioMobileDrawer .expert-mobile-upload-icon{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:rgba(4,24,14,.14);font-weight:800}
-      #studioMobileDrawer .expert-mobile-user{display:flex!important;align-items:center;gap:12px;margin:12px 0 0!important;padding:10px 12px!important;border:1px solid var(--mn-line)!important;border-radius:14px!important;background:var(--mn-surface)!important}
-      .expert-mobile-user-copy{display:flex;flex-direction:column;min-width:0}
-      .expert-mobile-user-copy strong,.expert-mobile-user-copy small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-      .expert-mobile-user-copy small{font-size:11px;color:var(--mn-muted)}
-      #studioMobileDrawer .expert-mobile-nav{display:block;flex:1}
-      #studioMobileDrawer .expert-mobile-label{margin:20px 2px 6px!important;color:var(--mn-accent)!important}
-      #studioMobileDrawer a.expert-mobile-link{display:flex!important;align-items:center;gap:13px;min-height:58px!important;margin:4px 0!important;padding:8px 12px!important;border:1px solid transparent!important;border-radius:14px!important;background:transparent!important;color:var(--mn-text)!important;text-decoration:none!important;transition:background .18s,border-color .18s}
-      #studioMobileDrawer a.expert-mobile-link:hover,#studioMobileDrawer a.expert-mobile-link:focus-visible{background:rgba(61,220,151,.08)!important}
-      #studioMobileDrawer a.expert-mobile-link.active{background:rgba(61,220,151,.12)!important;border-color:var(--mn-line-2)!important}
-      #studioMobileDrawer a.expert-mobile-link strong{color:var(--mn-text)!important;font-size:14px!important}
-      #studioMobileDrawer a.expert-mobile-link small{color:var(--mn-muted)!important;font-size:11px!important}
-      #studioMobileDrawer a.expert-mobile-link .expert-mobile-link-icon{display:grid!important;place-items:center;flex:0 0 38px!important;width:38px!important;height:38px!important;border:0!important;border-radius:11px!important;background:var(--mn-raise)!important;color:var(--mn-accent)!important}
-      #studioMobileDrawer a.expert-mobile-link>span:nth-child(2){display:flex!important;flex-direction:column;flex:1;min-width:0;gap:2px}
-      #studioMobileDrawer a.expert-mobile-link>span:last-child{color:var(--mn-muted)}
-      .expert-mobile-footer{display:flex;flex-direction:column;gap:10px;margin-top:18px;padding-top:16px;border-top:1px solid var(--mn-line)}
-      .expert-mobile-footer form{margin:0}
-      .expert-mobile-auth{display:flex;align-items:center;justify-content:center;min-height:50px;border:1px solid var(--mn-line-2);border-radius:14px;color:var(--mn-text)!important;font-weight:650;text-decoration:none!important}
-      .expert-mobile-auth-primary{background:var(--mn-accent);border-color:var(--mn-accent);color:var(--mn-accent-ink)!important}
-      /* breakpoints: >1280 desktop bar, <=1280 hamburger (tablet + phone) */
-      @media (max-width:1280px){
-        #studioHeader #studioMenuToggle{display:grid!important}
-        #studioHeader .expert-nav{grid-template-columns:minmax(0,1fr) auto!important;gap:12px}
-        #studioHeader .expert-nav-center,#studioHeader .expert-command-trigger,#studioHeader .expert-nav-right>:not(#studioMenuToggle){display:none!important}
-      }
-      @media (min-width:1281px){#studioHeader #studioMenuToggle,#studioMobileDrawer,#studioMobileOverlay{display:none!important}}
-      @media (max-width:1440px) and (min-width:1281px){#studioHeader .expert-account-copy{display:none}#studioHeader .expert-nav-link{padding:0 8px!important}}
-      @media (max-width:640px){
-        :root{--mn-h:60px}
-        #studioHeader .studio-shell{width:calc(100% - 28px)!important}
-        #studioHeader .expert-brand-copy small{display:none}
-        #studioMobileDrawer.expert-mobile-drawer{width:100vw!important;border-inline-start:0!important}
-      }
-      @media (prefers-reduced-motion:reduce){#studioMobileDrawer.expert-mobile-drawer,#studioMobileOverlay.expert-mobile-overlay,#studioHeader .studio-menu-line{transition:none!important}}
-    </style>
 </head>
 
 <body>
@@ -7729,349 +7321,255 @@
     </div>
 
     <header
-        class="studio-header studio-header-expert"
+        class="studio-header msn-header"
         id="studioHeader"
     >
-        <div class="studio-shell">
-            <div class="expert-nav">
-                <div class="expert-nav-left">
-                    <a
-                        class="expert-brand"
-                        href="{{ route('home') }}"
-                        aria-label="Mashal Studio home"
-                    >
-                        <span class="expert-brand-mark" aria-hidden="true">
-                            <span class="expert-brand-glyph">M</span>
-                            <span class="expert-brand-status"></span>
-                        </span>
+        <div class="msn-strip">
+            <div class="msn-wrap msn-strip-inner">
+                <p class="msn-strip-text">
+                    <span class="msn-strip-dot" aria-hidden="true"></span>
+                    {{ __('Image workspace') }} · JPG · PNG · WEBP
+                </p>
 
-                        <span class="expert-brand-copy">
-                            <strong>Mashal</strong>
-                            <small>Studio</small>
-                        </span>
-                    </a>
-
-                    <span class="expert-brand-divider" aria-hidden="true"></span>
-
-                    <button
-                        class="expert-command-trigger"
-                        id="studioCommandTrigger"
-                        type="button"
-                        aria-haspopup="dialog"
-                        aria-controls="studioCommandPalette"
-                        aria-expanded="false"
-                    >
-                        <span class="expert-command-icon" aria-hidden="true">
-                            ⌘
-                        </span>
-
-                        <span class="expert-command-copy">
-                            <strong>{{ __('Ga naar…') }}</strong>
-                            <small>{{ __('Projecten, AI, account') }}</small>
-                        </span>
-
-                        <span class="expert-command-key" aria-hidden="true">
-                            K
-                        </span>
-                    </button>
+                <div class="msn-strip-tools">
+                    @include('partials.language-switcher')
                 </div>
+            </div>
+        </div>
 
-                <nav
-                    class="expert-nav-center"
-                    aria-label="Hoofdnavigatie"
-                >
-                    <a
-                        class="expert-nav-link {{ request()->routeIs('home') ? 'active' : '' }}"
-                        href="{{ route('home') }}"
-                    >
-                        <span class="expert-nav-link-icon" aria-hidden="true">
-                            ◇
-                        </span>
+        <div class="msn-wrap msn-bar">
+            <a
+                class="msn-brand"
+                href="{{ route('home') }}"
+                aria-label="Mashal Studio home"
+            >
+                <span class="msn-brand-mark" aria-hidden="true">M</span>
 
-                        <span>Studio</span>
-                    </a>
+                <span class="msn-brand-copy">
+                    <strong>Mashal Studio</strong>
+                    <small>{{ __('Image workspace') }}</small>
+                </span>
+            </a>
 
-                    <a class="expert-nav-link {{ request()->routeIs('video-optimizer.*') ? 'active' : '' }}" href="{{ route('video-optimizer.index') }}"><span class="expert-nav-link-icon" aria-hidden="true">⚡</span><span>{{ __('Video Optimizer') }}</span></a>
+            <nav
+                class="msn-nav"
+                aria-label="Hoofdnavigatie"
+            >
+                <ul class="msn-nav-list">
+                    <li>
+                        <a class="msn-nav-link" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>Studio</a>
+                    </li>
+
+                    <li>
+                        <a class="msn-nav-link" href="{{ route('video-optimizer.index') }}" @if (request()->routeIs('video-optimizer.*')) aria-current="page" @endif>{{ __('Video Optimizer') }}</a>
+                    </li>
 
                     @if ($hasLiveCounts)
-                        <a
-                            class="expert-nav-link {{ request()->routeIs('live-counts.*') || request()->routeIs('tiktok-counter.*') || request()->routeIs('tiktok-follower-counter.*') ? 'active' : '' }}"
-                            href="{{ route('live-counts.index') }}"
-                        >
-                            <span class="expert-nav-link-icon" aria-hidden="true">
-                                ◉
-                            </span>
+                        <li>
+                            <a class="msn-nav-link" href="{{ route('live-counts.index') }}" @if (request()->routeIs('live-counts.*') || request()->routeIs('tiktok-counter.*') || request()->routeIs('tiktok-follower-counter.*')) aria-current="page" @endif>{{ __("Live Counts") }}</a>
+                        </li>
+                    @endif
 
-                            <span>{{ __("Live Counts") }}</span>
-                        </a>
-                    @endif
                     @if ($hasTikTokDownloader)
-                        <a class="expert-nav-link {{ request()->routeIs('tiktok-downloader.*') ? 'active' : '' }}" href="{{ route('tiktok-downloader.index') }}">
-                            <span class="expert-nav-link-icon" aria-hidden="true">↓</span><span>TikTok Downloader</span>
-                        </a>
+                        <li>
+                            <a class="msn-nav-link" href="{{ route('tiktok-downloader.index') }}" @if (request()->routeIs('tiktok-downloader.*')) aria-current="page" @endif>TikTok Downloader</a>
+                        </li>
                     @endif
+
                     @if ($hasYouTubeDownloader)
-                        <a class="expert-nav-link {{ request()->routeIs('youtube-downloader.*') ? 'active' : '' }}" href="{{ route('youtube-downloader.index') }}">
-                            <span class="expert-nav-link-icon" aria-hidden="true">▶</span><span>YouTube Downloader</span>
-                        </a>
+                        <li>
+                            <a class="msn-nav-link" href="{{ route('youtube-downloader.index') }}" @if (request()->routeIs('youtube-downloader.*')) aria-current="page" @endif>YouTube Downloader</a>
+                        </li>
                     @endif
-                    <a class="expert-nav-link {{ request()->routeIs('tiktok-studio.*') ? 'active' : '' }}"
-                       href="{{ route('tiktok-studio.index') }}">
-                        <span class="expert-nav-link-icon" aria-hidden="true">♫</span>
-                        <span>TikTok Upload Studio</span>
-                    </a>
+
+                    <li>
+                        <a class="msn-nav-link" href="{{ route('tiktok-studio.index') }}" @if (request()->routeIs('tiktok-studio.*')) aria-current="page" @endif>TikTok Upload Studio</a>
+                    </li>
 
                     @auth
                         @if ($hasImagesIndex)
-                            <a
-                                class="expert-nav-link {{ request()->routeIs('images.*') ? 'active' : '' }}"
-                                href="{{ route('images.index') }}"
-                            >
-                                <span class="expert-nav-link-icon" aria-hidden="true">
-                                    ▦
-                                </span>
-
-                                <span>{{ __("Library") }}</span>
-
-                                @if ($layoutImageCount !== null)
-                                    <span class="expert-nav-badge">
-                                        {{ min($layoutImageCount, 999) }}
-                                    </span>
-                                @endif
-                            </a>
+                            <li>
+                                <a class="msn-nav-link" href="{{ route('images.index') }}" @if (request()->routeIs('images.*') && ! request()->routeIs('images.photext')) aria-current="page" @endif>
+                                    {{ __("Library") }}
+                                    @if ($layoutImageCount !== null)
+                                        <span class="msn-badge">{{ min($layoutImageCount, 999) }}</span>
+                                    @endif
+                                </a>
+                            </li>
                         @endif
+
                         @if (\Illuminate\Support\Facades\Route::has('images.photext'))
-                            <a
-                                class="expert-nav-link {{ request()->routeIs('images.photext') ? 'active' : '' }}"
-                                href="{{ route('images.photext') }}"
-                            >
-                                <span class="expert-nav-link-icon" aria-hidden="true">✎</span>
-                                <span>AI Text Editor</span>
-                            </a>
+                            <li>
+                                <a class="msn-nav-link" href="{{ route('images.photext') }}" @if (request()->routeIs('images.photext')) aria-current="page" @endif>AI Text Editor</a>
+                            </li>
                         @endif
-
                     @endauth
-                </nav>
+                </ul>
+            </nav>
 
-                <div class="expert-nav-right">
-                    @include('partials.language-switcher')
+            <div class="msn-actions">
+                <button
+                    class="msn-icon-btn msn-search"
+                    id="studioCommandTrigger"
+                    type="button"
+                    aria-haspopup="dialog"
+                    aria-controls="studioCommandPalette"
+                    aria-expanded="false"
+                    aria-label="{{ __('Ga naar…') }}"
+                    title="{{ __('Ga naar…') }} (Ctrl K)"
+                >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>
+                </button>
 
-                    <a
-                        class="expert-new-project"
-                        href="{{ route('home') }}#upload"
-                        aria-label="Nieuwe afbeelding"
-                        title="Nieuwe afbeelding"
-                    >
-                        <span aria-hidden="true">＋</span>
-                    </a>
+                <a
+                    class="msn-upload"
+                    href="{{ route('home') }}#upload"
+                    aria-label="Nieuwe afbeelding"
+                    title="Nieuwe afbeelding"
+                >
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    <span class="msn-upload-label">{{ __('Nieuwe afbeelding') }}</span>
+                </a>
 
-                    @guest
-                        <a
-                            class="expert-auth-link"
-                            href="{{ route('login') }}"
+                @guest
+                    <a class="msn-btn msn-btn-ghost msn-desktop-only" href="{{ route('login') }}">{{ __('Inloggen') }}</a>
+
+                    <a class="msn-btn msn-btn-solid msn-desktop-only" href="{{ route('register') }}">{{ __('Start gratis') }}</a>
+                @else
+                    <div class="msn-account msn-desktop-only">
+                        <button
+                            class="msn-account-trigger"
+                            id="studioAccountTrigger"
+                            type="button"
+                            aria-expanded="false"
+                            aria-controls="studioAccountMenu"
+                            aria-haspopup="true"
                         >
-                            {{ __('Inloggen') }}
-                        </a>
+                            <span class="msn-avatar">
+                                @if (
+                                    method_exists($layoutUser, 'avatarUrl') &&
+                                    $layoutUser->avatarUrl()
+                                )
+                                    <img
+                                        src="{{ $layoutUser->avatarUrl() }}"
+                                        alt="Profielfoto van {{ $layoutUser->name }}"
+                                        loading="eager"
+                                    >
+                                @else
+                                    {{ $layoutInitials }}
+                                @endif
+                            </span>
 
-                        <a
-                            class="expert-auth-link expert-auth-link-primary"
-                            href="{{ route('register') }}"
+                            <span class="msn-account-copy">
+                                <strong>{{ $layoutUser->name }}</strong>
+                                <small>{{ __('Workspace') }}</small>
+                            </span>
+
+                            <svg class="msn-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                        </button>
+
+                        <div
+                            class="msn-account-menu"
+                            id="studioAccountMenu"
+                            aria-hidden="true"
                         >
-                            {{ __('Start gratis') }}
-                        </a>
-                    @else
-                        <div class="studio-account-wrap expert-account-wrap">
-                            <button
-                                class="studio-account-trigger expert-account-trigger"
-                                id="studioAccountTrigger"
-                                type="button"
-                                aria-expanded="false"
-                                aria-controls="studioAccountMenu"
-                            >
-                                <span class="expert-account-avatar">
+                            <div class="msn-account-head">
+                                <span class="msn-avatar msn-avatar-lg">
                                     @if (
                                         method_exists($layoutUser, 'avatarUrl') &&
                                         $layoutUser->avatarUrl()
                                     )
-                                        <img
-                                            src="{{ $layoutUser->avatarUrl() }}"
-                                            alt="Profielfoto van {{ $layoutUser->name }}"
-                                            loading="eager"
-                                        >
+                                        <img src="{{ $layoutUser->avatarUrl() }}" alt="">
                                     @else
                                         {{ $layoutInitials }}
                                     @endif
                                 </span>
 
-                                <span class="expert-account-copy">
-                                    <strong>
-                                        {{ $layoutUser->name }}
-                                    </strong>
-
-                                    <small>
-                                        {{ __('Workspace') }}
-                                    </small>
+                                <span class="msn-account-id">
+                                    <strong>{{ $layoutUser->name }}</strong>
+                                    <small>{{ $layoutUser->email }}</small>
                                 </span>
-
-                                <span
-                                    class="expert-account-chevron"
-                                    aria-hidden="true"
-                                >
-                                    ▾
-                                </span>
-                            </button>
-
-                            <div
-                                class="studio-account-menu expert-account-menu"
-                                id="studioAccountMenu"
-                                aria-hidden="true"
-                            >
-                                <div class="expert-account-hero">
-                                    <div class="expert-account-identity">
-                                        <span class="expert-account-menu-avatar">
-                                            @if (
-                                                method_exists($layoutUser, 'avatarUrl') &&
-                                                $layoutUser->avatarUrl()
-                                            )
-                                                <img
-                                                    src="{{ $layoutUser->avatarUrl() }}"
-                                                    alt=""
-                                                >
-                                            @else
-                                                {{ $layoutInitials }}
-                                            @endif
-                                        </span>
-
-                                        <span>
-                                            <strong>{{ $layoutUser->name }}</strong>
-                                            <small>{{ $layoutUser->email }}</small>
-                                        </span>
-                                    </div>
-
-                                    <span class="expert-plan-chip">
-                                        {{ __('Workspace') }}
-                                    </span>
-                                </div>
-
-                                <div class="expert-account-section">
-                                    <div class="expert-account-section-label">
-                                        {{ __('Workspace') }}
-                                    </div>
-
-                                    @if ($hasImagesIndex)
-                                        <a
-                                            class="expert-account-item"
-                                            href="{{ route('images.index') }}"
-                                        >
-                                            <span class="expert-account-item-icon">▦</span>
-
-                                            <span class="expert-account-item-copy">
-                                                <strong>{{ __('Mijn afbeeldingen') }}</strong>
-                                                <small>{{ __('Beheer projecten en versies') }}</small>
-                                            </span>
-
-                                            <span class="expert-account-item-meta">
-                                                {{ $layoutImageCount ?? '→' }}
-                                            </span>
-                                        </a>
-                                    @endif
-
-                                </div>
-
-                                <div class="expert-account-section">
-                                    <div class="expert-account-section-label">
-                                        {{ __('Account') }}
-                                    </div>
-
-                                    @if ($hasAccount)
-                                        <a
-                                            class="expert-account-item"
-                                            href="{{ route('account') }}"
-                                        >
-                                            <span class="expert-account-item-icon">○</span>
-
-                                            <span class="expert-account-item-copy">
-                                                <strong>{{ __('Accountinstellingen') }}</strong>
-                                                <small>{{ __('Profiel en voorkeuren') }}</small>
-                                            </span>
-
-                                            <span class="expert-account-item-meta">→</span>
-                                        </a>
-                                    @endif
-
-                                    @if ($hasSecurity)
-                                        <a
-                                            class="expert-account-item"
-                                            href="{{ route('security.index') }}"
-                                        >
-                                            <span class="expert-account-item-icon">◈</span>
-
-                                            <span class="expert-account-item-copy">
-                                                <strong>{{ __('Beveiliging') }}</strong>
-                                                <small>{{ __('Login en apparaten') }}</small>
-                                            </span>
-
-                                            <span class="expert-account-item-meta">→</span>
-                                        </a>
-                                    @endif
-
-                                    @if (
-                                        $layoutIsAdmin &&
-                                        $hasAdmin
-                                    )
-                                        <a
-                                            class="expert-account-item"
-                                            href="{{ route('admin.dashboard') }}"
-                                        >
-                                            <span class="expert-account-item-icon">⌁</span>
-
-                                            <span class="expert-account-item-copy">
-                                                <strong>Admin</strong>
-                                                <small>{{ __('Beheer de applicatie') }}</small>
-                                            </span>
-
-                                            <span class="expert-account-item-meta">→</span>
-                                        </a>
-                                    @endif
-                                </div>
-
-                                <div class="expert-account-footer">
-                                    <form
-                                        method="POST"
-                                        action="{{ route('logout') }}"
-                                    >
-                                        @csrf
-
-                                        <button
-                                            class="expert-logout-button"
-                                            type="submit"
-                                        >
-                                            <span>{{ __('Uitloggen') }}</span>
-                                            <span aria-hidden="true">↗</span>
-                                        </button>
-                                    </form>
-                                </div>
                             </div>
+
+                            <div class="msn-menu-group">
+                                <p class="msn-menu-label">{{ __('Workspace') }}</p>
+
+                                @if ($hasImagesIndex)
+                                    <a class="msn-menu-item" href="{{ route('images.index') }}">
+                                        <span>
+                                            <strong>{{ __('Mijn afbeeldingen') }}</strong>
+                                            <small>{{ __('Beheer projecten en versies') }}</small>
+                                        </span>
+                                        <em aria-hidden="true">{{ $layoutImageCount ?? '→' }}</em>
+                                    </a>
+                                @endif
+                            </div>
+
+                            <div class="msn-menu-group">
+                                <p class="msn-menu-label">{{ __('Account') }}</p>
+
+                                @if ($hasAccount)
+                                    <a class="msn-menu-item" href="{{ route('account') }}">
+                                        <span>
+                                            <strong>{{ __('Accountinstellingen') }}</strong>
+                                            <small>{{ __('Profiel en voorkeuren') }}</small>
+                                        </span>
+                                        <em aria-hidden="true">→</em>
+                                    </a>
+                                @endif
+
+                                @if ($hasSecurity)
+                                    <a class="msn-menu-item" href="{{ route('security.index') }}">
+                                        <span>
+                                            <strong>{{ __('Beveiliging') }}</strong>
+                                            <small>{{ __('Login en apparaten') }}</small>
+                                        </span>
+                                        <em aria-hidden="true">→</em>
+                                    </a>
+                                @endif
+
+                                @if (
+                                    $layoutIsAdmin &&
+                                    $hasAdmin
+                                )
+                                    <a class="msn-menu-item" href="{{ route('admin.dashboard') }}">
+                                        <span>
+                                            <strong>Admin</strong>
+                                            <small>{{ __('Beheer de applicatie') }}</small>
+                                        </span>
+                                        <em aria-hidden="true">→</em>
+                                    </a>
+                                @endif
+                            </div>
+
+                            <form
+                                class="msn-menu-foot"
+                                method="POST"
+                                action="{{ route('logout') }}"
+                            >
+                                @csrf
+
+                                <button class="msn-logout" type="submit">
+                                    <span>{{ __('Uitloggen') }}</span>
+                                    <span aria-hidden="true">↗</span>
+                                </button>
+                            </form>
                         </div>
-                    @endguest
+                    </div>
+                @endguest
 
-                    <button
-                        class="studio-menu-toggle expert-menu-toggle"
-                        id="studioMenuToggle"
-                        type="button"
-                        aria-label="Menu openen"
-                        aria-expanded="false"
-                        aria-controls="studioMobileDrawer"
-                    >
-                        <span class="studio-menu-orbit" aria-hidden="true"></span>
-
-                        <span class="studio-menu-lines" aria-hidden="true">
-                            <i class="studio-menu-line"></i>
-                            <i class="studio-menu-line"></i>
-                            <i class="studio-menu-line"></i>
-                        </span>
-                    </button>
-                </div>
+                <button
+                    class="msn-burger"
+                    id="studioMenuToggle"
+                    type="button"
+                    aria-label="Menu openen"
+                    aria-expanded="false"
+                    aria-controls="studioMobileDrawer"
+                >
+                    <span class="msn-burger-lines" aria-hidden="true">
+                        <i></i><i></i><i></i>
+                    </span>
+                </button>
             </div>
         </div>
     </header>
@@ -8297,245 +7795,169 @@
     </div>
 
     <div
-        class="studio-mobile-overlay expert-mobile-overlay"
+        class="msn-overlay"
         id="studioMobileOverlay"
         aria-hidden="true"
     ></div>
 
     <aside
-        class="studio-mobile-drawer expert-mobile-drawer"
+        class="msn-drawer"
         id="studioMobileDrawer"
+        inert
         role="dialog"
         aria-modal="true"
         aria-hidden="true"
         aria-label="{{ __('Mobiele navigatie') }}"
-        inert
     >
-        <div class="expert-mobile-head">
-            <a
-                class="expert-mobile-brand"
-                href="{{ route('home') }}"
-            >
-                <span class="expert-brand-mark">
-                    <span class="expert-brand-glyph">M</span>
-                    <span class="expert-brand-status"></span>
-                </span>
+        <div class="msn-drawer-head">
+            <a class="msn-brand" href="{{ route('home') }}">
+                <span class="msn-brand-mark" aria-hidden="true">M</span>
 
-                <span>
+                <span class="msn-brand-copy">
                     <strong>Mashal Studio</strong>
                     <small>{{ __("Image workspace") }}</small>
                 </span>
             </a>
 
             <button
-                class="expert-mobile-close"
+                class="msn-close"
                 id="studioMobileClose"
                 type="button"
                 aria-label="{{ __('Menu sluiten') }}"
             >
-                ×
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
             </button>
         </div>
 
-        <section class="expert-mobile-language" aria-label="{{ __('Taal kiezen') }}">
-            <div class="expert-mobile-language-copy">
-                <span aria-hidden="true">🌐</span>
+        <div class="msn-drawer-body">
+            <section class="msn-drawer-lang" aria-label="{{ __('Taal kiezen') }}">
                 <strong>{{ __('Taal kiezen') }}</strong>
-            </div>
-            @include('partials.language-switcher')
-        </section>
+                @include('partials.language-switcher')
+            </section>
 
-        <a
-            class="expert-mobile-upload"
-            href="{{ route('home') }}#upload"
-        >
-            <span class="expert-mobile-upload-icon">＋</span>
-
-            <span>
-                <strong>{{ __('Nieuwe afbeelding') }}</strong>
-                <small>{{ __("JPG, PNG of WEBP uploaden") }}</small>
-            </span>
-
-            <span>↗</span>
-        </a>
-
-        @auth
-            <div class="expert-mobile-user">
-                <span class="expert-account-menu-avatar">
-                    @if (
-                        method_exists($layoutUser, 'avatarUrl') &&
-                        $layoutUser->avatarUrl()
-                    )
-                        <img
-                            src="{{ $layoutUser->avatarUrl() }}"
-                            alt=""
-                        >
-                    @else
-                        {{ $layoutInitials }}
-                    @endif
-                </span>
-
-                <span class="expert-mobile-user-copy">
-                    <strong>{{ $layoutUser->name }}</strong>
-                    <small>{{ $layoutUser->email }}</small>
-                </span>
-            </div>
-        @endauth
-
-        <nav class="expert-mobile-nav" aria-label="{{ __('Mobiele navigatie') }}">
-            <div class="expert-mobile-label">
-                {{ __('Workspace') }}
-            </div>
-
-            <a
-                class="expert-mobile-link {{ request()->routeIs('home') ? 'active' : '' }}"
-                href="{{ route('home') }}"
-            >
-                <span class="expert-mobile-link-icon">◇</span>
+            <a class="msn-drawer-cta" href="{{ route('home') }}#upload">
                 <span>
-                    <strong>Studio</strong>
-                    <small>{{ __('Home en editor-start') }}</small>
+                    <strong>{{ __('Nieuwe afbeelding') }}</strong>
+                    <small>{{ __("JPG, PNG of WEBP uploaden") }}</small>
                 </span>
-                <span>→</span>
-            </a>
-
-            <a class="expert-mobile-link {{ request()->routeIs('video-optimizer.*') ? 'active' : '' }}" href="{{ route('video-optimizer.index') }}">
-                <span class="expert-mobile-link-icon">⚡</span>
-                <span><strong>{{ __('Video Optimizer') }}</strong><small>{{ __('MP4/MOV optimaliseren') }}</small></span>
-                <span>→</span>
-            </a>
-
-            @if ($hasLiveCounts)
-                <a
-                    class="expert-mobile-link {{ request()->routeIs('live-counts.*') || request()->routeIs('tiktok-counter.*') || request()->routeIs('tiktok-follower-counter.*') ? 'active' : '' }}"
-                    href="{{ route('live-counts.index') }}"
-                >
-                    <span class="expert-mobile-link-icon">◉</span>
-                    <span>
-                        <strong>{{ __("Live Counts") }}</strong>
-                        <small>{{ __('Kies je live counter') }}</small>
-                    </span>
-                    <span>→</span>
-                </a>
-            @endif
-            @if ($hasTikTokDownloader)
-                <a class="expert-mobile-link {{ request()->routeIs('tiktok-downloader.*') ? 'active' : '' }}" href="{{ route('tiktok-downloader.index') }}">
-                    <span class="expert-mobile-link-icon">↓</span><span><strong>TikTok Downloader</strong><small>{{ __('Video, MP3 en foto’s opslaan') }}</small></span><span>→</span>
-                </a>
-            @endif
-            @if ($hasYouTubeDownloader)
-                <a class="expert-mobile-link {{ request()->routeIs('youtube-downloader.*') ? 'active' : '' }}" href="{{ route('youtube-downloader.index') }}">
-                    <span class="expert-mobile-link-icon" aria-hidden="true">▶</span><span><strong>YouTube Downloader</strong></span><span aria-hidden="true">→</span>
-                </a>
-            @endif
-            <a class="expert-mobile-link {{ request()->routeIs('tiktok-studio.*') ? 'active' : '' }}"
-               href="{{ route('tiktok-studio.index') }}">
-                <span class="expert-mobile-link-icon">♫</span>
-                <span><strong>TikTok Upload Studio</strong><small>{{ __('Video, muziek en TikTok-concepten') }}</small></span>
-                <span>→</span>
+                <span aria-hidden="true">＋</span>
             </a>
 
             @auth
-                @if ($hasImagesIndex)
-                    <a
-                        class="expert-mobile-link {{ request()->routeIs('images.*') ? 'active' : '' }}"
-                        href="{{ route('images.index') }}"
-                    >
-                        <span class="expert-mobile-link-icon">▦</span>
-                        <span>
-                            <strong>{{ __('Mijn afbeeldingen') }}</strong>
-                            <small>{{ __('Projecten en versies') }}</small>
-                        </span>
-                        <span>→</span>
-                    </a>
-                @endif
+                <div class="msn-drawer-user">
+                    <span class="msn-avatar msn-avatar-lg">
+                        @if (
+                            method_exists($layoutUser, 'avatarUrl') &&
+                            $layoutUser->avatarUrl()
+                        )
+                            <img src="{{ $layoutUser->avatarUrl() }}" alt="">
+                        @else
+                            {{ $layoutInitials }}
+                        @endif
+                    </span>
 
-
-                @if (\Illuminate\Support\Facades\Route::has('images.photext'))
-                    <a class="expert-mobile-link {{ request()->routeIs('images.photext') ? 'active' : '' }}" href="{{ route('images.photext') }}">
-                        <span class="expert-mobile-link-icon" aria-hidden="true">✎</span><span><strong>AI Text Editor</strong></span><span aria-hidden="true">→</span>
-                    </a>
-                @endif
-
-                <div class="expert-mobile-label">
-                    {{ __('Account') }}
+                    <span class="msn-account-id">
+                        <strong>{{ $layoutUser->name }}</strong>
+                        <small>{{ $layoutUser->email }}</small>
+                    </span>
                 </div>
-
-                @if ($hasAccount)
-                    <a
-                        class="expert-mobile-link {{ request()->routeIs('account') ? 'active' : '' }}"
-                        href="{{ route('account') }}"
-                    >
-                        <span class="expert-mobile-link-icon">○</span>
-                        <span>
-                            <strong>{{ __('Account') }}</strong>
-                            <small>{{ __('Profiel en voorkeuren') }}</small>
-                        </span>
-                        <span>→</span>
-                    </a>
-                @endif
-
-                @if ($hasSecurity)
-                    <a
-                        class="expert-mobile-link {{ request()->routeIs('security.*') ? 'active' : '' }}"
-                        href="{{ route('security.index') }}"
-                    >
-                        <span class="expert-mobile-link-icon">◈</span>
-                        <span>
-                            <strong>{{ __('Beveiliging') }}</strong>
-                            <small>{{ __('Login en apparaten') }}</small>
-                        </span>
-                        <span>→</span>
-                    </a>
-                @endif
-
-                @if (
-                    $layoutIsAdmin &&
-                    $hasAdmin
-                )
-                    <a
-                        class="expert-mobile-link {{ request()->routeIs('admin.*') ? 'active' : '' }}"
-                        href="{{ route('admin.dashboard') }}"
-                    >
-                        <span class="expert-mobile-link-icon">⌁</span>
-                        <span>
-                            <strong>Admin</strong>
-                            <small>{{ __('Applicatiebeheer') }}</small>
-                        </span>
-                        <span>→</span>
-                    </a>
-                @endif
             @endauth
-        </nav>
 
-        <div class="expert-mobile-footer">
+            <nav class="msn-drawer-nav" aria-label="{{ __('Mobiele navigatie') }}">
+                <p class="msn-menu-label">{{ __('Workspace') }}</p>
+
+                <a class="msn-drawer-link" href="{{ route('home') }}" @if (request()->routeIs('home')) aria-current="page" @endif>
+                    <span><strong>Studio</strong><small>{{ __('Home en editor-start') }}</small></span>
+                    <i aria-hidden="true">→</i>
+                </a>
+
+                <a class="msn-drawer-link" href="{{ route('video-optimizer.index') }}" @if (request()->routeIs('video-optimizer.*')) aria-current="page" @endif>
+                    <span><strong>{{ __('Video Optimizer') }}</strong><small>{{ __('MP4/MOV optimaliseren') }}</small></span>
+                    <i aria-hidden="true">→</i>
+                </a>
+
+                @if ($hasLiveCounts)
+                    <a class="msn-drawer-link" href="{{ route('live-counts.index') }}" @if (request()->routeIs('live-counts.*') || request()->routeIs('tiktok-counter.*') || request()->routeIs('tiktok-follower-counter.*')) aria-current="page" @endif>
+                        <span><strong>{{ __("Live Counts") }}</strong><small>{{ __('Kies je live counter') }}</small></span>
+                        <i aria-hidden="true">→</i>
+                    </a>
+                @endif
+
+                @if ($hasTikTokDownloader)
+                    <a class="msn-drawer-link" href="{{ route('tiktok-downloader.index') }}" @if (request()->routeIs('tiktok-downloader.*')) aria-current="page" @endif>
+                        <span><strong>TikTok Downloader</strong><small>{{ __('Video, MP3 en foto’s opslaan') }}</small></span>
+                        <i aria-hidden="true">→</i>
+                    </a>
+                @endif
+
+                @if ($hasYouTubeDownloader)
+                    <a class="msn-drawer-link" href="{{ route('youtube-downloader.index') }}" @if (request()->routeIs('youtube-downloader.*')) aria-current="page" @endif>
+                        <span><strong>YouTube Downloader</strong></span>
+                        <i aria-hidden="true">→</i>
+                    </a>
+                @endif
+
+                <a class="msn-drawer-link" href="{{ route('tiktok-studio.index') }}" @if (request()->routeIs('tiktok-studio.*')) aria-current="page" @endif>
+                    <span><strong>TikTok Upload Studio</strong><small>{{ __('Video, muziek en TikTok-concepten') }}</small></span>
+                    <i aria-hidden="true">→</i>
+                </a>
+
+                @auth
+                    @if ($hasImagesIndex)
+                        <a class="msn-drawer-link" href="{{ route('images.index') }}" @if (request()->routeIs('images.*') && ! request()->routeIs('images.photext')) aria-current="page" @endif>
+                            <span><strong>{{ __('Mijn afbeeldingen') }}</strong><small>{{ __('Projecten en versies') }}</small></span>
+                            <i aria-hidden="true">→</i>
+                        </a>
+                    @endif
+
+                    @if (\Illuminate\Support\Facades\Route::has('images.photext'))
+                        <a class="msn-drawer-link" href="{{ route('images.photext') }}" @if (request()->routeIs('images.photext')) aria-current="page" @endif>
+                            <span><strong>AI Text Editor</strong></span>
+                            <i aria-hidden="true">→</i>
+                        </a>
+                    @endif
+
+                    <p class="msn-menu-label">{{ __('Account') }}</p>
+
+                    @if ($hasAccount)
+                        <a class="msn-drawer-link" href="{{ route('account') }}" @if (request()->routeIs('account')) aria-current="page" @endif>
+                            <span><strong>{{ __('Account') }}</strong><small>{{ __('Profiel en voorkeuren') }}</small></span>
+                            <i aria-hidden="true">→</i>
+                        </a>
+                    @endif
+
+                    @if ($hasSecurity)
+                        <a class="msn-drawer-link" href="{{ route('security.index') }}" @if (request()->routeIs('security.*')) aria-current="page" @endif>
+                            <span><strong>{{ __('Beveiliging') }}</strong><small>{{ __('Login en apparaten') }}</small></span>
+                            <i aria-hidden="true">→</i>
+                        </a>
+                    @endif
+
+                    @if (
+                        $layoutIsAdmin &&
+                        $hasAdmin
+                    )
+                        <a class="msn-drawer-link" href="{{ route('admin.dashboard') }}" @if (request()->routeIs('admin.*')) aria-current="page" @endif>
+                            <span><strong>Admin</strong><small>{{ __('Applicatiebeheer') }}</small></span>
+                            <i aria-hidden="true">→</i>
+                        </a>
+                    @endif
+                @endauth
+            </nav>
+        </div>
+
+        <div class="msn-drawer-foot">
             @guest
-                <a
-                    class="expert-mobile-auth"
-                    href="{{ route('login') }}"
-                >
-                    {{ __('Inloggen') }}
-                </a>
+                <a class="msn-btn msn-btn-ghost" href="{{ route('login') }}">{{ __('Inloggen') }}</a>
 
-                <a
-                    class="expert-mobile-auth expert-mobile-auth-primary"
-                    href="{{ route('register') }}"
-                >
-                    {{ __('Gratis starten') }}
-                </a>
+                <a class="msn-btn msn-btn-solid" href="{{ route('register') }}">{{ __('Gratis starten') }}</a>
             @else
-                <form
-                    method="POST"
-                    action="{{ route('logout') }}"
-                >
+                <form method="POST" action="{{ route('logout') }}">
                     @csrf
 
-                    <button
-                        class="expert-mobile-logout"
-                        type="submit"
-                    >
+                    <button class="msn-logout" type="submit">
                         <span>{{ __('Uitloggen') }}</span>
-                        <span>↗</span>
+                        <span aria-hidden="true">↗</span>
                     </button>
                 </form>
             @endguest
@@ -9129,7 +8551,8 @@
                             '100%';
 
                         body.classList.add(
-                            'studio-menu-open'
+                            'studio-menu-open',
+                            'msn-lock'
                         );
 
                         window.setTimeout(
@@ -9142,7 +8565,8 @@
                         );
                     } else {
                         body.classList.remove(
-                            'studio-menu-open'
+                            'studio-menu-open',
+                            'msn-lock'
                         );
 
                         body.style.position =
@@ -9291,11 +8715,16 @@
                             mobileMenuOpen &&
                             mobileDrawer
                         ) {
-                            const focusable = Array.from(
-                                mobileDrawer.querySelectorAll(
-                                    'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
-                                )
-                            );
+                            const focusable =
+                                Array.from(
+                                    mobileDrawer.querySelectorAll(
+                                        'a[href], button:not([disabled]), input, [tabindex]:not([tabindex="-1"])'
+                                    )
+                                ).filter(
+                                    function (el) {
+                                        return el.offsetParent !== null;
+                                    }
+                                );
 
                             if (focusable.length) {
                                 const first = focusable[0];
@@ -9323,14 +8752,17 @@
                             return;
                         }
 
-                        if (mobileMenuOpen) {
-                            menuToggle?.focus({
-                                preventScroll: true
-                            });
-                        }
+                        const hadMobileMenu = mobileMenuOpen;
+                        const hadAccountMenu = accountMenuOpen;
 
                         setMobileMenu(false);
                         setAccountMenu(false);
+
+                        if (hadMobileMenu) {
+                            menuToggle?.focus({ preventScroll: true });
+                        } else if (hadAccountMenu) {
+                            accountTrigger?.focus({ preventScroll: true });
+                        }
                     }
                 );
 
@@ -9615,7 +9047,7 @@
 
                         if (
                             window.innerWidth >
-                            1280
+                            1100
                         ) {
                             setMobileMenu(false);
                         }
