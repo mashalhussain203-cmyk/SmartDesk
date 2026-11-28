@@ -1964,6 +1964,252 @@ body {
     #msHome .ms-final { padding-bottom: 48px; }
 }
 
+
+/* ==========================================================================
+   MASHAL STUDIO — FOREST / CHAMPAGNE SIGNATURE FINISH
+   Bespoke homepage art direction. Functional markup and upload workflow stay intact.
+   ========================================================================== */
+:root {
+    --ms-bg: #070b09;
+    --ms-bg-2: #0a100d;
+    --ms-panel: #0e1712;
+    --ms-panel-2: #142019;
+    --ms-panel-3: #1a2a20;
+    --ms-text: #f5f4ed;
+    --ms-text-2: #c9d0c8;
+    --ms-muted: #929e93;
+    --ms-muted-2: #667368;
+    --ms-line: rgba(224, 232, 219, .09);
+    --ms-line-2: rgba(224, 232, 219, .16);
+    --ms-accent: #83b69a;
+    --ms-accent-2: #c8a96b;
+    --ms-accent-3: #d7e8d8;
+    --ms-warm: #d5bd8a;
+    --ms-success: #91d6a8;
+    --ms-shadow: 0 42px 120px rgba(0,0,0,.48);
+}
+#msHome {
+    color: #f5f4ed;
+    background:
+        radial-gradient(ellipse at 82% 5%, rgba(80,132,99,.17), transparent 34rem),
+        radial-gradient(ellipse at 8% 32%, rgba(194,164,103,.055), transparent 30rem),
+        linear-gradient(180deg, #080d0a 0%, #0a100d 48%, #080c09 100%);
+}
+#msHome::before {
+    opacity: .20;
+    background-image:
+        linear-gradient(rgba(220,232,218,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(220,232,218,.035) 1px, transparent 1px);
+    background-size: 72px 72px;
+}
+#msHome::after {
+    opacity: .5;
+    background: radial-gradient(circle at var(--mx, 70%) var(--my, 12%), rgba(143,190,154,.10), transparent 20rem);
+}
+#msHome .ms-kicker { color: #c4aa78; letter-spacing: .19em; }
+#msHome .ms-kicker::before {
+    width: 18px; height: 1px; border-radius: 0;
+    background: linear-gradient(90deg, #d6bd8b, #83b69a);
+    box-shadow: 0 0 18px rgba(197,171,116,.32);
+}
+#msHome .ms-heading,
+#msHome .ms-flow-copy h2,
+#msHome .ms-faq-side h2 { color: #f5f4ed; }
+#msHome .ms-heading em { color: #8e9b90; }
+#msHome .ms-hero { min-height: min(900px, calc(100svh - 76px)); padding-top: 92px; }
+#msHome .ms-hero-orbit {
+    width: 850px; height: 850px; right: -210px; top: -260px;
+    border-color: rgba(133,182,151,.12);
+    box-shadow: inset 0 0 100px rgba(133,182,151,.025);
+}
+#msHome .ms-hero-orbit::before { border-color: rgba(205,180,126,.09); }
+#msHome .ms-hero-orbit::after { border-color: rgba(133,182,151,.10); }
+#msHome .ms-hero-title {
+    font-size: clamp(58px, 6.6vw, 102px);
+    line-height: .94; letter-spacing: -.075em; font-weight: 720;
+}
+#msHome .ms-hero-title .muted { color: #849187; }
+#msHome .ms-hero-title .gradient {
+    background: linear-gradient(112deg, #f3eddf 0%, #d7c18e 38%, #a8c9ae 76%, #e5e8d9 100%);
+    -webkit-background-clip: text; background-clip: text;
+}
+#msHome .ms-hero-lead { color: #a4afa5; max-width: 570px; font-size: 15px; line-height: 1.95; }
+#msHome .ms-proof-item { color: #87958a; }
+#msHome .ms-proof-item::before { background: #a9c6a9; box-shadow: 0 0 0 4px rgba(145,214,168,.08); }
+#msHome .ms-button {
+    min-height: 54px; border-radius: 8px; letter-spacing: .025em;
+    border-color: rgba(210,222,207,.17); background: rgba(255,255,255,.025);
+}
+#msHome .ms-button--primary {
+    --btn-border: rgba(191,169,119,.58);
+    --btn-bg: linear-gradient(125deg, #d0b77f 0%, #a88d5b 48%, #6f9c7d 100%);
+    --btn-color: #101710;
+    color: #101710;
+    box-shadow: 0 18px 48px rgba(130,117,77,.18), inset 0 1px 0 rgba(255,255,255,.38);
+}
+#msHome .ms-button--primary:hover {
+    box-shadow: 0 22px 54px rgba(130,117,77,.26), inset 0 1px 0 rgba(255,255,255,.42);
+}
+#msHome .ms-button--ghost { color: #d8dfd7; background: rgba(12,21,15,.58); }
+#msHome .ms-button--ghost:hover { border-color: rgba(174,207,177,.42); background: rgba(91,132,100,.10); }
+#msHome .ms-studio-glow {
+    opacity: .48;
+    background:
+        radial-gradient(circle at 30% 10%, rgba(111,157,122,.34), transparent 46%),
+        radial-gradient(circle at 78% 82%, rgba(195,166,107,.19), transparent 44%);
+}
+#msHome .ms-studio-card {
+    padding: 10px; border-radius: 18px;
+    border-color: rgba(213,225,209,.17);
+    background: linear-gradient(145deg, rgba(214,228,211,.10), rgba(255,255,255,.012));
+    box-shadow: 0 55px 140px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.07);
+}
+#msHome .ms-studio-window { border-radius: 12px; background: #0b120d; }
+#msHome .ms-windowbar { background: #111b14; border-color: rgba(224,232,219,.09); }
+#msHome .ms-window-dot:nth-child(1) { background: #c7a96d; }
+#msHome .ms-window-dot:nth-child(2) { background: #86b797; }
+#msHome .ms-window-dot:nth-child(3) { background: #d8dfce; }
+#msHome .ms-window-title { color: #9aa79b; }
+#msHome .ms-window-secure { color: #9bb19d; }
+#msHome .ms-dropzone {
+    min-height: 440px; border-color: rgba(147,187,151,.38); border-radius: 10px;
+    background:
+        radial-gradient(circle at 50% 18%, rgba(102,151,111,.15), transparent 19rem),
+        linear-gradient(180deg, rgba(255,255,255,.018), rgba(255,255,255,.003));
+}
+#msHome .ms-dropzone:hover,
+#msHome .ms-dropzone.is-dragging {
+    border-color: rgba(202,177,119,.82);
+    background: radial-gradient(circle at 50% 18%, rgba(120,157,113,.20), transparent 20rem), rgba(255,255,255,.012);
+}
+#msHome .ms-dropzone::after { border-color: rgba(196,172,119,.20); }
+#msHome .ms-upload-icon {
+    color: #d7c18e; border-color: rgba(199,174,119,.34); border-radius: 14px;
+    background: linear-gradient(145deg, rgba(197,171,116,.15), rgba(107,157,119,.09));
+}
+#msHome .ms-upload-icon::after { border-color: rgba(145,187,151,.15); }
+#msHome .ms-upload-choose,
+#msHome .ms-preview-submit {
+    border: 1px solid rgba(198,174,121,.54); border-radius: 7px;
+    color: #111810; background: linear-gradient(125deg, #d3bd8b, #8eae8d);
+    box-shadow: 0 12px 30px rgba(115,132,87,.16);
+}
+#msHome .ms-format { border-radius: 5px; color: #a1afa1; }
+#msHome .ms-signal { border-color: rgba(220,232,218,.10); background: rgba(255,255,255,.012); }
+#msHome .ms-signal-item + .ms-signal-item { border-color: rgba(220,232,218,.09); }
+#msHome .ms-signal-icon {
+    color: #d0b77f; border-color: rgba(205,184,137,.20);
+    background: linear-gradient(145deg, rgba(197,171,116,.09), rgba(133,182,151,.035));
+}
+#msHome .ms-signal-item strong { color: #dce4da; }
+#msHome .ms-signal-item span { color: #89978b; }
+#msHome .ms-corporate,
+#msHome .ms-section--soft {
+    border-color: rgba(220,232,218,.09);
+    background: linear-gradient(180deg, rgba(255,255,255,.018), rgba(255,255,255,.004)), rgba(10,17,12,.42);
+}
+#msHome .ms-service-card,
+#msHome .ms-bento-card {
+    border-color: rgba(220,232,218,.10);
+    background: linear-gradient(145deg, rgba(20,33,24,.92), rgba(11,17,13,.96));
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.025);
+}
+#msHome .ms-service-card:hover,
+#msHome .ms-bento-card:hover {
+    border-color: rgba(193,170,119,.38);
+    background: linear-gradient(145deg, rgba(27,45,32,.96), rgba(12,19,14,.98));
+    box-shadow: 0 24px 70px rgba(0,0,0,.25);
+}
+#msHome .ms-service-icon,
+#msHome .ms-editor-tool-icon {
+    color: #d2b982; border-color: rgba(202,177,119,.20);
+    background: rgba(193,170,119,.055);
+}
+#msHome .ms-service-arrow { color: #cbb17c; }
+#msHome .ms-editor-shell {
+    border-color: rgba(220,232,218,.13); border-radius: 15px;
+    background: #0b120d; box-shadow: 0 48px 120px rgba(0,0,0,.46);
+}
+#msHome .ms-editor-sidebar,
+#msHome .ms-editor-inspector { background: #101a13; }
+#msHome .ms-editor-sidebar { border-color: rgba(220,232,218,.09); }
+#msHome .ms-editor-inspector { border-color: rgba(220,232,218,.09); }
+#msHome .ms-editor-tool.active {
+    color: #e7eee5;
+    background: linear-gradient(90deg, rgba(126,171,132,.16), rgba(126,171,132,.025));
+}
+#msHome .ms-editor-tool.active::after { background: linear-gradient(180deg, #d2b982, #82b493); }
+#msHome .ms-editor-canvas {
+    background:
+        linear-gradient(45deg, #141c15 25%, transparent 25%),
+        linear-gradient(-45deg, #141c15 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #141c15 75%),
+        linear-gradient(-45deg, transparent 75%, #141c15 75%),
+        #0a100c;
+}
+#msHome .ms-bento-index,
+#msHome .ms-flow-number { color: #cdb783; }
+#msHome .ms-flow-step { border-color: rgba(220,232,218,.10); }
+#msHome .ms-flow-step:hover { border-color: rgba(193,170,119,.34); background: rgba(115,151,117,.045); }
+#msHome .ms-workspace {
+    border-color: rgba(220,232,218,.11);
+    background: linear-gradient(125deg, rgba(25,42,29,.92), rgba(12,19,14,.96));
+}
+#msHome .ms-library-window { border-color: rgba(220,232,218,.12); background: #0b120d; }
+#msHome .ms-library-head { background: #111b14; }
+#msHome .ms-library-thumb { background-color: #19241b; }
+#msHome .ms-faq-item { border-color: rgba(220,232,218,.11); }
+#msHome .ms-faq-question { color: #e6ece4; }
+#msHome .ms-faq-question:hover { color: #d4bd8c; }
+#msHome .ms-faq-icon::before,
+#msHome .ms-faq-icon::after { background: #cbb17c; }
+#msHome .ms-final-panel {
+    border-color: rgba(202,177,119,.20);
+    background:
+        radial-gradient(ellipse at 88% 18%, rgba(125,170,132,.18), transparent 25rem),
+        linear-gradient(125deg, #17251a 0%, #101a13 58%, #121811 100%);
+    box-shadow: 0 36px 100px rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.045);
+}
+#msHome .ms-final-panel::before { border-color: rgba(210,190,143,.10); }
+#msHome a:focus-visible,
+#msHome button:focus-visible,
+#msHome [tabindex]:focus-visible {
+    outline: 2px solid #d5bd8a; outline-offset: 4px;
+}
+@media (max-width: 1050px) {
+    #msHome .ms-hero { min-height: auto; padding: 76px 0 72px; }
+    #msHome .ms-hero-grid { grid-template-columns: minmax(0,1fr); gap: 48px; }
+    #msHome .ms-hero-copy { max-width: 800px; }
+    #msHome .ms-studio-wrap { width: min(100%, 760px); margin-inline: auto; }
+}
+@media (max-width: 700px) {
+    #msHome .ms-shell { width: min(calc(100% - 32px), 1380px); }
+    #msHome .ms-hero { padding: 54px 0 48px; }
+    #msHome .ms-hero-title { font-size: clamp(47px, 13vw, 72px); }
+    #msHome .ms-hero-lead { font-size: 14px; line-height: 1.8; }
+    #msHome .ms-hero-actions { display: grid; grid-template-columns: 1fr; }
+    #msHome .ms-hero-actions .ms-button { width: 100%; }
+    #msHome .ms-studio-card { padding: 6px; border-radius: 13px; }
+    #msHome .ms-windowbar { min-height: 46px; padding-inline: 10px; gap: 8px; }
+    #msHome .ms-window-secure { font-size: 8px; }
+    #msHome .ms-window-body { padding: 9px; }
+    #msHome .ms-dropzone { min-height: 360px; padding: 18px; }
+    #msHome .ms-upload-empty h2 { font-size: 24px; }
+    #msHome .ms-signal-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    #msHome .ms-signal-item { min-height: 78px; padding: 14px 10px; }
+    #msHome .ms-signal-item + .ms-signal-item { border-left: 0; }
+    #msHome .ms-signal-item:nth-child(even) { border-left: 1px solid rgba(220,232,218,.09); }
+    #msHome .ms-signal-item:nth-child(n+3) { border-top: 1px solid rgba(220,232,218,.09); }
+}
+@media (prefers-reduced-motion: reduce) {
+    #msHome *, #msHome *::before, #msHome *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
 </style>
 @endpush
 
