@@ -7264,6 +7264,33 @@
         #studioHeader .expert-brand-copy small { display: none !important; }
         #studioMobileDrawer.expert-mobile-drawer { width: 100vw !important; border-radius: 0 !important; }
       }
+
+      /* The hamburger lives INSIDE .expert-nav-right. Keep that parent visible on mobile. */
+      @media screen and (max-width: 1280px) {
+        #studioHeader .expert-nav {
+          grid-template-columns: minmax(0, 1fr) auto !important;
+        }
+        #studioHeader .expert-nav-right {
+          display: flex !important;
+          min-width: 50px !important;
+          justify-content: flex-end !important;
+          align-items: center !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+        }
+        #studioHeader .expert-nav-right > :not(#studioMenuToggle) {
+          display: none !important;
+        }
+        #studioHeader #studioMenuToggle {
+          display: grid !important;
+          visibility: visible !important;
+          opacity: 1 !important;
+          position: relative !important;
+          inset: auto !important;
+          margin: 0 !important;
+          flex: 0 0 50px !important;
+        }
+      }
     </style>
 
 </head>
