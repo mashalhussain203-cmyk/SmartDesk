@@ -130,3 +130,60 @@
 @media(min-width:1100px){#msHome .ms-hero-grid{grid-template-columns:.94fr 1.06fr}#msHome .ms-studio-card{transform:translateY(12px)}#msHome .ms-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:950px){#msHome .ms-studio-wrap:before{display:none}#msHome .ms-studio-card{transform:none}}
 @media(max-width:640px){#msHome .ms-studio-wrap:after{display:none}#msHome .ms-hero-title{max-width:100%}#msHome .ms-windowbar{gap:9px;padding:14px}#msHome .ms-window-secure{font-size:9px}#msHome .ms-window-body{padding:12px}#msHome .ms-upload-foot{font-size:9px}#msHome .ms-signal-item{padding:13px 10px;gap:8px}#msHome .ms-signal-item strong{font-size:10px}#msHome .ms-signal-item span{font-size:9px}#msHome .ms-final-panel:after{width:230px;height:230px;right:-80px;top:-100px}}
+
+
+/* Editorial luxury redesign inspired by the supplied reference */
+#msHome{--bg:#8c8175;--panel:#a59a8d;--panel2:#786e63;--line:rgba(245,239,226,.36);--text:#f4efe5;--muted:#e1d7c8;--mint:#e7ddcd;--mint2:#e7ddcd;background:#8c8175;color:#f4efe5;font-family:Arial,sans-serif}
+#msHome:before{opacity:.12;background-image:linear-gradient(90deg,rgba(255,255,255,.07),transparent 30%,rgba(0,0,0,.08))}
+#msHome .ms-shell{width:min(1320px,calc(100% - 7vw));}
+#msHome .ms-kicker{color:#e7ddcd;font-weight:400;letter-spacing:.18em;font-size:10px}
+#msHome .ms-kicker:before{background:#e7ddcd}
+#msHome .ms-hero{padding:7vw 0 8vw;background:transparent}
+#msHome .ms-hero-grid{grid-template-columns:1fr 1.15fr;gap:7vw;align-items:center}
+#msHome .ms-hero-copy{padding:3vw 0}
+#msHome .ms-hero-title,#msHome h2,#msHome .ms-heading,#msHome .ms-corporate-head h2,#msHome .ms-flow-copy h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;letter-spacing:-.045em;line-height:.98}
+#msHome .ms-hero-title{font-size:clamp(54px,8vw,112px);margin:24px 0;color:#f4efe5}
+#msHome .ms-hero-title .muted,#msHome .ms-hero-title .gradient{color:#e5dac9;-webkit-text-fill-color:unset;background:none}
+#msHome .ms-hero-lead,#msHome .ms-copy{font-family:Georgia,serif;color:#f0e7db;font-size:15px;line-height:1.75;max-width:500px}
+#msHome .ms-button,#msHome .ms-upload-choose,#msHome .ms-preview-submit{background:transparent!important;color:#f4efe5!important;border:1px solid rgba(245,239,226,.6)!important;border-radius:40px!important;box-shadow:none!important;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+#msHome .ms-button:hover,#msHome .ms-upload-choose:hover{background:#f4efe5!important;color:#71675c!important}
+#msHome .ms-proof{gap:8px}#msHome .ms-proof-item{color:#f0e7db;border-color:rgba(245,239,226,.3);background:transparent}
+#msHome .ms-studio-wrap{position:relative;transform:none!important}
+#msHome .ms-studio-card,#msHome .ms-studio-window{background:#756b61!important;border:1px solid rgba(245,239,226,.25)!important;border-radius:0!important;box-shadow:none!important}
+#msHome .ms-windowbar{background:#756b61;border-bottom:1px solid rgba(245,239,226,.24)}
+#msHome .ms-window-title,#msHome .ms-window-secure,#msHome .ms-upload-foot{color:#f0e7db}
+#msHome .ms-dropzone{border:1px solid rgba(245,239,226,.55)!important;border-radius:0!important;background:rgba(245,239,226,.04)!important;min-height:320px}
+#msHome .ms-upload-icon{color:#f4efe5!important;background:transparent!important;border:1px solid rgba(245,239,226,.45);border-radius:50%!important}
+#msHome .ms-dropzone h2{font-family:Georgia,serif;font-weight:400;color:#f4efe5}
+#msHome .ms-dropzone p{color:#e4d9ca}
+#msHome .ms-format{border:1px solid rgba(245,239,226,.35);background:transparent;color:#f4efe5;border-radius:0}
+#msHome .ms-corporate,#msHome .ms-section,#msHome .ms-section--soft,#msHome .ms-signal{background:#8c8175!important;color:#f4efe5}
+#msHome .ms-corporate{padding:8vw 0 6vw}
+#msHome .ms-corporate-head{display:grid;grid-template-columns:1fr .65fr;align-items:end;gap:4vw;margin-bottom:5vw}
+#msHome .ms-corporate-head h2,#msHome .ms-heading{font-size:clamp(38px,6vw,78px);color:#f4efe5}
+#msHome .ms-corporate-head p{font-family:Georgia,serif;color:#e5dac9;line-height:1.7}
+#msHome .ms-service-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw}
+#msHome .ms-service-card{position:relative;min-height:390px;padding:3vw;background:transparent!important;border:0!important;border-top:1px solid rgba(245,239,226,.55)!important;border-radius:0!important;box-shadow:none!important;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+#msHome .ms-service-card:nth-child(even){margin-top:7vw}
+#msHome .ms-service-card h3{font-family:Georgia,serif;font-size:clamp(36px,5vw,68px);font-weight:400;color:#f4efe5;letter-spacing:-.04em}
+#msHome .ms-service-card p{color:#e4d9ca;max-width:360px;line-height:1.7;font-family:Georgia,serif}
+#msHome .ms-service-icon{color:#f4efe5;font-size:26px;margin-bottom:auto}
+#msHome .ms-service-arrow{color:#f4efe5}
+#msHome .ms-service-card:hover{transform:translateY(-5px);background:rgba(255,255,255,.035)!important}
+#msHome .ms-corporate-note{color:#e4d9ca;font-family:Georgia,serif}
+#msHome .ms-signal-grid{border-block:1px solid rgba(245,239,226,.35);gap:0}
+#msHome .ms-signal-item{border-right:1px solid rgba(245,239,226,.25);background:transparent}
+#msHome .ms-signal-item strong,#msHome .ms-signal-item span,#msHome .ms-signal-icon{color:#f4efe5}
+#msHome .ms-editor-shell,#msHome .ms-bento-card,#msHome .ms-flow-step,#msHome .ms-faq-item{background:rgba(80,70,60,.18)!important;border:1px solid rgba(245,239,226,.28)!important;border-radius:0!important;box-shadow:none!important}
+#msHome .ms-editor-shell{border-radius:0!important}
+#msHome .ms-editor-sidebar,#msHome .ms-editor-inspector{background:#786e63!important;color:#f4efe5}
+#msHome .ms-editor-label,#msHome .ms-inspector-title,#msHome .ms-editor-tool,#msHome .ms-field label{color:#f4efe5}
+#msHome .ms-editor-canvas{background:#a59a8d!important}
+#msHome .ms-demo-image{filter:sepia(.22) saturate(.7)}
+#msHome .ms-bento-card h3,#msHome .ms-flow-step h3,#msHome .ms-faq-item h3{font-family:Georgia,serif;font-weight:400;color:#f4efe5}
+#msHome .ms-bento-card p,#msHome .ms-flow-step p,#msHome .ms-faq-item p{color:#e4d9ca}
+#msHome .ms-fake-input,#msHome .ms-fake-toggle{background:transparent;border-color:rgba(245,239,226,.4);color:#f4efe5}
+#msHome .ms-scroll-progress{background:rgba(245,239,226,.3)}
+#msHome #msScrollProgress{background:#f4efe5}
+@media(max-width:850px){#msHome .ms-hero-grid{grid-template-columns:1fr;gap:35px}#msHome .ms-hero{padding:45px 0}#msHome .ms-corporate-head{grid-template-columns:1fr}#msHome .ms-service-grid{grid-template-columns:1fr}#msHome .ms-service-card:nth-child(even){margin-top:0}#msHome .ms-service-card{min-height:280px;padding:28px 10px}}
+@media(max-width:540px){#msHome .ms-shell{width:calc(100% - 34px)}#msHome .ms-hero-title{font-size:55px}#msHome .ms-service-card{min-height:240px}#msHome .ms-dropzone{min-height:260px}}
