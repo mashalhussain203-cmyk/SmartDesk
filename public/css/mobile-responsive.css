@@ -833,3 +833,135 @@ body:has(#msHome) #msHome .ms-preview-change{
     body:has(#msHome) #msHome .ms-dropzone,
     body:has(#msHome) #msHome .ms-upload-choose{transition:none!important}
 }
+
+
+/* MASHAL STUDIO — ART-DIRECTION: THE DARKROOM / NOT A GENERIC UPLOAD CARD */
+body:has(#msHome) #msHome .ms-studio-wrap{isolation:isolate!important;perspective:1200px!important}
+body:has(#msHome) #msHome .ms-studio-card{
+  padding:clamp(12px,2vw,22px)!important;border-radius:4px 34px 4px 34px!important;
+  background:
+    radial-gradient(ellipse at 92% 8%,rgba(190,151,108,.22),transparent 30%),
+    linear-gradient(132deg,#211812 0%,#493629 44%,#2d2119 100%)!important;
+  border:1px solid rgba(226,198,163,.58)!important;
+  box-shadow:18px 22px 0 rgba(71,52,37,.16),0 38px 90px rgba(31,21,15,.36)!important;
+  transform:rotate(-.35deg)!important;
+}
+body:has(#msHome) #msHome .ms-studio-window{
+  border:0!important;border-radius:0 23px 0 23px!important;background:#30231b!important;
+}
+body:has(#msHome) #msHome .ms-windowbar{
+  min-height:84px!important;padding:18px 25px!important;
+  background:linear-gradient(90deg,#2b1f18 0%,#493628 72%,#5a4431 100%)!important;
+  border-bottom:1px solid rgba(221,192,157,.28)!important;
+}
+body:has(#msHome) #msHome .ms-window-title{
+  font-family:Georgia,"Times New Roman",serif!important;font-size:19px!important;
+  font-weight:400!important;letter-spacing:-.02em!important;
+}
+body:has(#msHome) #msHome .ms-window-dots{gap:5px!important}
+body:has(#msHome) #msHome .ms-window-dot{width:7px!important;height:7px!important;background:#c7a77f!important}
+body:has(#msHome) #msHome .ms-window-secure{
+  border-radius:2px!important;text-transform:uppercase!important;font-size:9px!important;
+  letter-spacing:.18em!important;padding:10px 14px!important;
+  background:transparent!important;border-color:rgba(222,198,166,.48)!important;
+}
+body:has(#msHome) #msHome .ms-window-body{
+  padding:clamp(14px,2.4vw,27px)!important;
+  background:linear-gradient(135deg,#30231b,#3a2a20)!important;
+}
+body:has(#msHome) #msHome .ms-dropzone{
+  min-height:clamp(390px,43vw,500px)!important;
+  padding:clamp(48px,7vw,78px) 25px 42px!important;
+  border:1px solid #b89a76!important;border-radius:0!important;
+  background:
+    linear-gradient(90deg,rgba(117,84,55,.055) 1px,transparent 1px),
+    linear-gradient(rgba(117,84,55,.055) 1px,transparent 1px),
+    radial-gradient(ellipse at 50% 20%,#fffaf1 0%,#eee2d1 58%,#e4d3bd 100%)!important;
+  background-size:34px 34px,34px 34px,auto!important;
+  box-shadow:inset 0 0 0 8px rgba(255,255,255,.2),inset 0 0 70px rgba(112,78,48,.09)!important;
+  clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)!important;
+}
+body:has(#msHome) #msHome .ms-dropzone:before{
+  inset:13px!important;border:1px solid rgba(112,78,48,.22)!important;border-radius:0!important;
+}
+body:has(#msHome) #msHome .ms-dropzone:after{
+  content:"MASHAL STUDIO     /     IMAGE INTAKE     /     001"!important;
+  top:25px!important;left:25px!important;right:auto!important;
+  color:#987b5c!important;font-family:Arial,sans-serif!important;
+  font-size:9px!important;letter-spacing:.24em!important;font-weight:800!important;
+}
+body:has(#msHome) #msHome .ms-upload-empty{
+  width:min(100%,620px)!important;display:grid!important;
+  grid-template-columns:112px minmax(0,1fr)!important;
+  grid-template-areas:"icon title" "icon copy" "button button" "formats formats"!important;
+  column-gap:25px!important;align-items:center!important;text-align:left!important;
+}
+body:has(#msHome) #msHome .ms-upload-icon{
+  grid-area:icon!important;align-self:center!important;
+  width:104px!important;height:104px!important;margin:0!important;
+  border-radius:50%!important;border:1px solid #aa8966!important;
+  background:radial-gradient(circle at 35% 28%,#fff8ed,#d9c3a7 70%,#c6a987)!important;
+  color:#563c29!important;font-family:Georgia,serif!important;font-size:52px!important;
+  box-shadow:0 0 0 9px rgba(159,125,91,.09),0 0 0 18px rgba(159,125,91,.055),0 16px 35px rgba(86,60,41,.16)!important;
+  animation:msDarkroomFloat 5s ease-in-out infinite!important;
+}
+body:has(#msHome) #msHome .ms-upload-empty h2{
+  grid-area:title!important;align-self:end!important;margin:0 0 8px!important;
+  max-width:470px!important;font-family:Georgia,"Times New Roman",serif!important;
+  font-size:clamp(34px,4.7vw,58px)!important;line-height:.98!important;
+  letter-spacing:-.065em!important;font-weight:400!important;color:#38271b!important;
+  -webkit-text-fill-color:#38271b!important;
+}
+body:has(#msHome) #msHome .ms-upload-empty p{
+  grid-area:copy!important;align-self:start!important;margin:0 0 25px!important;
+  max-width:410px!important;color:#76604a!important;-webkit-text-fill-color:#76604a!important;
+  font-size:13px!important;line-height:1.75!important;
+}
+body:has(#msHome) #msHome .ms-upload-choose{
+  grid-area:button!important;justify-self:center!important;
+  min-width:min(100%,310px)!important;min-height:62px!important;
+  border-radius:0!important;border:1px solid #2c1d13!important;
+  background:linear-gradient(105deg,#2d1e15,#694a31 55%,#3b291d)!important;
+  color:#fff6e9!important;-webkit-text-fill-color:#fff6e9!important;
+  font-size:11px!important;letter-spacing:.23em!important;
+  box-shadow:7px 7px 0 #c6a987,0 16px 28px rgba(59,41,29,.18)!important;
+  clip-path:polygon(0 0,calc(100% - 16px) 0,100% 16px,100% 100%,0 100%)!important;
+}
+body:has(#msHome) #msHome .ms-upload-choose:hover{
+  transform:translate(2px,2px)!important;box-shadow:4px 4px 0 #c6a987,0 12px 20px rgba(59,41,29,.18)!important;
+}
+body:has(#msHome) #msHome .ms-format-row{
+  grid-area:formats!important;justify-content:center!important;gap:0!important;margin-top:27px!important;
+  border-top:1px solid rgba(121,91,62,.24)!important;padding-top:17px!important;
+}
+body:has(#msHome) #msHome .ms-format{
+  min-width:70px!important;padding:7px 15px!important;border:0!important;
+  border-right:1px solid rgba(121,91,62,.22)!important;border-radius:0!important;
+  background:transparent!important;color:#775b40!important;-webkit-text-fill-color:#775b40!important;
+  font-size:9px!important;letter-spacing:.16em!important;
+}
+body:has(#msHome) #msHome .ms-format:last-child{border-right:0!important}
+body:has(#msHome) #msHome .ms-upload-foot{
+  padding:19px 3px 4px!important;text-transform:uppercase!important;
+  font-size:9px!important;letter-spacing:.16em!important;color:#d8c3a8!important;
+}
+body:has(#msHome) #msHome .ms-upload-foot span{color:#d8c3a8!important}
+@keyframes msDarkroomFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@media(max-width:600px){
+ body:has(#msHome) #msHome .ms-studio-card{transform:none!important;border-radius:3px 23px 3px 23px!important;padding:8px!important}
+ body:has(#msHome) #msHome .ms-windowbar{min-height:67px!important;padding:13px 12px!important;gap:8px!important}
+ body:has(#msHome) #msHome .ms-window-title{font-size:14px!important}
+ body:has(#msHome) #msHome .ms-window-secure{font-size:8px!important;letter-spacing:.1em!important;padding:8px!important}
+ body:has(#msHome) #msHome .ms-window-body{padding:9px!important}
+ body:has(#msHome) #msHome .ms-dropzone{min-height:430px!important;padding:55px 16px 24px!important;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%)!important}
+ body:has(#msHome) #msHome .ms-dropzone:after{top:22px!important;left:18px!important;font-size:7px!important;letter-spacing:.15em!important}
+ body:has(#msHome) #msHome .ms-upload-empty{grid-template-columns:1fr!important;grid-template-areas:"icon" "title" "copy" "button" "formats"!important;justify-items:center!important;text-align:center!important;row-gap:0!important}
+ body:has(#msHome) #msHome .ms-upload-icon{width:78px!important;height:78px!important;font-size:40px!important;margin:0 0 23px!important}
+ body:has(#msHome) #msHome .ms-upload-empty h2{font-size:36px!important;max-width:330px!important;margin-bottom:12px!important}
+ body:has(#msHome) #msHome .ms-upload-empty p{font-size:12px!important;margin-bottom:24px!important;max-width:300px!important}
+ body:has(#msHome) #msHome .ms-upload-choose{width:calc(100% - 16px)!important;min-width:0!important;min-height:58px!important;font-size:10px!important;letter-spacing:.17em!important}
+ body:has(#msHome) #msHome .ms-format-row{width:100%!important;flex-wrap:wrap!important;margin-top:24px!important;padding-top:13px!important}
+ body:has(#msHome) #msHome .ms-format{min-width:0!important;padding:7px 9px!important;font-size:8px!important;letter-spacing:.1em!important}
+ body:has(#msHome) #msHome .ms-upload-foot{font-size:8px!important;letter-spacing:.08em!important;gap:8px!important}
+}
+@media(prefers-reduced-motion:reduce){body:has(#msHome) #msHome .ms-upload-icon{animation:none!important}}
