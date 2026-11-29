@@ -631,3 +631,35 @@ body:has(#msHome) .studio-header-expert .expert-new-project { background: #cef5d
     #msHome .ms-hero-title { font-size: clamp(32px, 9vw, 44px); }
     #msHome .ms-window-body { padding: 12px; }
 }
+
+/* MASHAL STUDIO HOMEPAGE — FINAL WARM BROWN OVERRIDE */
+body:has(#msHome){--ms-bg:#a99a88!important;--ms-bg-2:#968675!important;--ms-panel:#e8dfd2!important;--ms-panel-2:#ded2c2!important;--ms-panel-3:#cbbba8!important;--ms-text:#30271f!important;--ms-text-2:#514336!important;--ms-muted:#746454!important;--ms-line:#b7a590!important;--ms-accent:#795b43!important;--ms-accent-2:#654a36!important;--ms-accent-3:#94765c!important;background:#a99a88!important;color:#30271f!important}
+body:has(#msHome) .studio-atmosphere,body:has(#msHome) .studio-main,body:has(#msHome) main{background:#a99a88!important}
+body:has(#msHome) .studio-atmosphere:before{background:linear-gradient(135deg,#b7a995 0%,#a99a88 52%,#8d7b68 100%)!important}
+body:has(#msHome) .studio-atmosphere:after,body:has(#msHome) .studio-orb{display:none!important}
+body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header){background:#796b5c!important;border-color:#c9b9a5!important;box-shadow:none!important}
+body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header) *,body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header) a,body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header) button{--nav-green:#eadfce!important;--nav-accent:#eadfce!important;--nav-accent-2:#d4c1a9!important;color:#f5eee4!important}
+body:has(#msHome) :is(.studio-header,.studio-header-expert) .expert-brand-mark{background:#b9a58e!important;color:#382b20!important;border:1px solid #d8c8b4!important}
+body:has(#msHome) :is(.studio-header,.studio-header-expert) :is(.expert-nav-link.active,.expert-new-project){background:#a88f75!important;border:1px solid #d8c8b4!important;color:#fff8ef!important;box-shadow:none!important}
+body:has(#msHome) .studio-footer{background:#766655!important;color:#f5eee4!important;border-color:#b7a590!important}
+body:has(#msHome) .studio-footer *{color:#f5eee4!important}
+body:has(#msHome) .studio-progress-bar{background:#d5c1a7!important}
+#msHome{color:#30271f!important;background:#a99a88!important}
+#msHome :is(.ms-hero,.ms-section,.ms-section--soft,.ms-signal,.ms-workspace,.ms-final){background:#a99a88!important;color:#30271f!important}
+#msHome .ms-hero{background:linear-gradient(135deg,#b7a995,#a99a88 58%,#95836f)!important}
+#msHome :is(.ms-hero-title,.ms-hero-title .muted,.ms-hero-title .gradient,.ms-heading,.ms-section-title,.ms-copy h2,.ms-flow-copy h2){color:#30271f!important;-webkit-text-fill-color:#30271f!important;background:none!important}
+#msHome :is(.ms-kicker,.ms-proof-item,.ms-upload-foot,.ms-signal-item p,.ms-window-title,.ms-window-secure,.ms-copy,.ms-field,.ms-faq-answer,.ms-flow-copy p,.ms-hero-lead){color:#655443!important}
+#msHome :is(.ms-studio-card,.ms-studio-window,.ms-library-window,.ms-bento-card,.ms-editor-shell,.ms-final-panel){background:#e8dfd2!important;color:#30271f!important;border:1px solid #b7a590!important;border-radius:3px!important;box-shadow:0 12px 32px rgba(58,42,27,.10)!important}
+#msHome :is(.ms-windowbar,.ms-editor-sidebar,.ms-editor-inspector,.ms-library-head){background:#ded2c2!important;color:#514336!important;border-color:#b7a590!important}
+#msHome :is(.ms-window-body,.ms-dropzone,.ms-editor-canvas,.ms-preview-area){background:#f0e9df!important;color:#30271f!important;border-color:#b7a590!important}
+#msHome :is(.ms-upload-icon,.ms-format,.ms-signal-icon,.ms-flow-number,.ms-editor-tool.active,.ms-fake-input,.ms-preview-change){background:#d3c2ae!important;color:#654a36!important;border:1px solid #b7a590!important;box-shadow:none!important}
+#msHome :is(.ms-button--primary,.ms-upload-choose,.ms-preview-submit,.ms-create-version){background:#70543d!important;color:#fff8ef!important;border:1px solid #70543d!important;border-radius:2px!important;box-shadow:none!important}
+#msHome .ms-button--ghost{background:transparent!important;color:#4b3828!important;border:1px solid #806b55!important;border-radius:2px!important}
+#msHome :is(.ms-button--primary,.ms-button--ghost,.ms-upload-choose,.ms-preview-submit,.ms-create-version):hover{background:#4f3928!important;color:#fff8ef!important;border-color:#4f3928!important}
+#msHome :is(.ms-faq-question,.ms-faq-item,.ms-flow-step,.ms-service-card,.ms-signal-item){color:#30271f!important;border-color:#b7a590!important}
+#msHome .ms-final-panel{background:#766655!important;color:#fff8ef!important}
+#msHome .ms-final-panel :is(h2,p){color:#fff8ef!important;-webkit-text-fill-color:#fff8ef!important}
+#msHome :is(input,select,textarea,.ms-fake-input){background:#f0e9df!important;color:#30271f!important;border-color:#b7a590!important}
+#msHome :is(a,button):focus-visible{outline:2px solid #70543d!important}
+#msHome :is(.ms-alert,.ms-format,.ms-status,.ms-badge){background:#d3c2ae!important;color:#4f3928!important;border-color:#b7a590!important}
+@media(max-width:800px){body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header){background:#796b5c!important}#msHome .ms-hero{background:linear-gradient(145deg,#b7a995,#a99a88)!important}}
