@@ -663,3 +663,82 @@ body:has(#msHome) .studio-progress-bar{background:#d5c1a7!important}
 #msHome :is(a,button):focus-visible{outline:2px solid #70543d!important}
 #msHome :is(.ms-alert,.ms-format,.ms-status,.ms-badge){background:#d3c2ae!important;color:#4f3928!important;border-color:#b7a590!important}
 @media(max-width:800px){body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header){background:#796b5c!important}#msHome .ms-hero{background:linear-gradient(145deg,#b7a995,#a99a88)!important}}
+
+
+/* MASHAL STUDIO — HOMEPAGE UPLOAD WINDOW: EXPLICIT BROWN PALETTE */
+body:has(#msHome) #msHome .ms-studio-wrap,
+body:has(#msHome) #msHome .ms-studio-card,
+body:has(#msHome) #msHome .ms-studio-window {
+    background: #665344 !important;
+    background-image: none !important;
+    border-color: #9c8269 !important;
+    color: #f5eee4 !important;
+    box-shadow: 0 22px 55px rgba(48, 35, 25, .22) !important;
+}
+body:has(#msHome) #msHome .ms-windowbar {
+    background: #49382b !important;
+    background-image: none !important;
+    border-color: #8d735a !important;
+    color: #f5eee4 !important;
+}
+body:has(#msHome) #msHome :is(.ms-window-title, .ms-window-secure, .ms-windowbar strong, .ms-windowbar span) {
+    color: #f5eee4 !important;
+    -webkit-text-fill-color: #f5eee4 !important;
+}
+body:has(#msHome) #msHome .ms-window-dot {
+    background: #b99f82 !important;
+    box-shadow: none !important;
+}
+body:has(#msHome) #msHome .ms-dropzone {
+    background: #eee5d8 !important;
+    background-image: none !important;
+    border-color: #b8a48d !important;
+    color: #49382b !important;
+}
+body:has(#msHome) #msHome :is(.ms-upload-empty, .ms-upload-empty *, .ms-dropzone h2, .ms-dropzone h3, .ms-dropzone p, .ms-dropzone strong, .ms-dropzone span) {
+    color: #49382b !important;
+    -webkit-text-fill-color: #49382b !important;
+}
+body:has(#msHome) #msHome .ms-upload-icon {
+    background: #dfd0bd !important;
+    border: 1px solid #b8a48d !important;
+    color: #70543d !important;
+    box-shadow: none !important;
+}
+body:has(#msHome) #msHome .ms-upload-icon svg,
+body:has(#msHome) #msHome .ms-upload-icon svg * {
+    color: #70543d !important;
+    stroke: #70543d !important;
+}
+body:has(#msHome) #msHome .ms-upload-choose {
+    background: #70543d !important;
+    background-image: none !important;
+    border: 1px solid #70543d !important;
+    color: #fff8ef !important;
+    -webkit-text-fill-color: #fff8ef !important;
+    box-shadow: none !important;
+}
+body:has(#msHome) #msHome .ms-upload-choose:hover {
+    background: #4f3928 !important;
+    border-color: #4f3928 !important;
+}
+body:has(#msHome) #msHome .ms-upload-foot,
+body:has(#msHome) #msHome .ms-upload-foot * {
+    color: #e8ddce !important;
+    -webkit-text-fill-color: #e8ddce !important;
+}
+body:has(#msHome) #msHome :is(.ms-format, .ms-upload-format, .ms-upload-limit, .ms-upload-meta) {
+    background: #dfd0bd !important;
+    border-color: #b8a48d !important;
+    color: #604832 !important;
+    -webkit-text-fill-color: #604832 !important;
+}
+body:has(#msHome) #msHome :is(.ms-studio-card *, .ms-studio-window *) {
+    --ms-accent: #795b43 !important;
+    --ms-accent-2: #654a36 !important;
+    --ms-success: #795b43 !important;
+    --studio-success: #795b43 !important;
+}
+body:has(#msHome) #msHome :is(.ms-studio-card, .ms-studio-window) :is(button, a, .button, [role="button"]):focus-visible {
+    outline: 2px solid #70543d !important;
+}
