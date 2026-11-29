@@ -163,6 +163,11 @@
                                         aria-label="Selecteer of sleep een afbeelding hierheen"
                                     >
                                         <div class="ms-upload-empty">
+                                            <div class="ms-upload-index" aria-hidden="true">
+                                                <span>MS / 01</span>
+                                                <span>IMAGE INTAKE</span>
+                                                <span>EST. 2026</span>
+                                            </div>
                                             <div
                                                 class="ms-upload-icon"
                                                 id="msUploadIcon"
