@@ -187,3 +187,52 @@
 #msHome #msScrollProgress{background:#f4efe5}
 @media(max-width:850px){#msHome .ms-hero-grid{grid-template-columns:1fr;gap:35px}#msHome .ms-hero{padding:45px 0}#msHome .ms-corporate-head{grid-template-columns:1fr}#msHome .ms-service-grid{grid-template-columns:1fr}#msHome .ms-service-card:nth-child(even){margin-top:0}#msHome .ms-service-card{min-height:280px;padding:28px 10px}}
 @media(max-width:540px){#msHome .ms-shell{width:calc(100% - 34px)}#msHome .ms-hero-title{font-size:55px}#msHome .ms-service-card{min-height:240px}#msHome .ms-dropzone{min-height:260px}}
+
+
+/* Cohesive finish: every homepage section uses the same editorial palette */
+#msHome .ms-section{padding:clamp(64px,9vw,120px) 0!important}
+#msHome .ms-section--soft{background:rgba(103,93,83,.16)!important}
+#msHome .ms-showcase-head{margin-bottom:clamp(30px,5vw,65px)}
+#msHome .ms-showcase-head .ms-kicker,#msHome .ms-flow-copy .ms-kicker,#msHome .ms-faq-side .ms-kicker,#msHome .ms-final-copy .ms-kicker{color:#e8ddce}
+#msHome .ms-showcase-head h2,#msHome .ms-flow-copy h2,#msHome .ms-workspace h2,#msHome .ms-faq-side h2,#msHome .ms-final-copy h2{font-family:Georgia,'Times New Roman',serif!important;font-size:clamp(40px,6.3vw,80px)!important;font-weight:400!important;letter-spacing:-.04em!important;line-height:1!important;color:#f4efe5!important}
+#msHome .ms-showcase-head h2 em{color:#e5dac9!important;font-weight:400}
+#msHome .ms-editor-shell{grid-template-columns:220px minmax(0,1fr) 260px!important;border:1px solid rgba(245,239,226,.32)!important;background:#766c62!important}
+#msHome .ms-editor-sidebar,#msHome .ms-editor-inspector{border-color:rgba(245,239,226,.2)!important}
+#msHome .ms-editor-tool.active{background:rgba(245,239,226,.1)!important;border-color:rgba(245,239,226,.4)!important}
+#msHome .ms-editor-tool-icon{color:#e7ddcd}
+#msHome .ms-canvas-toolbar .ms-canvas-tool{background:rgba(105,95,85,.6);color:#f4efe5;border:1px solid rgba(245,239,226,.25)}
+#msHome .ms-crop-guide{border-color:rgba(245,239,226,.6)}
+#msHome .ms-bento{gap:18px}
+#msHome .ms-bento-card{padding:clamp(24px,3vw,42px)!important;background:rgba(112,101,91,.25)!important;position:relative;min-height:250px}
+#msHome .ms-bento-index{color:#e4d9ca!important;letter-spacing:.16em}
+#msHome .ms-bento-visual,#msHome .ms-bento-orbit{opacity:.55}
+#msHome .ms-flow{gap:clamp(35px,8vw,100px);align-items:start}
+#msHome .ms-flow-copy{position:sticky;top:80px}
+#msHome .ms-flow-list{display:grid;gap:14px}
+#msHome .ms-flow-step{padding:28px 32px!important;min-height:160px;background:rgba(112,101,91,.22)!important}
+#msHome .ms-flow-number{color:#e7ddcd!important;font-family:Georgia,serif;font-size:22px;letter-spacing:0}
+#msHome .ms-flow-step h3{font-size:30px!important;margin:10px 0}
+#msHome .ms-workspace{padding:clamp(28px,5vw,70px)!important;gap:45px!important;background:rgba(112,101,91,.22)!important;border:1px solid rgba(245,239,226,.3)!important}
+#msHome .ms-workspace p{color:#e4d9ca;line-height:1.75;font-family:Georgia,serif}
+#msHome .ms-library-window{background:rgba(103,93,83,.32)!important;border:1px solid rgba(245,239,226,.3)!important;border-radius:0!important}
+#msHome .ms-library-head{color:#f4efe5;border-bottom:1px solid rgba(245,239,226,.25)}
+#msHome .ms-library-head span{color:#e4d9ca}
+#msHome .ms-library-thumb{border:1px solid rgba(245,239,226,.2);border-radius:0!important;background:linear-gradient(145deg,#b2a596,#74685e 55%,#5f554d)!important}
+#msHome .ms-library-tag{color:#f4efe5}
+#msHome .ms-faq-layout{gap:clamp(35px,8vw,100px)}
+#msHome .ms-faq-side h2{margin:22px 0}
+#msHome .ms-faq-side p{color:#e4d9ca;font-family:Georgia,serif;line-height:1.7}
+#msHome .ms-faq-item{border-bottom:1px solid rgba(245,239,226,.35)!important;background:transparent!important;border-top:0!important;border-left:0!important;border-right:0!important}
+#msHome .ms-faq-question{padding:24px 0!important;color:#f4efe5!important;font-family:Georgia,serif;font-size:23px!important;font-weight:400!important}
+#msHome .ms-faq-question:hover,#msHome .ms-faq-item.open .ms-faq-question{color:#e7ddcd!important}
+#msHome .ms-faq-icon{border-color:#e7ddcd!important}
+#msHome .ms-faq-answer-inner{color:#e4d9ca!important;line-height:1.8;font-family:Georgia,serif}
+#msHome .ms-final{padding:clamp(60px,8vw,110px) 0!important;background:#82776b!important}
+#msHome .ms-final-panel{padding:clamp(30px,6vw,80px)!important;background:#766c62!important;border:1px solid rgba(245,239,226,.35)!important;border-radius:0!important;box-shadow:none!important}
+#msHome .ms-final-copy h2{max-width:900px}
+#msHome .ms-final-copy p{color:#e4d9ca;max-width:650px;line-height:1.75;font-family:Georgia,serif}
+#msHome .ms-alert{border-radius:0!important;background:rgba(255,255,255,.1);border:1px solid rgba(245,239,226,.3);color:#f4efe5}
+#msHome a:focus-visible,#msHome button:focus-visible{outline:2px solid #f4efe5!important;outline-offset:4px}
+#msHome .ms-service-card:before,#msHome .ms-service-card:after,#msHome .ms-bento-card:before{background:none!important}
+@media(max-width:1000px){#msHome .ms-editor-shell{grid-template-columns:170px minmax(0,1fr)!important}#msHome .ms-editor-inspector{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}#msHome .ms-flow-copy{position:static}}
+@media(max-width:700px){#msHome .ms-editor-shell{grid-template-columns:1fr!important}#msHome .ms-editor-sidebar{display:grid;grid-template-columns:repeat(3,1fr)}#msHome .ms-editor-inspector{display:block}#msHome .ms-flow-step{padding:22px!important}#msHome .ms-flow-step h3{font-size:25px!important}#msHome .ms-workspace{padding:22px!important}#msHome .ms-faq-question{font-size:20px!important}}
