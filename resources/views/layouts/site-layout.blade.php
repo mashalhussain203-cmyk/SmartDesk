@@ -6647,7 +6647,7 @@
     </style>
 
     @stack('styles')
-    <link rel="stylesheet" href="{{ asset('css/mobile-responsive.css') }}?v=20261129-brown1">
+    <link rel="stylesheet" href="{{ asset('css/mobile-responsive.css') }}?v=20261130-brown2">
     <style id="mashal-urdu-rtl-fixes">
       html[lang="ur"] { direction: rtl; }
       html[lang="ur"] body { font-family: "Noto Naskh Arabic", "Noto Nastaliq Urdu", Tahoma, Arial, sans-serif; line-height: 1.7; }
