@@ -1,3 +1,4 @@
+/* Existing styles retained; premium refresh appended */
 /* Mashal Studio homepage — unified Contact-page dark emerald theme */
 #msHome{--bg:#070b08;--panel:#0d1510;--panel2:#111c15;--line:rgba(195,225,201,.13);--text:#f2f7f1;--muted:#9ba99e;--mint:#a4e7b1;--mint2:#63bd7d;position:relative;isolation:isolate;color:var(--text);background:radial-gradient(ellipse at 82% 8%,rgba(68,155,91,.19),transparent 34rem),radial-gradient(ellipse at 8% 52%,rgba(39,112,64,.13),transparent 30rem),var(--bg);overflow:hidden}
 #msHome:before{position:absolute;z-index:-1;inset:0;content:"";pointer-events:none;opacity:.17;background-image:linear-gradient(rgba(220,255,226,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(220,255,226,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,#000,transparent 82%)}
@@ -22,3 +23,54 @@
 @media(max-width:950px){#msHome .ms-hero-grid{grid-template-columns:1fr}#msHome .ms-studio-wrap{max-width:760px;margin:auto}#msHome .ms-editor-shell{grid-template-columns:130px 1fr}#msHome .ms-editor-inspector{display:none}#msHome .ms-flow{grid-template-columns:1fr;gap:25px}#msHome .ms-signal-grid{grid-template-columns:repeat(3,1fr)}#msHome .ms-signal-item:nth-child(n+4){border-top:1px solid var(--line)}}
 @media(max-width:640px){#msHome .ms-shell{width:calc(100% - 28px)}#msHome .ms-hero{padding:45px 0}#msHome .ms-hero-title{font-size:clamp(45px,12vw,66px)}#msHome .ms-hero-actions,#msHome .ms-final-actions{display:grid;grid-template-columns:1fr}#msHome .ms-button{width:100%}#msHome .ms-corporate-head,#msHome .ms-showcase-head{display:block}#msHome .ms-service-grid,#msHome .ms-bento{grid-template-columns:1fr}#msHome .ms-signal-grid{grid-template-columns:repeat(2,1fr)}#msHome .ms-signal-item:nth-child(even){border-right:0}#msHome .ms-editor-shell{grid-template-columns:1fr}#msHome .ms-editor-sidebar{display:none}#msHome .ms-editor-canvas{min-height:260px}#msHome .ms-dropzone{min-height:280px;padding:18px}#msHome .ms-preview-meta,#msHome .ms-preview-actions{flex-direction:column;align-items:stretch}#msHome .ms-preview-actions button{width:100%}#msHome .ms-upload-foot{flex-direction:column}#msHome .ms-final-panel{padding:25px}}
 @media(prefers-reduced-motion:reduce){#msHome *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+
+/* Premium homepage refresh — scoped, functional markup preserved */
+#msHome{--mint:#b6f3c3;--mint2:#72d392;--bg:#060a07;--panel:#0b120e;--line:rgba(188,226,196,.15);background:radial-gradient(ellipse at 75% 4%,rgba(75,177,106,.16),transparent 36rem),radial-gradient(ellipse at 5% 35%,rgba(48,120,75,.09),transparent 28rem),#060a07}
+#msHome:before{opacity:.12;background-size:48px 48px}
+#msHome .ms-shell{width:min(1240px,calc(100% - 64px))}
+#msHome .ms-hero{padding:clamp(72px,10vw,138px) 0 90px}
+#msHome .ms-hero-grid{gap:clamp(40px,7vw,100px)}
+#msHome .ms-kicker{font-size:10px;letter-spacing:.2em}
+#msHome .ms-hero-title{font-size:clamp(54px,8vw,100px);line-height:.91;letter-spacing:-.085em;margin:28px 0}
+#msHome .ms-hero-title .muted{color:#8e9b91}
+#msHome .ms-hero-title .gradient{background:linear-gradient(115deg,#d5f8dc,#83dca0 65%,#4bb977);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+#msHome .ms-hero-lead,#msHome .ms-copy{font-size:15px;line-height:1.85;color:#adbbb1}
+#msHome .ms-button{border-radius:999px;min-height:54px;padding:0 27px;letter-spacing:.015em}
+#msHome .ms-button--primary{background:linear-gradient(120deg,#c8f7d1,#82d99a);box-shadow:0 8px 34px rgba(80,190,115,.16)}
+#msHome .ms-button:hover{transform:translateY(-2px)}
+#msHome .ms-proof-item{border-radius:999px;padding:9px 13px}
+#msHome .ms-studio-card{padding:12px;border-radius:26px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.015));box-shadow:0 35px 100px rgba(0,0,0,.4)}
+#msHome .ms-studio-window{border-radius:19px}
+#msHome .ms-windowbar{padding:17px 20px}
+#msHome .ms-window-body{padding:18px}
+#msHome .ms-dropzone{min-height:360px;border-radius:18px;border-color:rgba(182,243,195,.34);background:radial-gradient(circle at 50% 40%,rgba(95,190,125,.12),transparent 64%),rgba(2,7,4,.45)}
+#msHome .ms-upload-icon{border-radius:18px;width:66px;height:66px}
+#msHome .ms-upload-empty h2{font-size:clamp(23px,3vw,31px);letter-spacing:-.05em}
+#msHome .ms-upload-empty p{font-size:13px}
+#msHome .ms-upload-choose,#msHome .ms-preview-submit{border-radius:999px;min-height:48px}
+#msHome .ms-corporate,#msHome .ms-section,#msHome .ms-section--soft{padding:clamp(70px,9vw,116px) 0}
+#msHome .ms-section--soft,#msHome .ms-corporate{background:linear-gradient(180deg,rgba(255,255,255,.018),rgba(255,255,255,0));border-color:rgba(188,226,196,.09)}
+#msHome .ms-corporate-head,#msHome .ms-showcase-head{margin-bottom:40px}
+#msHome .ms-corporate-head h2,#msHome .ms-heading,#msHome .ms-flow-copy h2{font-size:clamp(36px,5vw,62px);letter-spacing:-.075em;line-height:1}
+#msHome .ms-service-grid,#msHome .ms-bento{gap:18px}
+#msHome .ms-service-card,#msHome .ms-bento-card{border-radius:22px;padding:30px;min-height:245px;background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.01)),#0b120e;box-shadow:0 16px 55px rgba(0,0,0,.12)}
+#msHome .ms-service-card:hover,#msHome .ms-bento-card:hover{transform:translateY(-5px);border-color:rgba(182,243,195,.38)}
+#msHome .ms-service-icon,#msHome .ms-editor-tool-icon{width:48px;height:48px;border-radius:15px}
+#msHome .ms-service-card h3,#msHome .ms-bento-card h3{font-size:22px;letter-spacing:-.045em}
+#msHome .ms-signal{background:rgba(255,255,255,.012);border-color:rgba(188,226,196,.09)}
+#msHome .ms-signal-item{padding:18px}
+#msHome .ms-editor-shell{border-radius:22px;box-shadow:0 35px 90px rgba(0,0,0,.3)}
+#msHome .ms-editor-sidebar,#msHome .ms-editor-inspector{background:#09100c}
+#msHome .ms-editor-canvas{background-color:#0a110c}
+#msHome .ms-demo-image{border-radius:8px}
+#msHome .ms-flow-step{padding:25px;border-radius:19px;background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.008)),#0b120e}
+#msHome .ms-flow-step h3{letter-spacing:-.03em}
+#msHome .ms-workspace,#msHome .ms-final-panel{border-radius:28px;border-color:rgba(182,243,195,.2)}
+#msHome .ms-faq-item{border-color:rgba(188,226,196,.12)}
+#msHome .ms-faq-question{font-size:15px;padding:24px 0}
+#msHome .ms-faq-answer{font-size:14px}
+#msHome .ms-final-panel h2{letter-spacing:-.075em;line-height:1}
+#msHome a:focus-visible,#msHome button:focus-visible,#msHome input:focus-visible{outline:2px solid #b6f3c3;outline-offset:3px}
+@media(max-width:950px){#msHome .ms-shell{width:min(100% - 40px,1240px)}}
+@media(max-width:640px){#msHome .ms-shell{width:calc(100% - 30px)}#msHome .ms-hero{padding:55px 0 48px}#msHome .ms-hero-title{font-size:clamp(48px,13vw,72px);line-height:.94}#msHome .ms-dropzone{min-height:290px}#msHome .ms-service-card,#msHome .ms-bento-card{padding:24px;min-height:unset}#msHome .ms-corporate,#msHome .ms-section,#msHome .ms-section--soft{padding:65px 0}#msHome .ms-faq-question{font-size:14px;padding:20px 0}}
