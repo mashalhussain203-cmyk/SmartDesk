@@ -53,7 +53,7 @@
                         @auth
                             @if (\Illuminate\Support\Facades\Route::has('images.index'))
                                 <a
-                                    class="ms-button ms-button--ghost js-magnetic"
+                                    class="ms-button ms-button--primary js-magnetic"
                                     href="{{ route('images.index') }}"
                                 >
                                     {{ __('Mijn afbeeldingen') }}
