@@ -584,8 +584,8 @@ body:has(#msHome) .studio-header-expert .expert-new-project { background: #cef5d
 #msHome .ms-dropzone { background: #f2f8f4; border: 1px dashed #91b69f; border-radius: 10px; }
 #msHome .ms-dropzone::before, #msHome .ms-dropzone::after { display: none; }
 #msHome :is(.ms-upload-icon, .ms-format, .ms-signal-icon, .ms-flow-number) { background: #e6f2e9; color: #176849; border-color: #cde1d3; box-shadow: none; }
-#msHome :is(.ms-button--primary, .ms-upload-choose, .ms-preview-submit, .ms-create-version) { color: #fff; background: #087f5b; border: 1px solid #06694b; box-shadow: 0 2px 2px #12452c18; border-radius: 8px; }
-#msHome .ms-button--ghost { background: #fff; color: #28543b; border-color: #c4d3c9; border-radius: 8px; }
+#msHome :is(.ms-button--primary, .ms-upload-choose, .ms-preview-submit, .ms-create-version) { color: #fff8ef; background: #70543d; border: 1px solid #70543d; box-shadow: none; border-radius: 2px; }
+#msHome .ms-button--ghost { background: #70543d; color: #fff8ef; border-color: #70543d; border-radius: 2px; }
 #msHome .ms-section { padding-block: 64px; }
 #msHome .ms-section--soft { background: #e9eeeb; }
 #msHome .ms-final-panel { background: #173f2c; color: #fff; border-radius: 18px; }
@@ -655,7 +655,7 @@ body:has(#msHome) .studio-progress-bar{background:#d5c1a7!important}
 #msHome :is(.ms-upload-icon,.ms-format,.ms-signal-icon,.ms-flow-number,.ms-editor-tool.active,.ms-fake-input,.ms-preview-change){background:#d3c2ae!important;color:#654a36!important;border:1px solid #b7a590!important;box-shadow:none!important}
 #msHome :is(.ms-button--primary,.ms-upload-choose,.ms-preview-submit,.ms-create-version){background:#70543d!important;color:#fff8ef!important;border:1px solid #70543d!important;border-radius:2px!important;box-shadow:none!important}
 #msHome .ms-button--ghost{background:transparent!important;color:#4b3828!important;border:1px solid #806b55!important;border-radius:2px!important}
-#msHome :is(.ms-button--primary,.ms-button--ghost,.ms-upload-choose,.ms-preview-submit,.ms-create-version):hover{background:#4f3928!important;color:#fff8ef!important;border-color:#4f3928!important}
+#msHome :is(.ms-button--primary,.ms-button--ghost,.ms-upload-choose,.ms-preview-submit,.ms-create-version):is(:hover,:active,:focus){background:#70543d!important;color:#fff8ef!important;border-color:#70543d!important}
 #msHome :is(.ms-faq-question,.ms-faq-item,.ms-flow-step,.ms-service-card,.ms-signal-item){color:#30271f!important;border-color:#b7a590!important}
 #msHome .ms-final-panel{background:#766655!important;color:#fff8ef!important}
 #msHome .ms-final-panel :is(h2,p){color:#fff8ef!important;-webkit-text-fill-color:#fff8ef!important}
