@@ -301,54 +301,70 @@ final class LiveArchiveS3
     public function streamVideo(Request $request, string $account, string $filename, bool $download, ?string $storedKey = null): StreamedResponse
     {
         $key = $this->resolveStoredObjectKey($account, $filename, $storedKey);
-        $headers = [];
-        // iOS Safari and mobile download managers both use byte ranges.
-        if ($request->hasHeader('Range')) {
-            $range = (string) $request->header('Range');
-            if (!preg_match('/^bytes=(?:\d+-\d*|\d*-\d+)$/D', $range)) abort(416);
-            $headers['Range'] = $range;
+        // Probe the object first. This gives Safari the reliable size and allows
+        // us to validate/normalize byte ranges before requesting the payload.
+        $head = $this->request('HEAD', $key);
+        if ($head->getStatusCode() === 404) abort(404);
+        if ($head->getStatusCode() !== 200) throw new RuntimeException('Video metadata unavailable (HTTP '.$head->getStatusCode().').');
+        $size = (int) $head->getHeaderLine('Content-Length');
+        if ($size <= 0) throw new RuntimeException('Video size unavailable.');
+
+        $rangeHeader = $request->header('Range');
+        $range = null;
+        if ($rangeHeader !== null && $rangeHeader !== '') {
+            if (!preg_match('/^bytes=(\\d*)-(\\d*)$/D', trim($rangeHeader), $m) || ($m[1] === '' && $m[2] === '')) {
+                return response()->stream(static function (): void {}, 416, ['Content-Range' => 'bytes */'.$size, 'Accept-Ranges' => 'bytes']);
+            }
+            if ($m[1] === '') {
+                $suffix = (int) $m[2];
+                if ($suffix <= 0) return response()->stream(static function (): void {}, 416, ['Content-Range' => 'bytes */'.$size, 'Accept-Ranges' => 'bytes']);
+                $from = max(0, $size - $suffix); $to = $size - 1;
+            } else {
+                $from = (int) $m[1]; $to = ($m[2] === '') ? $size - 1 : min((int) $m[2], $size - 1);
+            }
+            if ($from >= $size || $to < $from) {
+                return response()->stream(static function (): void {}, 416, ['Content-Range' => 'bytes */'.$size, 'Accept-Ranges' => 'bytes']);
+            }
+            $range = 'bytes='.$from.'-'.$to;
         }
-        $res = $this->request('GET', $key, [], $headers);
-        $code = $res->getStatusCode();
-        if ($code === 404) abort(404);
-        if (!in_array($code, [200, 206], true)) {
-            throw new RuntimeException("Video unavailable (HTTP {$code}).");
-        }
+
         $responseHeaders = [
             'Content-Type' => 'video/mp4',
-            'Cache-Control' => 'private, no-store',
+            'Cache-Control' => 'private, no-store, max-age=0',
             'X-Content-Type-Options' => 'nosniff',
             'X-Robots-Tag' => 'noindex, nofollow',
             'Accept-Ranges' => 'bytes',
-            'Content-Disposition' => ($download ? 'attachment' : 'inline').'; filename="'.addcslashes($filename, '"\\').'"',
+            'Content-Disposition' => ($download ? 'attachment' : 'inline').'; filename="'.addcslashes($filename, '"\\\\').'"',
         ];
-        foreach (['Content-Length', 'Content-Range'] as $keyHeader) {
-            if ($res->hasHeader($keyHeader)) $responseHeaders[$keyHeader] = $res->getHeaderLine($keyHeader);
+        $length = $range === null ? $size : ($to - $from + 1);
+        $responseHeaders['Content-Length'] = (string) $length;
+        if ($range !== null) $responseHeaders['Content-Range'] = 'bytes '.$from.'-'.$to.'/'.$size;
+
+        // HEAD requests return the same metadata as GET without downloading body bytes.
+        if ($request->isMethod('HEAD')) {
+            return response()->stream(static function (): void {}, $range === null ? 200 : 206, $responseHeaders);
         }
-        return response()->stream(static function () use ($res): void {
-            // Large private recordings can take minutes or hours to send over
-            // mobile networks. PHP's default 30-second execution limit used to
-            // terminate this response mid-video (production fatal error).
-            if (function_exists('set_time_limit')) {
-                @set_time_limit(120);
-            }
-            $body = $res->getBody();
-            $chunks = 0;
+        $extra = $range === null ? [] : ['Range' => $range];
+        $res = $this->request('GET', $key, [], $extra);
+        $code = $res->getStatusCode();
+        if ($code === 404) abort(404);
+        if ($range !== null && $code !== 206) throw new RuntimeException('Storage did not honor the byte range request (HTTP '.$code.').');
+        if ($range === null && $code !== 200) throw new RuntimeException('Video unavailable (HTTP '.$code.').');
+
+        return response()->stream(static function () use ($res, $length): void {
+            if (function_exists('set_time_limit')) @set_time_limit(120);
+            $body = $res->getBody(); $sent = 0; $chunks = 0;
             try {
-                while (!$body->eof()) {
+                while (!$body->eof() && $sent < $length) {
                     if (connection_aborted()) break;
-                    $chunk = $body->read(65536);
+                    $chunk = $body->read(min(65536, $length - $sent));
                     if ($chunk === '') break;
-                    echo $chunk;
-                    if (function_exists('set_time_limit') && ++$chunks % 16 === 0) {
-                        @set_time_limit(120);
-                    }
+                    echo $chunk; $sent += strlen($chunk);
+                    if (function_exists('set_time_limit') && ++$chunks % 16 === 0) @set_time_limit(120);
                     flush();
                 }
-            } finally {
-                $body->close();
-            }
-        }, $code, $responseHeaders);
+            } finally { $body->close(); }
+        }, $range === null ? 200 : 206, $responseHeaders);
     }
 
     public function removeVideo(string $account, string $filename, ?string $storedKey = null): void
