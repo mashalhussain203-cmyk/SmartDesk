@@ -236,3 +236,36 @@
 #msHome .ms-service-card:before,#msHome .ms-service-card:after,#msHome .ms-bento-card:before{background:none!important}
 @media(max-width:1000px){#msHome .ms-editor-shell{grid-template-columns:170px minmax(0,1fr)!important}#msHome .ms-editor-inspector{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}#msHome .ms-flow-copy{position:static}}
 @media(max-width:700px){#msHome .ms-editor-shell{grid-template-columns:1fr!important}#msHome .ms-editor-sidebar{display:grid;grid-template-columns:repeat(3,1fr)}#msHome .ms-editor-inspector{display:block}#msHome .ms-flow-step{padding:22px!important}#msHome .ms-flow-step h3{font-size:25px!important}#msHome .ms-workspace{padding:22px!important}#msHome .ms-faq-question{font-size:20px!important}}
+
+
+/* Home page theme must include the shared Laravel layout, not only #msHome */
+body:has(#msHome){background:#8c8175!important;color:#f4efe5!important}
+body:has(#msHome) .studio-atmosphere{background:#8c8175!important}
+body:has(#msHome) .studio-atmosphere::before{background:linear-gradient(115deg,rgba(255,255,255,.07),transparent 42%,rgba(55,45,38,.12))!important}
+body:has(#msHome) .studio-atmosphere::after{opacity:.035!important}
+body:has(#msHome) .studio-orb{display:none!important}
+body:has(#msHome) .studio-header-expert,
+body:has(#msHome) .studio-header,
+body:has(#msHome) .expert-header{background:rgba(120,110,99,.96)!important;border-color:rgba(245,239,226,.28)!important;box-shadow:none!important}
+body:has(#msHome) .studio-header-expert *,
+body:has(#msHome) .studio-header *,
+body:has(#msHome) .expert-header *{--nav-green:#e7ddcd!important;--nav-accent:#e7ddcd!important;--nav-accent-2:#e7ddcd!important}
+body:has(#msHome) .studio-header-expert a,
+body:has(#msHome) .studio-header a,
+body:has(#msHome) .expert-header a{color:#f4efe5!important}
+body:has(#msHome) .studio-header-expert a:hover,
+body:has(#msHome) .studio-header a:hover,
+body:has(#msHome) .expert-header a:hover{color:#e7ddcd!important}
+body:has(#msHome) .studio-header-expert .expert-new-project,
+body:has(#msHome) .studio-header-expert .expert-nav-link.active{background:rgba(245,239,226,.1)!important;border-color:rgba(245,239,226,.4)!important;color:#f4efe5!important}
+body:has(#msHome) .studio-main{background:transparent!important}
+body:has(#msHome) .studio-footer{background:#786e63!important;color:#f4efe5!important;border-top:1px solid rgba(245,239,226,.3)!important}
+body:has(#msHome) .studio-footer *{color:#f4efe5}
+body:has(#msHome) .studio-footer a:hover{color:#e7ddcd!important}
+body:has(#msHome) .studio-footer .studio-brand-mark{background:transparent!important;border:1px solid rgba(245,239,226,.5)!important;color:#f4efe5!important}
+body:has(#msHome) .studio-progress-bar{background:#e7ddcd!important}
+@media(max-width:800px){
+ body:has(#msHome) .studio-header-expert,
+ body:has(#msHome) .studio-header,
+ body:has(#msHome) .expert-header{background:rgba(120,110,99,.98)!important}
+}
