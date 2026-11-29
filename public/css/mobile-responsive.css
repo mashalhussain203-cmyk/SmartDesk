@@ -965,3 +965,128 @@ body:has(#msHome) #msHome .ms-upload-foot span{color:#d8c3a8!important}
  body:has(#msHome) #msHome .ms-upload-foot{font-size:8px!important;letter-spacing:.08em!important;gap:8px!important}
 }
 @media(prefers-reduced-motion:reduce){body:has(#msHome) #msHome .ms-upload-icon{animation:none!important}}
+
+
+/* SIGNATURE UPLOAD STAGE — editorial art direction, structural layout */
+body:has(#msHome) #msHome .ms-studio-wrap{max-width:100%!important}
+body:has(#msHome) #msHome .ms-studio-card{
+  padding:0!important;border:0!important;border-radius:0!important;transform:none!important;
+  background:#241912!important;box-shadow:24px 24px 0 #b49a7d,0 40px 90px rgba(30,20,13,.28)!important;
+}
+body:has(#msHome) #msHome .ms-studio-window{border:0!important;border-radius:0!important;background:#241912!important}
+body:has(#msHome) #msHome .ms-windowbar{
+  min-height:68px!important;padding:14px 22px!important;
+  background:#241912!important;border-bottom:1px solid rgba(232,214,190,.22)!important;
+}
+body:has(#msHome) #msHome .ms-window-title{
+  font-family:Arial,sans-serif!important;font-size:10px!important;
+  font-weight:800!important;letter-spacing:.22em!important;text-transform:uppercase!important;
+}
+body:has(#msHome) #msHome .ms-window-secure{
+  border:0!important;border-radius:0!important;background:#b89a78!important;
+  color:#2b1d13!important;font-weight:900!important;letter-spacing:.12em!important;
+  text-transform:uppercase!important;
+}
+body:has(#msHome) #msHome .ms-window-body{padding:0!important;background:#241912!important}
+body:has(#msHome) #msHome .ms-dropzone{
+  min-height:460px!important;padding:0!important;border:0!important;border-radius:0!important;
+  clip-path:none!important;box-shadow:none!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 70% 40%,rgba(191,157,119,.15),transparent 40%),
+    linear-gradient(135deg,#38291e 0%,#2b1e16 52%,#211710 100%)!important;
+}
+body:has(#msHome) #msHome .ms-dropzone:before{
+  inset:18px!important;border:1px solid rgba(219,192,159,.22)!important;border-radius:0!important;
+}
+body:has(#msHome) #msHome .ms-dropzone:after{
+  content:"DROP  /  SELECT  /  CREATE"!important;top:31px!important;left:auto!important;right:35px!important;
+  color:#c6a987!important;font-size:8px!important;letter-spacing:.3em!important;
+}
+body:has(#msHome) #msHome .ms-upload-empty{
+  width:100%!important;min-height:460px!important;padding:86px 9% 48px 13%!important;
+  display:grid!important;grid-template-columns:74px minmax(0,1fr)!important;
+  grid-template-areas:"index icon" "index title" "index copy" "index button" "index formats"!important;
+  column-gap:34px!important;justify-items:start!important;align-content:center!important;
+  text-align:left!important;position:relative!important;
+}
+body:has(#msHome) #msHome .ms-upload-index{
+  grid-area:index!important;align-self:stretch!important;display:flex!important;
+  flex-direction:column!important;justify-content:space-between!important;align-items:center!important;
+  padding:0 15px!important;border-right:1px solid rgba(211,181,146,.3)!important;
+  color:#c7a987!important;font:800 8px/1.5 Arial,sans-serif!important;
+  letter-spacing:.2em!important;writing-mode:vertical-rl!important;
+}
+body:has(#msHome) #msHome .ms-upload-index span:first-child{
+  color:#f0e2d0!important;font-size:11px!important;letter-spacing:.16em!important;
+}
+body:has(#msHome) #msHome .ms-upload-icon{
+  grid-area:icon!important;width:54px!important;height:54px!important;margin:0 0 24px!important;
+  border-radius:0!important;border:1px solid #c3a47e!important;
+  background:#c3a47e!important;color:#2c1e14!important;
+  box-shadow:8px 8px 0 rgba(195,164,126,.18)!important;
+  font:300 35px/1 Georgia,serif!important;animation:none!important;
+}
+body:has(#msHome) #msHome .ms-upload-empty h2{
+  grid-area:title!important;max-width:620px!important;margin:0 0 18px!important;
+  color:#f1e7d9!important;-webkit-text-fill-color:#f1e7d9!important;
+  font:400 clamp(44px,6.6vw,82px)/.88 Georgia,"Times New Roman",serif!important;
+  letter-spacing:-.075em!important;text-wrap:balance!important;
+}
+body:has(#msHome) #msHome .ms-upload-empty h2:after{
+  content:".";color:#c3a47e!important;-webkit-text-fill-color:#c3a47e!important;
+}
+body:has(#msHome) #msHome .ms-upload-empty p{
+  grid-area:copy!important;max-width:390px!important;margin:0 0 28px!important;
+  color:#cbb9a4!important;-webkit-text-fill-color:#cbb9a4!important;
+  font:400 13px/1.8 Arial,sans-serif!important;
+}
+body:has(#msHome) #msHome .ms-upload-choose{
+  grid-area:button!important;justify-self:start!important;min-width:245px!important;
+  min-height:58px!important;padding:0 24px!important;border-radius:0!important;
+  clip-path:none!important;background:#d1b18a!important;border:1px solid #d1b18a!important;
+  color:#2b1c12!important;-webkit-text-fill-color:#2b1c12!important;
+  box-shadow:8px 8px 0 #604832!important;font:900 10px Arial,sans-serif!important;
+  letter-spacing:.2em!important;transition:transform .2s,box-shadow .2s!important;
+}
+body:has(#msHome) #msHome .ms-upload-choose:hover{
+  transform:translate(4px,4px)!important;box-shadow:4px 4px 0 #604832!important;
+}
+body:has(#msHome) #msHome .ms-format-row{
+  grid-area:formats!important;justify-content:flex-start!important;margin-top:30px!important;
+  padding-top:14px!important;border-top:1px solid rgba(211,181,146,.22)!important;
+}
+body:has(#msHome) #msHome .ms-format{
+  border:0!important;border-right:1px solid rgba(211,181,146,.3)!important;
+  border-radius:0!important;background:transparent!important;
+  color:#d5c1a8!important;-webkit-text-fill-color:#d5c1a8!important;
+  font:800 8px Arial,sans-serif!important;letter-spacing:.2em!important;
+}
+body:has(#msHome) #msHome .ms-upload-foot{
+  padding:17px 22px!important;background:#241912!important;
+  color:#cdb99f!important;font:800 8px Arial,sans-serif!important;letter-spacing:.16em!important;
+  text-transform:uppercase!important;
+}
+body:has(#msHome) #msHome .ms-upload-foot span{color:#cdb99f!important}
+@media(max-width:600px){
+ body:has(#msHome) #msHome .ms-studio-card{box-shadow:9px 10px 0 #b49a7d,0 24px 55px rgba(30,20,13,.25)!important}
+ body:has(#msHome) #msHome .ms-windowbar{min-height:60px!important;padding:12px 14px!important}
+ body:has(#msHome) #msHome .ms-window-title{font-size:9px!important;letter-spacing:.13em!important}
+ body:has(#msHome) #msHome .ms-window-secure{font-size:8px!important;padding:8px!important}
+ body:has(#msHome) #msHome .ms-dropzone{min-height:490px!important}
+ body:has(#msHome) #msHome .ms-dropzone:before{inset:10px!important}
+ body:has(#msHome) #msHome .ms-dropzone:after{top:22px!important;right:20px!important;font-size:7px!important;letter-spacing:.16em!important}
+ body:has(#msHome) #msHome .ms-upload-empty{
+   min-height:490px!important;padding:66px 24px 30px!important;
+   grid-template-columns:34px minmax(0,1fr)!important;
+   column-gap:17px!important;align-content:center!important;
+ }
+ body:has(#msHome) #msHome .ms-upload-index{padding:0 7px!important;font-size:6px!important;letter-spacing:.12em!important}
+ body:has(#msHome) #msHome .ms-upload-index span:first-child{font-size:8px!important}
+ body:has(#msHome) #msHome .ms-upload-icon{width:46px!important;height:46px!important;font-size:30px!important;margin-bottom:20px!important}
+ body:has(#msHome) #msHome .ms-upload-empty h2{font-size:clamp(39px,11vw,55px)!important;line-height:.91!important;margin-bottom:13px!important}
+ body:has(#msHome) #msHome .ms-upload-empty p{font-size:11px!important;line-height:1.75!important;margin-bottom:24px!important}
+ body:has(#msHome) #msHome .ms-upload-choose{width:100%!important;min-width:0!important;min-height:55px!important;font-size:9px!important;letter-spacing:.14em!important;padding:0 8px!important}
+ body:has(#msHome) #msHome .ms-format-row{gap:0!important;flex-wrap:wrap!important;margin-top:24px!important;padding-top:12px!important}
+ body:has(#msHome) #msHome .ms-format{padding:7px 8px!important;font-size:7px!important;letter-spacing:.1em!important}
+ body:has(#msHome) #msHome .ms-upload-foot{padding:14px 12px!important;font-size:7px!important;letter-spacing:.08em!important;gap:8px!important}
+}
