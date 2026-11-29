@@ -8,7 +8,7 @@
 )
 
 @push('styles')
-<link rel="stylesheet" href="{{ asset('css/mashal-studio-home.css') }}?v=8">
+<link rel="stylesheet" href="{{ asset('css/mashal-studio-home.css') }}?v=9">
 @endpush
 
 @section('content')
