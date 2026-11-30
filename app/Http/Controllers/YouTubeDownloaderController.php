@@ -306,7 +306,7 @@ final class YouTubeDownloaderController extends Controller
             }
         }
 
-        Log::error('No Python interpreter has Playwright installed', [
+        Log::error('No Python interpreter has yt-dlp installed', [
             'checked' => $candidates,
         ]);
         return 'python3';

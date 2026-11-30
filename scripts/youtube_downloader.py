@@ -105,8 +105,12 @@ def pot_extractor_args():
         )
     # yt-dlp expects extractor_args grouped by extractor/provider. The
     # provider's documented script-mode argument is server_home (not script_path).
+    chromium = os.getenv("CHROMIUM_PATH", "/usr/bin/chromium")
     return {
+        # Prefer YouTube's browser-minted WebPoClient token provider. Keep
+        # bgutil as a fallback for clients where WPC is unavailable.
         "youtube": {"player_client": ["mweb"]},
+        "youtubepot-wpc": {"browser_path": [chromium]},
         "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
     }
 
