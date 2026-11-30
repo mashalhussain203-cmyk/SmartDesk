@@ -71,19 +71,6 @@
                         @endauth
                     </div>
 
-                    <div class="ms-proof" data-stagger>
-                        <span class="ms-proof-item">
-                            JPG · PNG · WEBP
-                        </span>
-
-                        <span class="ms-proof-item">
-                            {{ __('Maximaal 20 MB') }}
-                        </span>
-
-                        <span class="ms-proof-item">
-                            {{ __('Versies blijven apart') }}
-                        </span>
-                    </div>
                 </div>
 
                 <div
@@ -91,6 +78,11 @@
                     id="upload"
                     data-reveal="right"
                 >
+                    <div class="ms-proof ms-proof--upload" data-stagger>
+                        <span class="ms-proof-item">JPG · PNG · WEBP</span>
+                        <span class="ms-proof-item">{{ __('Maximaal 20 MB') }}</span>
+                        <span class="ms-proof-item">{{ __('Versies blijven apart') }}</span>
+                    </div>
                     <div class="ms-studio-glow" aria-hidden="true"></div>
 
                     <div
