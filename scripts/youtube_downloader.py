@@ -204,7 +204,7 @@ def download(url, mode, quality, directory):
             common["postprocessors"] = [{
                 "key": "FFmpegExtractAudio",
                 "preferredcodec": "mp3",
-                "preferredquality": "192",
+                "preferredquality": str(int(quality) if int(quality) in {64, 96, 128, 192, 256, 320} else 192),
             }]
         else:
             common["merge_output_format"] = "mp4"
@@ -365,6 +365,8 @@ def main():
         if mode not in {"mp4", "mp3"}:
             raise RuntimeError("Ongeldig downloadformaat.")
         quality = int(raw_quality)
+        if mode == "mp3" and quality not in {64, 96, 128, 192, 256, 320}:
+            raise RuntimeError("Ongeldige MP3-bitrate.")
         directory = Path(raw_directory).resolve()
         if not re.fullmatch(r"[a-f0-9]{40}", directory.name) or not directory.is_dir():
             raise RuntimeError("Ongeldige downloadmap.")
