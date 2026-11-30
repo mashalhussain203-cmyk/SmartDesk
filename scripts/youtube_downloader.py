@@ -1,47 +1,40 @@
 #!/usr/bin/env python3
-"""Browser-driven YouTube downloader bridge for Mashal Studio.
-
-Uses the public Vyroli website through Playwright's visible UI, similar to the
-existing Live Counts browser-fetch workers. No provider API key or direct API
-integration is used. Only download videos the user owns or is authorised to save.
+"""Public YouTube media analyser/downloader for Mashal Studio.
+Uses yt-dlp and FFmpeg; does not use login cookies, DRM circumvention, or private-video access.
 """
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 from pathlib import Path
-from urllib.parse import urlsplit, parse_qs
+from urllib.parse import urlsplit
 
-PROVIDER_URL = "https://vyroli.online/"
 MAX_BYTES = 520 * 1024 * 1024
-ALLOWED_HOSTS = {
-    "youtube.com", "www.youtube.com", "m.youtube.com",
-    "music.youtube.com", "youtu.be", "www.youtube-nocookie.com",
-}
+ALLOWED_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be", "www.youtube-nocookie.com"}
 
 
-def emit(data, code=0):
+def emit(data):
     print(json.dumps(data, ensure_ascii=False), flush=True)
-    raise SystemExit(code)
 
 
 def normalize_url(value):
+    """Accept standard YouTube share URLs and strip tracking parameters."""
     try:
-        parts = urlsplit(value.strip())
-        host = (parts.hostname or "").lower()
-        if parts.scheme not in {"https", "http"} or host not in ALLOWED_HOSTS:
-            return None
-        if parts.username or parts.password or parts.port:
+        p = urlsplit(value.strip())
+        host = (p.hostname or "").lower()
+        if p.scheme not in {"https", "http"} or host not in ALLOWED_HOSTS or p.username or p.password or p.port:
             return None
         video_id = None
-        if host in {"youtu.be"}:
-            video_id = parts.path.strip("/").split("/")[0]
-        elif parts.path == "/watch":
-            video_id = (parse_qs(parts.query).get("v") or [None])[0]
+        if host in {"youtu.be", "www.youtu.be"}:
+            video_id = p.path.strip("/").split("/")[0]
+        elif p.path == "/watch":
+            from urllib.parse import parse_qs
+            video_id = (parse_qs(p.query).get("v") or [None])[0]
         else:
-            match = re.fullmatch(r"/(?:shorts|embed|live)/([A-Za-z0-9_-]{11})/?", parts.path)
+            match = re.fullmatch(r"/(?:shorts|embed|live)/([A-Za-z0-9_-]{11})/?", p.path)
             if match:
                 video_id = match.group(1)
         if not video_id or not re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id):
@@ -51,391 +44,372 @@ def normalize_url(value):
         return None
 
 
+def valid_url(value):
+    return normalize_url(value) is not None
+
 def write_status(directory, status, **extra):
     data = {"status": status, "updated_at": int(time.time()), **extra}
-    temporary = directory / "status.json.tmp"
-    temporary.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    os.replace(temporary, directory / "status.json")
+    temp = directory / "status.json.tmp"
+    temp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    os.replace(temp, directory / "status.json")
 
 
-def launch_browser():
-    try:
-        from playwright.sync_api import sync_playwright
-    except Exception as exc:
-        raise RuntimeError("Playwright ontbreekt op de server: " + str(exc)[:160])
-    chromium = (
-        os.getenv("CHROMIUM_PATH")
-        or shutil.which("chromium")
-        or shutil.which("chromium-browser")
-        or shutil.which("google-chrome")
-    )
-    playwright = sync_playwright().start()
-    options = {
-        "headless": True,
-        "args": [
-            "--no-sandbox", "--disable-dev-shm-usage", "--disable-gpu",
-            "--disable-background-networking", "--disable-default-apps",
-            "--disable-extensions", "--mute-audio",
-        ],
+def extract_info(url):
+    import yt_dlp
+
+    opts = {
+        "quiet": True,
+        "no_warnings": True,
+        "noplaylist": True,
+        "skip_download": True,
+        "cachedir": False,
+        "socket_timeout": 25,
+        "retries": 1,
+        "extractor_retries": 1,
+        "ignoreerrors": False,
+        "js_runtimes": {"node": {}} if shutil.which("node") else {},
+        "remote_components": ["ejs:github"],
+        "extractor_args": pot_extractor_args(),
     }
-    if chromium:
-        options["executable_path"] = chromium
     try:
-        browser = playwright.chromium.launch(**options)
-    except Exception:
-        playwright.stop()
+        with yt_dlp.YoutubeDL(opts) as ydl:
+            info = ydl.extract_info(url, download=False)
+        if isinstance(info, dict):
+            return info
+        raise RuntimeError("YouTube gaf geen videogegevens terug.")
+    except Exception as exc:
+        message = str(exc).lower()
+        if "sign in to confirm" in message or "not a bot" in message or "login_required" in message:
+            raise RuntimeError(
+                "YouTube vereist aanmelding of blokkeert automatische toegang. "
+                "Gebruik YouTube Studio of Google Takeout voor je eigen video's."
+            ) from exc
+        if "403" in message or "forbidden" in message:
+            raise RuntimeError(
+                "YouTube weigert toegang vanaf deze server (HTTP 403). "
+                "Deze video is niet beschikbaar via een toegestane downloadroute."
+            ) from exc
         raise
-    context = browser.new_context(
-        accept_downloads=True,
-        viewport={"width": 1280, "height": 900},
-        locale="en-US",
-        user_agent=(
-            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
-            "(KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
-        ),
-    )
-    page = context.new_page()
-    page.set_default_timeout(20000)
-    page.set_default_navigation_timeout(35000)
-    return playwright, browser, context, page
 
-
-def visible_text(page):
-    try:
-        return page.locator("body").inner_text(timeout=5000)
-    except Exception:
-        return ""
-
-
-def find_video_input(page):
-    inputs = page.locator("input")
-    for index in range(inputs.count()):
-        item = inputs.nth(index)
-        try:
-            if not item.is_visible():
-                continue
-            attrs = item.evaluate("(el) => ({type:el.type,placeholder:el.placeholder,aria:el.getAttribute('aria-label')||''})")
-            kind = (attrs.get("type") or "").lower()
-            hint = ((attrs.get("placeholder") or "") + " " + (attrs.get("aria") or "")).lower()
-            if kind in {"url", "text", "search"} or "youtube" in hint or "video" in hint:
-                return item
-        except Exception:
-            continue
-    raise RuntimeError("Het invoerveld van de downloadpagina is niet gevonden.")
-
-
-def click_button(page, pattern, required=True):
-    regex = re.compile(pattern, re.I)
-    candidates = page.get_by_role("button", name=regex)
-    try:
-        for index in range(candidates.count()):
-            item = candidates.nth(index)
-            if item.is_visible() and item.is_enabled():
-                item.click()
-                return True
-    except Exception:
-        pass
-    candidates = page.locator("button").filter(has_text=regex)
-    try:
-        for index in range(candidates.count()):
-            item = candidates.nth(index)
-            if item.is_visible() and item.is_enabled():
-                item.click()
-                return True
-    except Exception:
-        pass
-    if required:
-        raise RuntimeError("De knop '" + pattern + "' is niet beschikbaar op de downloadpagina.")
-    return False
-
-
-def read_page_options(page):
-    try:
-        return page.locator("select").evaluate_all(
-            "(sels) => sels.flatMap(s => Array.from(s.options).map(o => ({value:o.value,text:(o.textContent||'').trim(),disabled:o.disabled})))"
+def pot_extractor_args():
+    """Configure bgutil's script provider and the mweb client for GVS PO tokens."""
+    server_home = Path(os.getenv(
+        "BGUTIL_POT_SERVER_HOME",
+        "/app/bgutil-ytdlp-pot-provider/server",
+    )).resolve()
+    script = server_home / "build" / "generate_once.js"
+    if not script.is_file():
+        raise RuntimeError(
+            "De bgutil PO-token-generator ontbreekt op de server; "
+            "de download wordt veilig afgebroken in plaats van zonder PO-token te proberen."
         )
-    except Exception:
-        return []
+    # yt-dlp expects extractor_args grouped by extractor/provider. The
+    # provider's documented script-mode argument is server_home (not script_path).
+    return {
+        "youtube": {"player_client": ["mweb"]},
+        "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
+    }
 
 
-def prepare_page(page, url):
-    response = page.goto(PROVIDER_URL, wait_until="domcontentloaded")
-    if response and response.status >= 400:
-        raise RuntimeError("De externe downloadpagina is niet bereikbaar (HTTP " + str(response.status) + ").")
-    field = find_video_input(page)
-    field.fill(url)
-    if not click_button(page, r"check video|check link|analyse|fetch video", required=False):
-        field.press("Enter")
-    deadline = time.time() + 45
-    last_text = ""
-    while time.time() < deadline:
-        page.wait_for_timeout(600)
-        last_text = visible_text(page)
-        low = last_text.lower()
-        if any(term in low for term in (
-            "captcha", "verify you are human", "checking your browser",
-            "access denied", "temporarily blocked",
-        )):
-            raise RuntimeError("De externe downloadpagina blokkeert de browsercontrole. Probeer het later opnieuw.")
-        if re.search(r"video (not found|unavailable)|could not (load|find)|invalid url|unsupported video", low):
-            raise RuntimeError("De externe downloadpagina kan deze video niet verwerken.")
-        options = read_page_options(page)
-        labels = " ".join((o.get("text") or "") + " " + (o.get("value") or "") for o in options).lower()
-        format_ready = "mp4" in labels or "mp3" in labels
-        quality_ready = bool(re.search(r"\b\d{3,4}\s*p\b|\b\d{2,3}\s*kbps\b", labels, re.I))
-        loading = "checking video" in low or "getting things ready" in low
-        prepare_ready = False
-        for pattern in (r"prepare\s+mp4", r"prepare\s+mp3"):
-            buttons = page.get_by_role("button", name=re.compile(pattern, re.I))
-            try:
-                if buttons.count() and buttons.first.is_visible() and buttons.first.is_enabled():
-                    prepare_ready = True
-                    break
-            except Exception:
-                pass
-        if not loading and format_ready and (quality_ready or "download file" in low or prepare_ready):
-            return last_text
-        if "download file" in low:
-            return last_text
-    raise RuntimeError("De externe downloadpagina gaf geen downloadopties terug. Probeer het later opnieuw.")
-
-
-def select_controls(page, mode, quality):
-    selects = page.locator("select")
-    found_format = False
-    found_quality = False
-    quality_values = []
-    for index in range(selects.count()):
-        select = selects.nth(index)
-        try:
-            if not select.is_visible():
-                continue
-            options = select.locator("option").evaluate_all(
-                "(els) => els.map(el => ({value:el.value,text:(el.textContent||'').trim(),disabled:el.disabled}))"
-            )
-            labels = " ".join((o.get("text") or "") + " " + (o.get("value") or "") for o in options).lower()
-            if mode in labels and not found_format:
-                match = next((o for o in options if mode in ((o.get("text") or "") + " " + (o.get("value") or "")).lower() and not o.get("disabled")), None)
-                if match:
-                    select.select_option(match["value"])
-                    found_format = True
-                    continue
-            for option in options:
-                match = re.search(r"(\d{3,4})\s*p?", (option.get("text") or "") + " " + (option.get("value") or ""), re.I)
-                if match:
-                    q = int(match.group(1))
-                    if q in {144, 240, 360, 480, 720, 1080, 1440, 2160, 4320}:
-                        quality_values.append(q)
-            if mode == "mp4" and not found_quality and re.search(r"\d{3,4}\s*p?", labels):
-                desired = int(quality)
-                candidates = []
-                for option in options:
-                    match = re.search(r"(\d{3,4})\s*p?", (option.get("text") or "") + " " + (option.get("value") or ""), re.I)
-                    if match and not option.get("disabled"):
-                        candidates.append((int(match.group(1)), option["value"]))
-                eligible = [entry for entry in candidates if entry[0] <= desired]
-                chosen = max(eligible, default=None)
-                if chosen:
-                    select.select_option(chosen[1])
-                    found_quality = True
-            if mode == "mp3" and not found_quality and re.search(r"\d{2,3}\s*kbps", labels, re.I):
-                desired = int(quality)
-                candidates = []
-                for option in options:
-                    match = re.search(r"(\d{2,3})\s*kbps", (option.get("text") or "") + " " + (option.get("value") or ""), re.I)
-                    if match and not option.get("disabled"):
-                        candidates.append((int(match.group(1)), option["value"]))
-                eligible = [entry for entry in candidates if entry[0] <= desired]
-                chosen = max(eligible, default=None)
-                if chosen:
-                    select.select_option(chosen[1])
-                    found_quality = True
-        except Exception:
+def video_heights(info):
+    heights = set()
+    has_audio = False
+    for fmt in info.get("formats") or []:
+        if not isinstance(fmt, dict):
             continue
-    return found_format, found_quality, sorted(set(quality_values), reverse=True)
+        if fmt.get("acodec") not in (None, "none"):
+            has_audio = True
+        if fmt.get("vcodec") not in (None, "none"):
+            try:
+                h = int(fmt.get("height") or 0)
+                if h > 0:
+                    heights.add(h)
+            except (TypeError, ValueError):
+                pass
+    if not has_audio and info.get("acodec") not in (None, "none"):
+        has_audio = True
+    return sorted(heights, reverse=True), has_audio
 
 
-def extract_metadata(page, url):
-    metadata = page.evaluate("""() => {
-      const clean = v => String(v || '').replace(/\s+/g, ' ').trim();
-      const meta = selector => document.querySelector(selector)?.getAttribute('content') || null;
-      const title = clean(document.querySelector('h1')?.textContent)
-        || meta('meta[property="og:title"]') || document.title || 'YouTube-video';
-      const thumbnail = meta('meta[property="og:image"]')
-        || document.querySelector('img')?.currentSrc || null;
-      const body = document.body?.innerText || '';
-      const durationMatch = body.match(/(?:duration|length|video length)\s*:?\s*(\d{1,2}:\d{2}(?::\d{2})?)/i);
-      let duration = 0;
-      if (durationMatch) {
-        const parts = durationMatch[1].split(':').map(Number);
-        duration = parts.reduce((total, part) => total * 60 + part, 0);
-      }
-      return {title, thumbnail, duration};
-    }""")
-    return metadata if isinstance(metadata, dict) else {}
 
 
-def inspect(url):
-    playwright, browser, context, page = launch_browser()
-    try:
-        text = prepare_page(page, url)
-        found_format, found_quality, qualities = select_controls(page, "mp4", 1080)
-        metadata = extract_metadata(page, url)
-        options = read_page_options(page)
-        option_labels = " ".join((o.get("text") or "") + " " + (o.get("value") or "") for o in options).lower()
-        lower = (text + " " + visible_text(page)).lower()
-        has_audio = "mp3" in option_labels
-        if not qualities:
-            qualities = []
-            for match in re.finditer(r"\b(144|240|360|480|720|1080|1440|2160|4320)\s*p\b", text, re.I):
-                qualities.append(int(match.group(1)))
-            qualities = sorted(set(qualities), reverse=True)
-        if not found_format and not has_audio:
-            raise RuntimeError("De downloadpagina bood geen herkenbare MP4- of MP3-opties.")
-        if not qualities and not has_audio:
-            raise RuntimeError("De downloadpagina gaf geen beschikbare videokwaliteiten terug.")
-        emit({
-            "success": True,
-            "title": str(metadata.get("title") or "YouTube-video")[:180],
-            "author": "YouTube",
-            "thumbnail": metadata.get("thumbnail"),
-            "duration": int(metadata.get("duration") or 0),
-            "qualities": qualities,
-            "has_audio": has_audio,
-            "view_count": None,
-            "like_count": None,
-            "comment_count": None,
-            "quality_sizes": {},
-            "source": "vyroli-public-browser-ui",
-        })
-    finally:
-        context.close()
-        browser.close()
-        playwright.stop()
+def estimate_quality_sizes(info):
+    sizes = {}
+    formats = [f for f in (info.get("formats") or []) if isinstance(f, dict)]
+    audio_sizes = [int(f.get("filesize") or f.get("filesize_approx") or 0) for f in formats
+                   if f.get("vcodec") in (None, "none") and f.get("acodec") not in (None, "none")]
+    audio_size = max(audio_sizes, default=0)
+    for height in {int(f.get("height") or 0) for f in formats if f.get("vcodec") not in (None, "none")}:
+        candidates = [f for f in formats if int(f.get("height") or 0) == height and f.get("vcodec") not in (None, "none")]
+        if not candidates:
+            continue
+        chosen = max(candidates, key=lambda f: int(f.get("filesize") or f.get("filesize_approx") or 0))
+        size = int(chosen.get("filesize") or chosen.get("filesize_approx") or 0)
+        approximate = chosen.get("filesize") is None
+        if chosen.get("acodec") in (None, "none") and audio_size:
+            size += audio_size
+            approximate = True
+        if size > 0:
+            sizes[str(height)] = {"bytes": size, "approx": approximate}
+    return sizes
 
 
 def download(url, mode, quality, directory):
-    playwright, browser, context, page = launch_browser()
-    try:
-        write_status(directory, "processing", stage="provider_page")
-        prepare_page(page, url)
-        has_format, has_quality, _ = select_controls(page, mode, quality)
-        if not has_format:
-            raise RuntimeError("De externe downloadpagina biedt het gekozen formaat niet aan.")
-        if mode == "mp4" and not has_quality:
-            raise RuntimeError("De gekozen videokwaliteit is niet beschikbaar op de externe downloadpagina.")
+    import yt_dlp
 
-        action = "MP4" if mode == "mp4" else "MP3"
-        if not click_button(page, r"prepare\s+" + action, required=False):
-            if not click_button(page, r"prepare|convert", required=False):
-                raise RuntimeError("De knop om het bestand voor te bereiden is niet beschikbaar.")
+    output = str(directory / "source.%(ext)s")
+    if mode == "mp3" and not shutil.which("ffmpeg"):
+        raise RuntimeError("MP3-conversie vereist FFmpeg, dat niet beschikbaar is.")
 
-        write_status(directory, "processing", stage="provider_prepare")
-        deadline = time.time() + 150
-        download_button = None
-        while time.time() < deadline:
-            page.wait_for_timeout(750)
-            text = visible_text(page).lower()
-            if any(term in text for term in ("captcha", "verify you are human", "access denied")):
-                raise RuntimeError("De externe downloadpagina blokkeert de downloadcontrole.")
-            if "download file" in text or "download ready" in text:
-                candidates = page.get_by_role("link", name=re.compile(r"download file", re.I))
-                if candidates.count():
-                    download_button = candidates.first
-                    break
-                candidates = page.get_by_role("button", name=re.compile(r"download file", re.I))
-                if candidates.count():
-                    download_button = candidates.first
-                    break
-            links = page.locator("a[href]")
-            for index in range(links.count()):
-                link = links.nth(index)
-                try:
-                    href = link.get_attribute("href") or ""
-                    label = (link.inner_text(timeout=500) or "").lower()
-                    if link.is_visible() and (mode in href.lower() or "download" in href.lower() or "download" in label):
-                        download_button = link
-                        break
-                except Exception:
-                    continue
-            if download_button:
-                break
-        if not download_button:
-            raise RuntimeError("De externe downloadpagina heeft binnen de wachttijd geen downloadbestand klaargezet.")
+    if mode == "mp3":
+        formats = ["bestaudio/best"]
+    else:
+        height = int(quality)
+        formats = [
+            f"bv*[height={height}]+ba/b[height={height}]",
+            f"bv*[height<={height}]+ba/b[height<={height}]",
+        ]
 
-        target = directory / ("download." + mode)
-        write_status(directory, "processing", stage="file_transfer")
+    last_error = None
+    network_block_error = None
+    last_attempt = "onbekend formaat"
+    succeeded = False
+
+    for format_selector in formats:
+        last_attempt = format_selector
+        for old in directory.glob("source.*"):
+            old.unlink(missing_ok=True)
+
+        common = {
+            "quiet": True,
+            "no_warnings": True,
+            "noplaylist": True,
+            "cachedir": False,
+            "socket_timeout": 45,
+            "retries": 3,
+            "fragment_retries": 5,
+            "extractor_retries": 3,
+            "file_access_retries": 3,
+            "outtmpl": output,
+            "max_filesize": MAX_BYTES,
+            "overwrites": True,
+            "continuedl": False,
+            "js_runtimes": {"node": {}} if shutil.which("node") else {},
+            "remote_components": ["ejs:github"],
+            "extractor_args": pot_extractor_args(),
+            "format": format_selector,
+        }
+
+        if mode == "mp3":
+            common["postprocessors"] = [{
+                "key": "FFmpegExtractAudio",
+                "preferredcodec": "mp3",
+                "preferredquality": str(int(quality) if int(quality) in {64, 96, 128, 192, 256, 320} else 192),
+            }]
+        else:
+            common["merge_output_format"] = "mp4"
+            common["postprocessors"] = [{
+                "key": "FFmpegVideoRemuxer",
+                "preferedformat": "mp4",
+            }]
+
         try:
-            with page.expect_download(timeout=120000) as download_info:
-                download_button.click()
-            item = download_info.value
-            failure = item.failure()
-            if failure:
-                raise RuntimeError("De browserdownload is mislukt: " + str(failure)[:180])
-            item.save_as(str(target))
+            with yt_dlp.YoutubeDL(common) as ydl:
+                ydl.download([url])
+            produced = [
+                p for p in directory.glob("source.*")
+                if p.is_file()
+                and p.suffix.lower() in {".mp4", ".mkv", ".webm", ".mov", ".mp3", ".m4a", ".opus", ".ogg"}
+                and p.stat().st_size >= 1024
+            ]
+            if not produced:
+                raise RuntimeError("yt-dlp beëindigde de poging zonder een bruikbaar mediabestand te maken.")
+            succeeded = True
+            break
         except Exception as exc:
-            if target.exists():
-                target.unlink(missing_ok=True)
-            raise RuntimeError("Het bestand kon niet via de browser worden overgedragen: " + str(exc)[:220])
-        if not target.is_file() or target.stat().st_size < 1024:
-            target.unlink(missing_ok=True)
-            raise RuntimeError("De downloadpagina leverde geen bruikbaar bestand op.")
-        if target.stat().st_size > MAX_BYTES:
-            target.unlink(missing_ok=True)
-            raise RuntimeError("Het bestand is groter dan de limiet van 520 MB.")
-        expected = ".mp4" if mode == "mp4" else ".mp3"
-        if target.suffix.lower() != expected:
-            target.unlink(missing_ok=True)
-            raise RuntimeError("De downloadpagina leverde niet het gevraagde bestandsformaat.")
-        write_status(directory, "ready", file=target.name, size=target.stat().st_size)
-        return target
-    finally:
-        context.close()
-        browser.close()
-        playwright.stop()
+            last_error = exc
+            message = (repr(exc) + " " + str(exc)).lower()
+            if "403" in message or "forbidden" in message:
+                network_block_error = exc
+            bot_challenge = (
+                "sign in to confirm" in message
+                or "not a bot" in message
+                or "confirm you’re not a bot" in message
+                or "login_required" in message
+            )
+            format_unavailable = (
+                "requested format is not available" in message
+                or "no video formats found" in message
+                or "format is not available" in message
+                or "requested format not available" in message
+            )
+            if not bot_challenge and not format_unavailable and "403" not in message and "forbidden" not in message:
+                raise
+            time.sleep(1)
 
+    if not succeeded:
+        effective_error = network_block_error or last_error
+        raw_detail = str(effective_error) if effective_error else "Geen foutdetails ontvangen."
+        detail = raw_detail.lower()
+        if "sign in to confirm" in detail or "not a bot" in detail or "login_required" in detail:
+            reason = (
+                "YouTube vereist aanmelding of blokkeert automatische toegang. "
+                "Gebruik YouTube Studio of Google Takeout voor je eigen video's."
+            )
+        elif "403" in detail or "forbidden" in detail:
+            reason = (
+                "YouTube weigert toegang vanaf deze server (HTTP 403). "
+                "De video is niet beschikbaar via een toegestane downloadroute."
+            )
+        elif "requested format is not available" in detail or "no video formats found" in detail:
+            reason = "Geen passende MP4-stream beschikbaar (" + last_attempt + ")."
+        else:
+            reason = "Download mislukt (" + last_attempt + "): " + raw_detail[:220]
+        raise RuntimeError(reason) from last_error
+
+
+    extension = "mp3" if mode == "mp3" else "mp4"
+    if mode == "mp4":
+        # Always create a standards-compatible MP4 instead of assuming that
+        # a remuxed source file is already H.264/AAC and browser compatible.
+        ffmpeg = shutil.which("ffmpeg")
+        if not ffmpeg:
+            raise RuntimeError("FFmpeg ontbreekt op de downloadserver; MP4-conversie kan niet worden uitgevoerd.")
+        sources = [
+            p for p in directory.glob("source.*")
+            if p.is_file()
+            and p.suffix.lower() in {".mp4", ".mkv", ".webm", ".mov", ".m4v"}
+            and p.stat().st_size >= 1024
+        ]
+        if not sources:
+            raise RuntimeError("YouTube heeft geen videobestand geleverd; er is niets om naar MP4 om te zetten.")
+        source = max(sources, key=lambda p: p.stat().st_size)
+        target = directory / "download.mp4"
+        result = subprocess.run([
+            ffmpeg, "-y", "-i", str(source),
+            "-map", "0:v:0", "-map", "0:a:0?",
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
+            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+            "-movflags", "+faststart", "-f", "mp4", str(target)
+        ], capture_output=True, text=True, timeout=900)
+        if result.returncode != 0 or not target.is_file() or target.stat().st_size < 1024:
+            target.unlink(missing_ok=True)
+            detail = (result.stderr or result.stdout or "onbekende FFmpeg-fout")[-500:]
+            raise RuntimeError("FFmpeg kon de gedownloade video niet naar MP4 omzetten: " + detail)
+        for item in sources:
+            if item != target:
+                item.unlink(missing_ok=True)
+        source = target
+    else:
+        candidates = list(directory.glob("source.mp3"))
+        if not candidates:
+            raise RuntimeError("YouTube heeft het gevraagde MP3-bestand niet geleverd.")
+        source = candidates[0]
+        target = directory / "download.mp3"
+        if source != target:
+            os.replace(source, target)
+        source = target
+    if mode == "mp4":
+        probe = shutil.which("ffprobe")
+        if not probe:
+            raise RuntimeError("FFprobe ontbreekt; de MP4 kan niet veilig worden gecontroleerd.")
+        checked = subprocess.run(
+            [probe, "-v", "error", "-select_streams", "v:0",
+             "-show_entries", "stream=height", "-of", "csv=p=0", str(source)],
+            capture_output=True, text=True, timeout=30,
+        )
+        if checked.returncode != 0:
+            raise RuntimeError("Het gemaakte videobestand kon niet worden gecontroleerd.")
+        try:
+            actual_height = int(checked.stdout.strip().splitlines()[0])
+        except (ValueError, IndexError):
+            raise RuntimeError("Het gemaakte MP4-bestand bevat geen geldige videostream.")
+        if actual_height < 1 or actual_height > int(quality):
+            raise RuntimeError("De server heeft een andere resolutie geleverd dan gevraagd; het bestand wordt niet aangeboden.")
+    target = directory / ("download." + extension)
+    if source != target:
+        os.replace(source, target)
+    return target
 
 def main():
-    if len(sys.argv) < 3:
-        emit({"success": False, "message": "YouTube-link ontbreekt."}, 2)
+    if len(sys.argv) < 3 or not valid_url(sys.argv[2]):
+        emit({"success": False, "message": "Ongeldige YouTube-link."})
+        return 2
     action, raw_url = sys.argv[1:3]
     url = normalize_url(raw_url)
     if not url:
-        emit({"success": False, "message": "Ongeldige YouTube-link."}, 2)
+        emit({"success": False, "message": "Ongeldige YouTube-link."})
+        return 2
     try:
-        if action == "info" and len(sys.argv) == 3:
-            inspect(url)
-            return 0
-        if action == "download" and len(sys.argv) == 6:
-            mode, raw_quality, raw_directory = sys.argv[3:6]
-            if mode not in {"mp4", "mp3"}:
-                raise RuntimeError("Ongeldig downloadformaat.")
-            quality = int(raw_quality)
-            if mode == "mp4" and quality not in {144, 240, 360, 480, 720, 1080, 1440, 2160, 4320}:
-                raise RuntimeError("Ongeldige videokwaliteit.")
-            if mode == "mp3" and quality not in {64, 96, 128, 192, 256, 320}:
-                raise RuntimeError("Ongeldige MP3-bitrate.")
-            directory = Path(raw_directory).resolve()
-            if not re.fullmatch(r"[a-f0-9]{40}", directory.name) or not directory.is_dir():
-                raise RuntimeError("Ongeldige downloadmap.")
-            download(url, mode, quality, directory)
-            return 0
-        raise RuntimeError("Ongeldige downloadopdracht.")
-    except SystemExit:
-        raise
-    except Exception as exc:
-        message = str(exc)[:300]
         if action == "info":
-            emit({"success": False, "message": message}, 1)
+            info = extract_info(url)
+            heights, has_audio = video_heights(info)
+            emit({
+                "success": True,
+                "title": str(info.get("title") or "YouTube-video")[:180],
+                "author": str(info.get("channel") or info.get("uploader") or "YouTube")[:120],
+                "thumbnail": info.get("thumbnail"),
+                "duration": int(info.get("duration") or 0),
+                "qualities": heights,
+                "has_audio": has_audio,
+                "view_count": info.get("view_count"),
+                "like_count": info.get("like_count"),
+                "comment_count": info.get("comment_count"),
+                "quality_sizes": estimate_quality_sizes(info),
+            })
+            return 0
+
+        if action != "download" or len(sys.argv) != 6:
+            return 2
+        mode, raw_quality, raw_directory = sys.argv[3:6]
+        if mode not in {"mp4", "mp3"}:
+            raise RuntimeError("Ongeldig downloadformaat.")
+        quality = int(raw_quality)
+        if mode == "mp3" and quality not in {64, 96, 128, 192, 256, 320}:
+            raise RuntimeError("Ongeldige MP3-bitrate.")
+        directory = Path(raw_directory).resolve()
+        if not re.fullmatch(r"[a-f0-9]{40}", directory.name) or not directory.is_dir():
+            raise RuntimeError("Ongeldige downloadmap.")
+        write_status(directory, "processing")
+        output = download(url, mode, quality, directory)
+        write_status(directory, "ready", file=output.name, size=output.stat().st_size)
+        return 0
+    except SystemExit as exc:
+        # Some extractor/plugin paths may terminate the interpreter directly.
+        # Do not let SystemExit(0) look like a successful, empty analysis.
+        detail = "yt-dlp beëindigde het analyseproces onverwacht (SystemExit: " + repr(exc.code) + ")."
+        if action == "info":
+            emit({"success": False, "message": detail})
         else:
             try:
                 directory = Path(sys.argv[5]).resolve()
                 if re.fullmatch(r"[a-f0-9]{40}", directory.name) and directory.is_dir():
-                    write_status(directory, "failed", message=message, detail=(type(exc).__name__ + ": " + repr(exc))[:700])
+                    write_status(directory, "failed", message=detail, detail=detail)
             except Exception:
                 pass
-            print(type(exc).__name__ + ": " + message, file=sys.stderr)
-            return 1
+        print(detail, file=sys.stderr)
+        return 1
+    except Exception as exc:
+        if action == "info":
+            safe_message = str(exc)
+            if not (
+                safe_message.startswith("YouTube vereist aanmelding")
+                or safe_message.startswith("YouTube weigert toegang")
+            ):
+                safe_message = (
+                    "Deze YouTube-video is privé, beperkt, niet beschikbaar of kon niet worden "
+                    "geanalyseerd. Alleen openbaar toegankelijke video's worden ondersteund."
+                )
+            emit({"success": False, "message": safe_message[:300]})
+        else:
+            try:
+                directory = Path(sys.argv[5]).resolve()
+                if re.fullmatch(r"[a-f0-9]{40}", directory.name) and directory.is_dir():
+                    write_status(directory, "failed", message=str(exc)[:300], detail=(type(exc).__name__ + ": " + repr(exc))[:700])
+            except Exception:
+                pass
+        print(type(exc).__name__ + ": " + str(exc)[:500], file=sys.stderr)
+        return 1
 
 
 if __name__ == "__main__":
