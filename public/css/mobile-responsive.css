@@ -663,3 +663,69 @@ body:has(#msHome) .studio-progress-bar{background:#d5c1a7!important}
 #msHome :is(a,button):focus-visible{outline:2px solid #70543d!important}
 #msHome :is(.ms-alert,.ms-format,.ms-status,.ms-badge){background:#d3c2ae!important;color:#4f3928!important;border-color:#b7a590!important}
 @media(max-width:800px){body:has(#msHome) :is(.studio-header,.studio-header-expert,.expert-header){background:#796b5c!important}#msHome .ms-hero{background:linear-gradient(145deg,#b7a995,#a99a88)!important}}
+
+
+/* FINAL HOMEPAGE UPLOAD PANEL — enforce the complete warm-brown palette.
+   Kept last in the stylesheet so mobile rules cannot restore the old green panel. */
+body:has(#msHome) #msHome .ms-studio-card,
+body:has(#msHome) #msHome .ms-studio-window {
+    background: #241a13 !important;
+    color: #f2e9dc !important;
+    border: 1px solid #76583d !important;
+    border-radius: 3px !important;
+    box-shadow: 0 16px 42px rgba(48,31,18,.22) !important;
+}
+body:has(#msHome) #msHome .ms-windowbar {
+    background: #38291e !important;
+    color: #f4eadc !important;
+    border-color: #76583d !important;
+}
+body:has(#msHome) #msHome .ms-window-title,
+body:has(#msHome) #msHome .ms-window-secure {
+    color: #ead9c4 !important;
+}
+body:has(#msHome) #msHome .ms-window-body {
+    background: #241a13 !important;
+}
+body:has(#msHome) #msHome .ms-dropzone {
+    background: radial-gradient(ellipse at 50% 43%, rgba(177,138,96,.17), transparent 62%), #211710 !important;
+    color: #f2e9dc !important;
+    border: 1px dashed #b99a78 !important;
+    border-radius: 0 !important;
+}
+body:has(#msHome) #msHome .ms-dropzone::before {
+    border-color: rgba(211,181,143,.16) !important;
+}
+body:has(#msHome) #msHome .ms-dropzone::after {
+    color: #c6a987 !important;
+}
+body:has(#msHome) #msHome .ms-upload-empty h2 {
+    color: #f2e9dc !important;
+    -webkit-text-fill-color: #f2e9dc !important;
+}
+body:has(#msHome) #msHome .ms-upload-empty p {
+    color: #c5b29d !important;
+}
+body:has(#msHome) #msHome .ms-upload-icon {
+    background: #493626 !important;
+    color: #ead9c4 !important;
+    border: 1px solid #927253 !important;
+    box-shadow: none !important;
+}
+body:has(#msHome) #msHome .ms-upload-choose,
+body:has(#msHome) #msHome .ms-upload-choose:hover,
+body:has(#msHome) #msHome .ms-upload-choose:active,
+body:has(#msHome) #msHome .ms-upload-choose:focus {
+    background: #70513a !important;
+    color: #fff8ef !important;
+    border: 1px solid #a17d5a !important;
+    box-shadow: 5px 5px 0 #493626 !important;
+}
+body:has(#msHome) #msHome .ms-format {
+    background: #493626 !important;
+    color: #ead9c4 !important;
+    border: 1px solid #806044 !important;
+}
+body:has(#msHome) #msHome .ms-upload-foot {
+    color: #ead9c4 !important;
+}
