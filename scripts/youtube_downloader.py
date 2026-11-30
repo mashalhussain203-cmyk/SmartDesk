@@ -238,6 +238,18 @@ def select_controls(page, mode, quality):
                 if chosen:
                     select.select_option(chosen[1])
                     found_quality = True
+            if mode == "mp3" and not found_quality and re.search(r"\d{2,3}\s*kbps", labels, re.I):
+                desired = int(quality)
+                candidates = []
+                for option in options:
+                    match = re.search(r"(\d{2,3})\s*kbps", (option.get("text") or "") + " " + (option.get("value") or ""), re.I)
+                    if match and not option.get("disabled"):
+                        candidates.append((int(match.group(1)), option["value"]))
+                eligible = [entry for entry in candidates if entry[0] <= desired]
+                chosen = max(eligible, default=None)
+                if chosen:
+                    select.select_option(chosen[1])
+                    found_quality = True
         except Exception:
             continue
     return found_format, found_quality, sorted(set(quality_values), reverse=True)
