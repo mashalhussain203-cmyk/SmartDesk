@@ -202,8 +202,10 @@ class AppServiceProvider extends ServiceProvider
                 $perVisitor = 180;
                 $perIp = 600;
             } elseif (preg_match('/login|register|password|verify|verification|two-factor|recovery|email-login|forgot-email|auth\\./', $name)) {
-                $perVisitor = preg_match('/send|resend|identify|password|verify|complete|challenge|recovery/', $name) ? 12 : 30;
-                $perIp = 60;
+                // Allow normal retries on a single account/session without
+                // triggering the generic "Too many attempts" page too early.
+                $perVisitor = preg_match('/send|resend|identify|password|verify|complete|challenge|recovery/', $name) ? 30 : 60;
+                $perIp = 240;
             } elseif (str_contains($name, 'upload') || str_contains($name, 'process') || str_contains($name, 'publish')) {
                 $perVisitor = 30;
                 $perIp = 180;
