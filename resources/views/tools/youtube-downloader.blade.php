@@ -308,7 +308,7 @@
    if(!data.status_url)throw new Error('De downloadservice gaf geen statuslink terug.');
    form.style.display='none';entryStage.style.display='none';result.classList.add('show');
    document.getElementById('ytd-video-title').textContent='Download wordt voorbereid';
-   document.getElementById('ytd-preview-image').style.display='none';
+   document.getElementById('ytd-preview-image').style.display='none';document.querySelector('.yd-video-image').style.display='none';document.querySelector('.yd-card .yd-select-wrap').style.display='none';
    document.getElementById('ytd-stats').innerHTML='';
    document.getElementById('ytd-process').textContent='In wachtrij';
    document.getElementById('ytd-format-description').textContent=format.toUpperCase()+(format==='mp4'?' · '+quality:' · audio');
@@ -321,7 +321,7 @@
     let state={};try{state=await poll.json();}catch(_){throw new Error('De downloadstatus is ongeldig (HTTP '+poll.status+').');}
     if(!poll.ok)throw new Error(state.message||'Downloadstatus kon niet worden opgehaald.');
     if(state.status==='failed')throw new Error(state.message||'De download is mislukt.');
-    if(state.status==='queued'||state.status==='processing'){
+    if(state.status==='awaiting_credits'){status.textContent=state.message||'Wacht op SocialKit-tegoed…';document.getElementById('ytd-process').textContent='Tegoed nodig';}\n    if(state.status==='queued'||state.status==='processing'){
      status.textContent=state.status==='queued'?'Je download staat in de wachtrij…':'Video wordt verwerkt door de downloadservice…';
      document.getElementById('ytd-process').textContent=state.status==='queued'?'Wachtrij':'Bezig…';
     }
