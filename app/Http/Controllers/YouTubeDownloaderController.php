@@ -110,6 +110,7 @@ final class YouTubeDownloaderController extends Controller
             'token' => ['required', 'string', 'regex:/^[a-f0-9]{40}$/'],
             'format' => ['required', 'in:mp4,mp3'],
             'quality' => ['nullable', 'integer', 'min:1', 'max:4320'],
+            'bitrate' => ['nullable', 'integer', 'in:64,96,128,192,256,320'],
         ]);
         $key = self::SESSION_PREFIX.$input['token'];
         $record = $request->session()->get($key);
@@ -143,7 +144,7 @@ final class YouTubeDownloaderController extends Controller
             File::put($directory.'/status.json', json_encode(['status' => 'queued', 'updated_at' => time()], JSON_THROW_ON_ERROR));
             $command = implode(' ', array_map('escapeshellarg', [
                 $this->python(), $this->script(), 'download', $record['url'],
-                $input['format'], (string) ($input['quality'] ?? 0), $directory,
+                $input['format'], (string) ($input['format'] === 'mp3' ? ($input['bitrate'] ?? 192) : ($input['quality'] ?? 0)), $directory,
             ])).' > '.escapeshellarg($directory.'/worker.log').' 2>&1 < /dev/null & echo $!';
             exec('nohup '.$command, $workerOutput, $workerExitCode);
             $workerPid = isset($workerOutput[0]) ? (int) trim($workerOutput[0]) : 0;
@@ -154,6 +155,7 @@ final class YouTubeDownloaderController extends Controller
             $record['job'] = $job;
             $record['format'] = $input['format'];
             $record['quality'] = (int) ($input['quality'] ?? 0);
+            $record['bitrate'] = (int) ($input['bitrate'] ?? 192);
             $record['started_at'] = time();
             $request->session()->put($key, $record);
 
