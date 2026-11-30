@@ -129,6 +129,30 @@
 .ytd-cta{display:inline-flex;align-items:center;gap:18px;margin-top:20px;padding:13px 18px;border:1px solid rgba(238,193,145,.38);border-radius:11px;background:linear-gradient(135deg,#bd8957,#805333);color:#fff8ef;text-decoration:none;font-size:11px;font-weight:850;letter-spacing:.04em}.ytd-cta span{font-size:16px}
 @media(max-width:760px){.ytd-sitebar{align-items:flex-start;flex-wrap:wrap;margin-bottom:35px;padding:12px}.ytd-site-links{order:3;width:100%;overflow-x:auto}.ytd-site-links a{white-space:nowrap;font-size:10px;padding:9px}.ytd-sitebar .ytd-back{margin:0 0 0 auto}.ytd-feature-section,.ytd-steps-section{margin-top:42px}.ytd-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ytd-feature-card{min-height:175px;padding:16px}.ytd-steps-grid{grid-template-columns:1fr}.ytd-steps-grid article{min-height:0;padding:18px}.ytd-steps-grid article>b{margin-bottom:12px}}
 @media(max-width:420px){.ytd-brand{font-size:9px}.ytd-sitebar .ytd-back{font-size:9px;padding:8px}.ytd-feature-grid{grid-template-columns:1fr}.ytd-feature-card{min-height:0}.ytd-feature-icon{margin-bottom:13px}}
+
+/* Complete YT1S-inspired converter layout, rebuilt natively for Mashal Studio */
+.ytd-sitebar{display:flex!important;align-items:center;justify-content:space-between;gap:18px;max-width:100%;margin:0 auto 34px;padding:13px 16px;border:1px solid rgba(198,151,102,.2);border-radius:16px;background:rgba(35,26,19,.78);backdrop-filter:blur(14px)}
+.ytd-brand{display:flex;align-items:center;gap:10px;color:#f2e5d7;text-decoration:none;font-size:10px;font-weight:850;letter-spacing:.13em}
+.ytd-brand-mark{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(202,157,117,.42);border-radius:10px;background:linear-gradient(145deg,#a97950,#553923);color:#fff4e8;font-size:11px}
+.ytd-brand small{display:block;margin-top:3px;color:#a98d73;font-size:8px;letter-spacing:.16em}
+.ytd-site-links{display:flex;align-items:center;gap:18px}.ytd-site-links a{color:#c6b19b;text-decoration:none;font-size:10px;font-weight:750}.ytd-site-links a:hover,.ytd-site-links a.active{color:#e5b98d}
+.ytd-sitebar .ytd-back{margin:0!important;white-space:nowrap}
+.ytd-converter-tabs{display:flex;gap:8px;margin:0 0 18px;padding:5px;border:1px solid rgba(204,157,116,.2);border-radius:13px;background:#17110d}
+.ytd-tab{flex:1;min-height:43px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c5b19e;font-size:11px;font-weight:800;letter-spacing:.04em;cursor:pointer}
+.ytd-tab.active{border-color:rgba(204,157,116,.42);background:linear-gradient(135deg,rgba(174,123,78,.28),rgba(83,56,37,.38));color:#fff0df;box-shadow:inset 0 1px rgba(255,235,214,.08)}
+.ytd-feature-section,.ytd-steps-section{max-width:930px;margin:42px auto 0;padding:clamp(22px,4vw,36px);border:1px solid rgba(198,151,102,.18);border-radius:22px;background:linear-gradient(145deg,rgba(42,32,24,.84),rgba(25,20,16,.9))}
+.ytd-section-title{margin:12px 0 22px;color:#f5eee5;font-size:clamp(25px,4vw,38px);font-weight:800;letter-spacing:-.05em;line-height:1.12}
+.ytd-section-title span{display:block;color:#c49a73}
+.ytd-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ytd-feature-card,.ytd-steps-grid article{padding:19px;border:1px solid rgba(198,151,102,.17);border-radius:14px;background:linear-gradient(145deg,#2b2119,#1c1712)}
+.ytd-feature-icon{display:grid;place-items:center;width:34px;height:34px;margin-bottom:15px;border:1px solid rgba(198,151,102,.28);border-radius:10px;color:#d7ad82;background:rgba(166,116,67,.12)}
+.ytd-feature-card h3,.ytd-steps-grid h3{margin:0 0 8px;color:#f0e2d2;font-size:13px}
+.ytd-feature-card p,.ytd-steps-grid p{margin:0;color:#b09d89;font-size:11px;line-height:1.75}
+.ytd-steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ytd-steps-grid b{display:block;margin-bottom:17px;color:#d1a77f;font-size:23px;letter-spacing:-.05em}
+.ytd-cta{display:flex;align-items:center;justify-content:space-between;max-width:260px;margin-top:20px;padding:13px 16px;border:1px solid rgba(198,151,102,.34);border-radius:12px;background:linear-gradient(135deg,#a97950,#68452e);color:#fff4e8;text-decoration:none;font-size:11px;font-weight:850}
+@media(max-width:700px){.ytd-sitebar{align-items:flex-start;flex-wrap:wrap;margin-bottom:25px}.ytd-site-links{order:3;width:100%;justify-content:space-between;gap:9px;padding-top:10px;border-top:1px solid rgba(198,151,102,.14)}.ytd-site-links a{font-size:9px}.ytd-sitebar .ytd-back{margin-left:auto!important}.ytd-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ytd-steps-grid{grid-template-columns:1fr}.ytd-feature-section,.ytd-steps-section{margin-top:24px;padding:19px 15px}.ytd-tab{font-size:10px}}
+
 </style>
 @endpush
 
@@ -136,7 +160,7 @@
 
 <main class="ytd-page"><div class="ytd-wrap"><nav class="ytd-sitebar" aria-label="YouTube tools"><a class="ytd-brand" href="{{ route('youtube-downloader.index') }}"><span class="ytd-brand-mark">MS</span><span>MASHAL STUDIO<small>MEDIA TOOLS</small></span></a><div class="ytd-site-links"><a class="active" href="#ytd-converter">Downloader</a><a href="#ytd-converter" data-ytd-mode="mp3">YouTube naar MP3</a><a href="#ytd-converter" data-ytd-mode="mp4">YouTube naar MP4</a></div><a class="ytd-back" href="{{ route('live-counts.index') }}">← CREATOR TOOLS</a></nav>
 <header class="ytd-hero"><div class="ytd-pill">MASHAL STUDIO · CREATOR TOOLS / 02</div><h1 class="ytd-title">YouTube <span>Downloader.</span></h1><p class="ytd-sub">Plak een openbare YouTube-link. Bekijk de werkelijk beschikbare kwaliteiten en start je MP4- of MP3-download direct vanuit Mashal Studio.</p></header>
-<section class="ytd-panel" id="ytd-converter" aria-label="YouTube downloader"><div class="ytd-section-kicker">01 / VIDEO EXTRACTION · PUBLIC LINKS</div><h2 style="margin:0 0 16px;font-size:clamp(21px,3vw,28px)">Plak je YouTube-link</h2>
+<section class="ytd-panel" id="ytd-converter" aria-label="YouTube downloader"><div class="ytd-section-kicker">01 / VIDEO EXTRACTION · PUBLIC LINKS</div><h2 style="margin:0 0 16px;font-size:clamp(21px,3vw,28px)">YouTube-video downloaden</h2><div class="ytd-converter-tabs" role="tablist" aria-label="Downloadformaat"><button type="button" class="ytd-tab active" data-mode="video" aria-pressed="true">MP4 · VIDEO</button><button type="button" class="ytd-tab" data-mode="mp3" aria-pressed="false">MP3 · AUDIO</button></div><p class="ytd-hint" style="margin:0 0 13px!important">Plak een YouTube-video, Shorts- of youtu.be-link. Kies MP4 voor video of MP3 voor audio.</p>
 <form id="ytd-form">@csrf<div class="ytd-inputrow"><label for="ytd-url" style="display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">YouTube link</label><input class="ytd-input" id="ytd-url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="url" required><button class="ytd-utility" id="ytd-paste" type="button">Plakken</button><button class="ytd-utility" id="ytd-clear" type="button">Wissen</button><button class="ytd-btn" id="ytd-submit" type="submit">Download</button></div><p class="ytd-hint">YouTube-video’s · Shorts · youtu.be-links. Plak de URL en analyseer de beschikbare formaten.</p><p class="ytd-hint" style="text-align:center;margin-top:14px"></p></form>
 <p class="ytd-error" id="ytd-error" role="alert"></p>
 <div id="ytd-entry-stage"><p class="ytd-hint" style="margin:0;text-align:right">GEEN ACCOUNT NODIG · DIRECTE ANALYSE</p></div>
@@ -323,7 +347,14 @@
  qualitySelect.addEventListener('change',updateSelected);
  bitrateSelect.addEventListener('change',updateSelected);
 
- document.querySelectorAll('.ytd-tab').forEach(t=>t.addEventListener('click',()=>{mode=t.dataset.mode;render();}));
+ document.querySelectorAll('.ytd-tab').forEach(t=>t.addEventListener('click',()=>{
+  const requested=t.dataset.mode==='mp3'?'mp3':'video';
+  if(requested==='mp3'&&token&&!hasAudio){showError('Deze video biedt geen beschikbare audiostream voor MP3-conversie.');return;}
+  mode=requested;
+  document.querySelectorAll('.ytd-tab').forEach(tab=>{const active=tab===t;tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',active?'true':'false');});
+  error.classList.remove('show');
+  if(token){render();status.textContent=mode==='mp3'?'MP3-audio geselecteerd. Kies de gewenste bitrate.':'MP4-video geselecteerd. Kies de gewenste resolutie.';}
+ }));
  async function startDownload(item,button){
   if(busy||!token)return;busy=true;cardDownload.disabled=true;button.textContent='Starten…';status.textContent='Download wordt voorbereid…';document.getElementById('ytd-process').textContent='Needs processing';
   try{
@@ -358,10 +389,11 @@
   e.preventDefault();error.classList.remove('show');result.classList.remove('show');status.textContent='YouTube-formaten ophalen…';submit.disabled=true;submit.textContent='Analyseren…';token=null;
   try{
    const response=await fetchWithCsrf(@json(route('youtube-downloader.analyze')),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({url:input.value.trim()})});
-   const data=await response.json();if(!response.ok)throw new Error(data.message||'De YouTube-link kon niet worden geanalyseerd.');
+   const data=await response.json();if(!response.ok){const serverMessage=data.message||'De YouTube-link kon niet worden geanalyseerd.';if(/sign in|bot|automatische toegang|aanmelding/i.test(serverMessage))throw new Error('YouTube blokkeert momenteel automatische toegang vanaf de downloadserver. Deze link kan daarom nu niet worden opgehaald.');throw new Error(serverMessage);}
    token=data.token;qualities=data.qualities||[];hasAudio=!!data.has_audio;currentDuration=Number(data.duration||0);currentViews=data.view_count;currentLikes=data.like_count;currentComments=data.comment_count;currentSizes=data.quality_sizes||{};
    document.getElementById('ytd-preview-image').src=data.thumbnail||'';document.getElementById('ytd-video-title').textContent=data.title||'YouTube-video';
    thumbnailDownload.style.display=data.thumbnail?'block':'none';thumbnailDownload.href=data.thumbnail||'#';thumbnailDownload.download='mashal-studio-youtube-thumbnail.jpg';
+   document.querySelectorAll('.ytd-tab').forEach(tab=>{const active=(mode==='mp3'&&tab.dataset.mode==='mp3')||(mode!=='mp3'&&tab.dataset.mode==='video');tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',active?'true':'false');});
    render();entryStage.style.display='none';form.style.display='none';document.querySelector('.ytd-hint').style.display='none';result.classList.add('show');status.textContent=qualities.length+' beschikbare videokwaliteiten gevonden'+(hasAudio?' · audio beschikbaar':'');result.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){status.textContent='';showError(e.message||'Er ging iets mis.');}
   finally{submit.disabled=false;submit.textContent='Download';}
