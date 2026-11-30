@@ -259,12 +259,19 @@
   <details><summary>Hoelang duurt de verwerking?</summary><p>Dat hangt af van de lengte, kwaliteit, bestandsgrootte en de bereikbaarheid van de bron. De voortgang verschijnt tijdens de verwerking.</p></details>
   <details><summary>Waarom is een video of kwaliteit niet beschikbaar?</summary><p>Niet elke video biedt dezelfde formaten. Leeftijdsbeperkingen, privacy-instellingen, regiobeperkingen, auteursrechtelijke beperkingen of weigering door de bron kunnen downloads verhinderen.</p></details>
   <details><summary>Werkt dit op iPhone en Android?</summary><p>Ja, de interface is responsive. De browser bepaalt hoe het bestand na een succesvolle download wordt opgeslagen.</p></details>
+  <details><summary>Welke video- en audiokwaliteiten zijn beschikbaar?</summary><p>De downloader toont alleen de resoluties die de analyse van de bron daadwerkelijk teruggeeft. Voor audio kun je een ondersteunde MP3-bitrate kiezen. Niet elke video biedt dezelfde keuzes.</p></details>
+  <details><summary>Worden mijn links of bestanden bewaard?</summary><p>Een analyse wordt tijdelijk gebruikt om de downloadtaak uit te voeren. Eigen uploads worden na de conversie verwijderd uit de tijdelijke uploadlocatie. Gebruik geen privé- of vertrouwelijke bestanden.</p></details>
  </div>
  <h3 style="margin:25px 0 10px;color:#f5f6fa;font-size:18px">Belangrijke informatie</h3>
  <p class="ytd-hint" style="margin:0">Mashal Studio is geen onderdeel van YouTube en wordt niet door YouTube onderschreven. Download alleen materiaal dat van jou is of waarvoor je toestemming hebt. Auteursrechtelijk beschermde content waarvoor je geen toestemming hebt, is niet bedoeld om via deze tool te downloaden. De gebruiker is verantwoordelijk voor naleving van toepasselijke wetgeving en platformvoorwaarden.</p>
 </section>
 
-<p class="ytd-note">Gebruik downloads alleen voor content die van jou is of waarvoor je toestemming hebt. Privévideo’s, DRM en accountbeperkingen worden niet omzeild. Beschikbaarheid kan veranderen door YouTube.</p>
+<footer class="ytd-footer" style="max-width:930px;margin:34px auto 0;padding:22px 4px 0;border-top:1px solid rgba(198,151,102,.2);display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap">
+  <a class="ytd-brand" href="{{ route('youtube-downloader.index') }}"><span class="ytd-brand-mark">MS</span><span>MASHAL STUDIO<small>MEDIA TOOLS</small></span></a>
+  <nav aria-label="Downloader footer links" style="display:flex;gap:16px;flex-wrap:wrap"><a href="{{ route('youtube-downloader.index') }}" style="color:#c6b19b;text-decoration:none;font-size:11px">Downloader</a><a href="{{ route('youtube-downloader.mp3') }}" style="color:#c6b19b;text-decoration:none;font-size:11px">YouTube naar MP3</a><a href="{{ route('youtube-downloader.mp4') }}" style="color:#c6b19b;text-decoration:none;font-size:11px">YouTube naar MP4</a></nav>
+  <span style="color:#8f7a66;font-size:10px">© {{ date('Y') }} Mashal Studio</span>
+ </footer>
+ <p class="ytd-note">Gebruik downloads alleen voor content die van jou is of waarvoor je toestemming hebt. Privévideo’s, DRM en accountbeperkingen worden niet omzeild. Beschikbaarheid kan veranderen door YouTube.</p>
 <div class="ytd-download-overlay" id="ytd-download-overlay" role="dialog" aria-modal="true" aria-labelledby="ytd-download-dialog-title" aria-hidden="true">
  <div class="ytd-download-dialog">
   <div class="ytd-download-dialog-head"><span class="ytd-download-dialog-title" id="ytd-download-dialog-title">Mashal Studio · Download</span><button type="button" class="ytd-download-dialog-close" id="ytd-download-dialog-close" aria-label="Venster sluiten">×</button></div>
