@@ -379,6 +379,74 @@
         main.ttd .ttd-back, main.ttd .ttd-btn, main.ttd .ttd-field { transition: none; }
     }
 
+
+    /* Extended studio layout — refined walnut editorial system */
+    main.ttd .ttd-shell { max-width: 1200px; }
+    main.ttd .ttd-hero { position:relative; padding: 18px 0 10px; }
+    main.ttd .ttd-hero:after {
+        content:"MS / CREATOR DESK";
+        display:block; width:max-content; margin:25px auto 0;
+        padding:8px 13px; border-top:1px solid rgba(202,160,121,.32);
+        color:#a98a70; font:700 9px/1.2 ui-monospace,monospace;
+        letter-spacing:.22em;
+    }
+    main.ttd .ttd-hero h1 { margin-top:25px; }
+    main.ttd .ttd-panel { margin-bottom:22px; }
+    main.ttd .ttd-steps { margin-top:25px; }
+    main.ttd .ttd-step { min-height:190px; padding:27px 25px; }
+    main.ttd .ttd-step h3 { font-size:17px; }
+    main.ttd .ttd-info { padding:29px 30px; margin-top:24px; }
+    main.ttd .ttd-info h2 { font-size:21px; }
+    .ttd-capabilities {
+        display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px;
+        max-width:930px; margin:0 auto 28px;
+    }
+    .ttd-capability {
+        display:flex; align-items:center; gap:13px; min-height:76px;
+        padding:15px 17px; border-radius:16px;
+        background:linear-gradient(145deg,rgba(58,41,30,.62),rgba(30,21,15,.72));
+        border:1px solid rgba(188,143,105,.23);
+        box-shadow:inset 0 1px 0 rgba(255,240,222,.045);
+    }
+    .ttd-capability-mark {
+        display:grid; place-items:center; flex:0 0 35px; height:35px;
+        border:1px solid rgba(208,165,126,.38); border-radius:11px;
+        color:#dfb991; background:rgba(164,113,75,.15);
+        font:700 11px ui-monospace,monospace;
+    }
+    .ttd-capability strong {
+        display:block; color:#f0dfcf; font-size:11px;
+        letter-spacing:.075em; text-transform:uppercase;
+    }
+    .ttd-capability small { display:block; margin-top:4px; color:#b9a28e; font-size:11px; line-height:1.45; }
+    .ttd-faq { max-width:930px; margin:22px auto 0; }
+    .ttd-faq-head { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:13px; }
+    .ttd-faq-eyebrow { color:#b58d6b; font:700 9px ui-monospace,monospace; letter-spacing:.2em; }
+    .ttd-faq h2 { color:#f1e2d4; font-size:clamp(22px,3vw,29px); letter-spacing:-.04em; margin:8px 0 0; }
+    .ttd-faq-intro { color:#bda994; font-size:12px; }
+    .ttd-faq details {
+        margin-top:9px; border:1px solid rgba(188,143,105,.23);
+        border-radius:15px; background:linear-gradient(145deg,rgba(54,38,28,.76),rgba(28,20,14,.82));
+        overflow:hidden;
+    }
+    .ttd-faq summary {
+        list-style:none; cursor:pointer; padding:17px 19px; color:#edddce;
+        font-size:13px; font-weight:750; display:flex; justify-content:space-between; gap:15px;
+    }
+    .ttd-faq summary::-webkit-details-marker { display:none; }
+    .ttd-faq summary:after { content:"＋"; color:#d1a77f; font-size:17px; line-height:1; }
+    .ttd-faq details[open] summary:after { content:"−"; }
+    .ttd-faq details p { padding:0 19px 18px; margin:0; color:#bda994; font-size:12px; line-height:1.8; }
+    .ttd-faq summary:focus-visible { outline:2px solid #c99a70; outline-offset:-3px; border-radius:13px; }
+    @media(max-width:700px) {
+        .ttd-capabilities { grid-template-columns:1fr; gap:9px; margin-bottom:22px; }
+        .ttd-capability { min-height:65px; }
+        main.ttd .ttd-step { min-height:0; }
+        main.ttd .ttd-info { padding:22px 19px; }
+        .ttd-faq-head { display:block; }
+        .ttd-faq-intro { margin-top:8px; }
+    }
+
 </style>
 @endpush
 
@@ -418,6 +486,12 @@
             </div>
         </section>
 
+        <div class="ttd-capabilities" aria-label="Downloader eigenschappen">
+            <div class="ttd-capability"><span class="ttd-capability-mark">01</span><div><strong>Publieke links</strong><small>Voor openbaar beschikbare TikTok-posts</small></div></div>
+            <div class="ttd-capability"><span class="ttd-capability-mark">02</span><div><strong>Meerdere formaten</strong><small>MP4, MP3 en foto's wanneer beschikbaar</small></div></div>
+            <div class="ttd-capability"><span class="ttd-capability-mark">03</span><div><strong>Direct opslaan</strong><small>Bewaar het resultaat op je eigen apparaat</small></div></div>
+        </div>
+
         <div class="ttd-steps">
             <article class="ttd-step"><span class="ttd-number">01</span><h3>{{ __('Kopieer de TikTok-link') }}</h3><p>{{ __('Open TikTok, kies de openbare video en tik op Delen → Link kopiëren.') }}</p></article>
             <article class="ttd-step"><span class="ttd-number">02</span><h3>{{ __('Plak en analyseer') }}</h3><p>{{ __('Plak de link hierboven. We tonen de beschikbare bestandsformaten, zonder verzonnen kwaliteitsopties.') }}</p></article>
@@ -428,6 +502,16 @@
             <h2>{{ __('Hoe werkt dit?') }}</h2>
             <p>{{ __('Mashal Studio gebruikt een eigen downloader voor publiek toegankelijke TikTok-media. Beschikbare kwaliteit en een versie zonder watermerk hangen af van de oorspronkelijke TikTok-bron. Sommige posts of geluiden zijn technisch niet beschikbaar. Download alleen materiaal waarvoor je toestemming of gebruiksrechten hebt. Mashal Studio is niet verbonden aan TikTok of SSSTik.') }}</p>
         </div>
+
+        <section class="ttd-faq" aria-label="Veelgestelde vragen">
+            <div class="ttd-faq-head">
+                <div><span class="ttd-faq-eyebrow">GOOD TO KNOW / 04</span><h2>Veelgestelde vragen</h2></div>
+                <p class="ttd-faq-intro">Helder uitgelegd, zonder kleine lettertjes.</p>
+            </div>
+            <details><summary>Waarom werkt niet iedere TikTok-link?</summary><p>Alleen openbare posts die technisch bereikbaar zijn, kunnen worden verwerkt. Privéaccounts, verwijderde posts, regiobeperkingen of tijdelijk geblokkeerde bronnen kunnen een download verhinderen.</p></details>
+            <details><summary>Welke kwaliteit kan ik downloaden?</summary><p>Je ziet alleen formaten die voor de gekozen post beschikbaar zijn. HD of een versie zonder watermerk is niet voor iedere video gegarandeerd.</p></details>
+            <details><summary>Waar vind ik mijn download op iPhone?</summary><p>Tik op Bestand opslaan. Als Safari daarom vraagt, kies je Bewaar in Bestanden. Daarna vind je het bestand terug in de Bestanden-app.</p></details>
+        </section>
     </div>
 </main>
 @endsection
