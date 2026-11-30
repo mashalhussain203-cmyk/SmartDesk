@@ -7293,6 +7293,22 @@
     {{-- Page-specific styles load after shared styles so page designs remain intact. --}}
     @stack('styles')
 
+    {{-- Walnut accents for the expert navbar brand; preserve the existing logo identity. --}}
+    <style>
+        .studio-header-expert .expert-brand-mark {
+            background: linear-gradient(145deg, #a47b55, #6b4930 52%, #342317) !important;
+            border: 1px solid rgba(220, 179, 137, .7) !important;
+            box-shadow: inset 0 1px rgba(255, 255, 255, .22), 0 6px 18px rgba(80, 48, 25, .3) !important;
+        }
+        .studio-header-expert .expert-brand-glyph { color: #fff4e5 !important; }
+        .studio-header-expert .expert-brand-status {
+            background: #4d3320 !important;
+            box-shadow: 0 0 0 3px rgba(164, 123, 85, .18) !important;
+        }
+        .studio-header-expert .expert-brand-copy strong { color: #ead3b9 !important; }
+        .studio-header-expert .expert-brand-copy small { color: #a98562 !important; }
+    </style>
+
 </head>
 
 <body>
@@ -9641,11 +9657,3 @@
     @include('partials.auth-success-overlay')
 </body>
 </html>
-
-
-/* Correct navbar selector: expert-brand; logo identity untouched, accents walnut */
-.studio-header-expert .expert-brand-mark { background:linear-gradient(145deg,#a47b55,#6b4930 52%,#342317) !important; border:1px solid rgba(220,179,137,.7) !important; box-shadow:inset 0 1px rgba(255,255,255,.22),0 6px 18px rgba(80,48,25,.3) !important; }
-.studio-header-expert .expert-brand-glyph { color:#fff4e5 !important; }
-.studio-header-expert .expert-brand-status { background:#4d3320 !important; box-shadow:0 0 0 3px rgba(164,123,85,.18) !important; }
-.studio-header-expert .expert-brand-copy strong { color:#ead3b9 !important; }
-.studio-header-expert .expert-brand-copy small { color:#a98562 !important; }
