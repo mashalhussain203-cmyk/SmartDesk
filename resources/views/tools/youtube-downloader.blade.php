@@ -28,6 +28,21 @@
 .ytd-section-kicker{display:flex;align-items:center;gap:12px;margin:0 0 11px;color:#c6a17d;font-size:9px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.ytd-section-kicker:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(208,165,126,.28),transparent)}
 #ytd-file-name{color:#f5e9dd!important}#ytd-file-meta{color:#b9a493!important}#ytd-file-format,#ytd-file-quality{background:#17100c!important;color:#fff7ee!important;border:1px solid rgba(204,157,116,.38)!important;border-radius:12px!important}.ytd-note{max-width:960px;margin:20px auto 0!important}.yd-howto{display:none!important}
 @media(max-width:700px){.ytd-page{padding:25px 14px 65px!important}.ytd-back{margin-bottom:31px}.ytd-hero{text-align:left!important;margin-bottom:28px!important}.ytd-hero:after{margin:23px 0 0}.ytd-hero .ytd-title{font-size:clamp(48px,14vw,68px)!important}.ytd-sub{margin:0!important;font-size:13px!important}.ytd-panel{padding:19px!important;border-radius:19px!important}.ytd-inputrow{flex-wrap:wrap}.ytd-inputrow>.ytd-input{flex:1 1 100%}.ytd-inputrow .ytd-btn{flex:1 1 100%}.ytd-inputrow .ytd-utility{flex:1 1 calc(50% - 5px)}#ytd-entry-stage{align-items:flex-start;flex-direction:column;gap:7px}.ytd-info{grid-template-columns:1fr!important}.ytd-info article{min-height:0;padding:14px 16px!important;border-right:0!important;border-bottom:1px solid rgba(208,165,126,.15)!important}.ytd-info article:last-child{border-bottom:0!important}.yd-download-card{align-items:stretch!important;flex-direction:column!important}.yd-download{width:100%!important}.yd-review{align-items:flex-start;flex-direction:column;gap:5px}.ytd-page .ytd-panel[aria-label="Downloader informatie"]{margin-top:18px!important}}
+/* YT1S-style format chooser */
+.ytd-output-tabs{display:flex;gap:7px;margin:22px 0 12px;padding:5px;border:1px solid rgba(198,151,102,.2);border-radius:13px;background:#17120e}
+.ytd-output-tabs button{flex:1;min-height:44px;border:1px solid transparent;border-radius:9px;background:transparent;color:#c5b19e;font-size:12px;font-weight:800;cursor:pointer}
+.ytd-output-tabs button.active{background:rgba(166,116,67,.2);border-color:#bd8957;color:#fff1df}
+.ytd-table-wrap{overflow:hidden;border:1px solid rgba(198,151,102,.22);border-radius:14px;background:#17120e}
+.ytd-table{width:100%;border-collapse:collapse;text-align:left}
+.ytd-table th{padding:14px 16px;background:#2b2119;color:#bba58e;font-size:10px;font-weight:850;letter-spacing:.12em;text-transform:uppercase}
+.ytd-table td{padding:14px 16px;border-top:1px solid rgba(198,151,102,.14);color:#f2e7da;font-size:13px;font-weight:650}
+.ytd-table td:nth-child(2){color:#bba58e;font-weight:750}
+.ytd-table .ytd-row-download{min-height:42px;padding:0 17px;border:1px solid rgba(237,199,164,.4);border-radius:10px;background:linear-gradient(135deg,#b77d49,#86552f);color:#fff8ef;font-size:11px;font-weight:850;cursor:pointer;white-space:nowrap}
+.ytd-table .ytd-row-download:disabled{opacity:.55;cursor:wait}
+.ytd-quality-badge{display:inline-block;margin-left:7px;padding:3px 6px;border-radius:5px;background:linear-gradient(110deg,#d9a02e,#e77a24);color:#fff;font-size:9px;font-weight:900;vertical-align:2px}
+.ytd-table-empty{padding:22px!important;text-align:center;color:#b09d89!important;font-weight:500!important}
+@media(max-width:520px){.ytd-table th{padding:11px 9px;font-size:9px}.ytd-table td{padding:12px 9px;font-size:11px}.ytd-table .ytd-row-download{min-height:39px;padding:0 10px;font-size:10px}.ytd-quality-badge{margin-left:3px;padding:2px 4px;font-size:8px}}
+
 @media(prefers-reduced-motion:reduce){.ytd-btn,.ytd-utility,.ytd-faq details{transition:none}}
 
 /* TikTok Downloader visual parity — Mashal Studio walnut media console */
@@ -170,10 +185,12 @@
   <div class="yd-video-image"><img id="ytd-preview-image" alt="Videominiatuur" loading="lazy"><span class="yd-play">▶</span></div>
   <h2 class="yd-title" id="ytd-video-title"></h2>
   <div class="yd-stats" id="ytd-stats"></div>
-  <label class="yd-select-wrap"><span class="yd-sr">Kies videokwaliteit of audio</span><select id="ytd-quality-select" aria-label="Videokwaliteit of audio"></select><span class="yd-chevron">⌄</span></label>
-  <label class="yd-select-wrap" id="ytd-bitrate-wrap" style="display:none"><span class="yd-sr">Kies MP3-bitrate</span><select id="ytd-bitrate-select" aria-label="MP3-bitrate"><option value="320">320 kbps · hoogste export</option><option value="256">256 kbps</option><option value="192" selected>192 kbps · aanbevolen</option><option value="128">128 kbps · kleiner bestand</option><option value="96">96 kbps</option><option value="64">64 kbps · kleinste bestand</option></select><span class="yd-chevron">⌄</span></label>
+  <div class="ytd-output-tabs" role="tablist" aria-label="Audio of video downloaden"><button type="button" class="active" data-ytd-output="video" aria-pressed="true">▣ Video · MP4</button><button type="button" data-ytd-output="audio" aria-pressed="false">♫ Audio · MP3</button></div>
+  <div class="ytd-table-wrap"><table class="ytd-table"><thead><tr><th>Bestandstype</th><th>Formaat</th><th>Actie</th></tr></thead><tbody id="ytd-format-rows"><tr><td colspan="3" class="ytd-table-empty">Analyseer een video om de beschikbare formaten te zien.</td></tr></tbody></table></div>
+  <label class="yd-select-wrap" style="display:none"><span class="yd-sr">Kies videokwaliteit of audio</span><select id="ytd-quality-select" aria-label="Videokwaliteit of audio"></select></label>
+  <label class="yd-select-wrap" id="ytd-bitrate-wrap" style="display:none"><span class="yd-sr">Kies MP3-bitrate</span><select id="ytd-bitrate-select" aria-label="MP3-bitrate"><option value="320">320 kbps</option><option value="256">256 kbps</option><option value="192" selected>192 kbps</option><option value="128">128 kbps</option><option value="96">96 kbps</option><option value="64">64 kbps</option></select></label>
   <a id="ytd-thumbnail-download" class="yd-another" href="#" target="_blank" rel="noopener" style="display:none;text-align:center;text-decoration:none;padding-top:15px">↗ Thumbnail openen</a>
-  <div class="yd-download-card"><div class="yd-download-info"><span class="yd-process" id="ytd-process">Klaar voor verwerking</span><span id="ytd-format-description">MP4 · HD</span></div><button class="yd-download" id="ytd-card-download" type="button">↓ Download</button></div>
+  <div class="yd-download-card" style="display:none"><div class="yd-download-info"><span class="yd-process" id="ytd-process">Klaar voor verwerking</span><span id="ytd-format-description">MP4 · HD</span></div><button class="yd-download" id="ytd-card-download" type="button">↓ Download</button></div>
   <p class="ytd-status" id="ytd-status" aria-live="polite"></p>
   <button type="button" class="yd-another" id="ytd-another">↗　← Andere video analyseren</button>
  </div>
@@ -327,14 +344,34 @@
  const bitrateWrap=document.getElementById('ytd-bitrate-wrap'), bitrateSelect=document.getElementById('ytd-bitrate-select'), thumbnailDownload=document.getElementById('ytd-thumbnail-download');
  const render=()=>{
   qualitySelect.innerHTML='';
-  qualities.slice().sort((a,b)=>b-a).forEach(q=>{const option=document.createElement('option');option.value=String(q);const size=currentSizes[q];option.textContent=q+'p · MP4'+(q>=2160?' · 4K':q>=1440?' · 2K':q>=1080?' · FHD':q>=720?' · HD':'')+(size&&size.bytes?' · '+(size.approx?'~':'')+(Number(size.bytes)/1000000).toFixed(2)+' MB':'');qualitySelect.appendChild(option);});
+  qualities.slice().sort((a,b)=>b-a).forEach(q=>{const option=document.createElement('option');option.value=String(q);const size=currentSizes[q];option.textContent=q+'p · MP4'+(size&&size.bytes?' · '+(size.approx?'~':'')+(Number(size.bytes)/1000000).toFixed(2)+' MB':'');qualitySelect.appendChild(option);});
   if(hasAudio){const audio=document.createElement('option');audio.value='audio';audio.textContent='Audio · MP3';qualitySelect.appendChild(audio);}
-  if(mode==='mp3'&&hasAudio)qualitySelect.value='audio';
-  else if(qualities.length)qualitySelect.value=String(Math.max(...qualities));
+  if(mode==='mp3'&&hasAudio)qualitySelect.value='audio';else if(qualities.length)qualitySelect.value=String(Math.max(...qualities));
   updateSelected();
   const stats=document.getElementById('ytd-stats');stats.innerHTML='';
   [[ '◷',duration(currentDuration) ],[ '◉',formatCount(currentViews) ],[ '♡',formatCount(currentLikes) ],[ '◯',formatCount(currentComments) ]].forEach(([icon,value])=>{if(!value)return;const item=document.createElement('span');item.className='yd-stat';item.textContent=icon+' '+value;stats.appendChild(item);});
+  renderFormatRows();
  };
+ function renderFormatRows(){
+  const body=document.getElementById('ytd-format-rows');body.innerHTML='';
+  const isAudio=mode==='mp3';
+  document.querySelectorAll('[data-ytd-output]').forEach(tab=>{const active=(tab.dataset.ytdOutput==='audio')===isAudio;tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',active?'true':'false');});
+  const options=isAudio?(hasAudio?[320,256,192,128,96,64]:[]):qualities.slice().sort((a,b)=>b-a);
+  if(!options.length){const tr=document.createElement('tr'),td=document.createElement('td');td.colSpan=3;td.className='ytd-table-empty';td.textContent=isAudio?'Deze video heeft geen beschikbare audiostream.':'Er zijn geen videokwaliteiten beschikbaar.';tr.appendChild(td);body.appendChild(tr);return;}
+  options.forEach(value=>{
+   const tr=document.createElement('tr'),type=document.createElement('td'),format=document.createElement('td'),action=document.createElement('td'),button=document.createElement('button');
+   if(isAudio){type.textContent='Audio · '+value+' kbps';format.textContent='mp3';}
+   else{type.textContent=value+'p';if(value>=1080){const badge=document.createElement('span');badge.className='ytd-quality-badge';badge.textContent=value>=2160?'4K':value>=1440?'2K':'HD';type.appendChild(badge);}format.textContent='mp4';}
+   button.type='button';button.className='ytd-row-download';button.textContent='↓ Download';
+   button.addEventListener('click',()=>startDownload(isAudio?{label:'MP3 '+value+' kbps',format:'mp3',quality:null,bitrate:value}:{label:value+'p',format:'mp4',quality:value},button));
+   action.appendChild(button);tr.append(type,format,action);body.appendChild(tr);
+  });
+ }
+ document.querySelectorAll('[data-ytd-output]').forEach(tab=>tab.addEventListener('click',()=>{
+  const next=tab.dataset.ytdOutput==='audio'?'mp3':'video';
+  if(next==='mp3'&&!hasAudio){showError('Deze video biedt geen beschikbare audiostream voor MP3-conversie.');return;}
+  mode=next;error.classList.remove('show');render();status.textContent=mode==='mp3'?'MP3-audio geselecteerd. Kies een bitrate.':'MP4-video geselecteerd. Kies een resolutie.';
+ }));
  function formatCount(value){const n=Number(value||0);if(!n)return '';if(n>=1000000)return (n/1000000).toFixed(1).replace('.0','')+'M';if(n>=1000)return (n/1000).toFixed(1).replace('.0','')+'K';return String(n);}
  function updateSelected(){
   const value=qualitySelect.value;
