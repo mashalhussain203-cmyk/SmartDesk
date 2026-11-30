@@ -273,7 +273,7 @@ final class YouTubeDownloaderController extends Controller
 
     private function python(): string
     {
-        // The downloader must run in the environment that contains yt-dlp.
+        // The browser downloader must run in the environment that contains Playwright.
         // Railway variables can override
         // TIKTOK_PYTHON, so validate candidates instead of trusting the first path.
         $configured = trim((string) env('TIKTOK_PYTHON', ''));
@@ -288,7 +288,7 @@ final class YouTubeDownloaderController extends Controller
             '/opt/tiktok-venv/bin/python',
         ])));
 
-        $probe = 'import yt_dlp';
+        $probe = 'import playwright.sync_api';
         foreach ($candidates as $candidate) {
             if ($candidate !== 'python3' && ! is_file($candidate)) {
                 continue;
@@ -306,7 +306,7 @@ final class YouTubeDownloaderController extends Controller
             }
         }
 
-        Log::error('No Python interpreter has yt-dlp installed', [
+        Log::error('No Python interpreter has Playwright installed', [
             'checked' => $candidates,
         ]);
         return 'python3';
