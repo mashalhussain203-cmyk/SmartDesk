@@ -149,6 +149,15 @@ def click_button(page, pattern, required=True):
     return False
 
 
+def read_page_options(page):
+    try:
+        return page.locator("select").evaluate_all(
+            "(sels) => sels.flatMap(s => Array.from(s.options).map(o => ({value:o.value,text:(o.textContent||'').trim(),disabled:o.disabled})))"
+        )
+    except Exception:
+        return []
+
+
 def prepare_page(page, url):
     response = page.goto(PROVIDER_URL, wait_until="domcontentloaded")
     if response and response.status >= 400:
@@ -157,10 +166,10 @@ def prepare_page(page, url):
     field.fill(url)
     if not click_button(page, r"check video|check link|analyse|fetch video", required=False):
         field.press("Enter")
-    deadline = time.time() + 40
+    deadline = time.time() + 45
     last_text = ""
     while time.time() < deadline:
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(600)
         last_text = visible_text(page)
         low = last_text.lower()
         if any(term in low for term in (
@@ -168,15 +177,26 @@ def prepare_page(page, url):
             "access denied", "temporarily blocked",
         )):
             raise RuntimeError("De externe downloadpagina blokkeert de browsercontrole. Probeer het later opnieuw.")
-        if re.search(r"prepare\s+(mp4|mp3)|download file", low):
-            return last_text
         if re.search(r"video (not found|unavailable)|could not (load|find)|invalid url|unsupported video", low):
             raise RuntimeError("De externe downloadpagina kan deze video niet verwerken.")
-        try:
-            if page.locator("select").count() >= 1:
-                return last_text
-        except Exception:
-            pass
+        options = read_page_options(page)
+        labels = " ".join((o.get("text") or "") + " " + (o.get("value") or "") for o in options).lower()
+        format_ready = "mp4" in labels or "mp3" in labels
+        quality_ready = bool(re.search(r"\b\d{3,4}\s*p\b|\b\d{2,3}\s*kbps\b", labels, re.I))
+        loading = "checking video" in low or "getting things ready" in low
+        prepare_ready = False
+        for pattern in (r"prepare\s+mp4", r"prepare\s+mp3"):
+            buttons = page.get_by_role("button", name=re.compile(pattern, re.I))
+            try:
+                if buttons.count() and buttons.first.is_visible() and buttons.first.is_enabled():
+                    prepare_ready = True
+                    break
+            except Exception:
+                pass
+        if not loading and format_ready and (quality_ready or "download file" in low or prepare_ready):
+            return last_text
+        if "download file" in low:
+            return last_text
     raise RuntimeError("De externe downloadpagina gaf geen downloadopties terug. Probeer het later opnieuw.")
 
 
@@ -249,8 +269,10 @@ def inspect(url):
         text = prepare_page(page, url)
         found_format, found_quality, qualities = select_controls(page, "mp4", 1080)
         metadata = extract_metadata(page, url)
+        options = read_page_options(page)
+        option_labels = " ".join((o.get("text") or "") + " " + (o.get("value") or "") for o in options).lower()
         lower = (text + " " + visible_text(page)).lower()
-        has_audio = "mp3" in lower or "audio" in lower
+        has_audio = "mp3" in option_labels
         if not qualities:
             qualities = []
             for match in re.finditer(r"\b(144|240|360|480|720|1080|1440|2160|4320)\s*p\b", text, re.I):
