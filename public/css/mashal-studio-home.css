@@ -287,3 +287,31 @@
     transform: translate(2px, 2px) !important;
     box-shadow: 4px 4px 0 #c6ad90 !important;
 }
+
+
+/* Restore the original warm-brown upload workstation panel across desktop and mobile. */
+#msHome .ms-studio-card,
+#msHome .ms-studio-window {
+    background: #241a13 !important;
+    border: 1px solid #6b5039 !important;
+    border-radius: 0 !important;
+    box-shadow: 18px 20px 0 rgba(68,47,31,.14), 0 35px 90px rgba(48,31,18,.2) !important;
+}
+#msHome .ms-windowbar {
+    background: #302219 !important;
+    color: #f4eadc !important;
+    border-color: rgba(242,229,210,.17) !important;
+}
+#msHome .ms-window-body {
+    background: #241a13 !important;
+}
+#msHome .ms-dropzone {
+    background: radial-gradient(ellipse at 50% 43%, rgba(177,138,96,.17), transparent 62%), #211710 !important;
+    color: #f2e9dc !important;
+    border: 1px dashed rgba(211,181,143,.55) !important;
+    border-radius: 0 !important;
+}
+#msHome .ms-upload-empty h2 { color: #f2e9dc !important; }
+#msHome .ms-upload-empty p { color: #b8a48e !important; }
+#msHome .ms-dropzone:before { border-color: rgba(211,181,143,.11) !important; }
+#msHome .ms-dropzone:after { color: #c6a987 !important; }
