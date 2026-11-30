@@ -225,14 +225,14 @@ def select_controls(page, mode, quality):
 
 def extract_metadata(page, url):
     metadata = page.evaluate("""() => {
-      const clean = v => String(v || '').replace(/\\s+/g, ' ').trim();
+      const clean = v => String(v || '').replace(/\s+/g, ' ').trim();
       const meta = selector => document.querySelector(selector)?.getAttribute('content') || null;
       const title = clean(document.querySelector('h1')?.textContent)
         || meta('meta[property="og:title"]') || document.title || 'YouTube-video';
       const thumbnail = meta('meta[property="og:image"]')
         || document.querySelector('img')?.currentSrc || null;
       const body = document.body?.innerText || '';
-      const durationMatch = body.match(/(?:duration|length|video length)\\s*:?\\s*(\\d{1,2}:\\d{2}(?::\\d{2})?)/i);
+      const durationMatch = body.match(/(?:duration|length|video length)\s*:?\s*(\d{1,2}:\d{2}(?::\d{2})?)/i);
       let duration = 0;
       if (durationMatch) {
         const parts = durationMatch[1].split(':').map(Number);
@@ -292,7 +292,7 @@ def download(url, mode, quality, directory):
             raise RuntimeError("De gekozen videokwaliteit is niet beschikbaar op de externe downloadpagina.")
 
         action = "MP4" if mode == "mp4" else "MP3"
-        if not click_button(page, r"prepare\\s+" + action, required=False):
+        if not click_button(page, r"prepare\s+" + action, required=False):
             if not click_button(page, r"prepare|convert", required=False):
                 raise RuntimeError("De knop om het bestand voor te bereiden is niet beschikbaar.")
 
