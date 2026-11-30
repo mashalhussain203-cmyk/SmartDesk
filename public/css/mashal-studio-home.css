@@ -341,3 +341,8 @@
 }
 
 
+
+/* Proof chips centered above upload panel */
+#msHome .ms-proof--upload{justify-content:center;text-align:center;margin:0 0 16px;gap:8px}
+#msHome .ms-studio-wrap{position:relative}
+@media(max-width:640px){#msHome .ms-proof--upload{display:grid;grid-template-columns:1fr 1fr;margin-bottom:12px}#msHome .ms-proof--upload .ms-proof-item:nth-child(3){grid-column:1/-1}}
