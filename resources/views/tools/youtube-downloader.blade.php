@@ -83,6 +83,9 @@
 
 </style>
 
+/* Fix: keep the result panel hidden until a real analysis succeeds. */
+.ytd-result{display:none!important}
+.ytd-result.show{display:block!important}
 /* Mashal Studio bronze YouTube downloader refresh */
 .ytd-page{background:radial-gradient(ellipse at 50% -12%,rgba(173,125,76,.18),transparent 36rem),linear-gradient(180deg,#17130f 0%,#100e0b 58%,#0d0b09 100%)!important;color:#f5eee5!important}
 .ytd-wrap{max-width:920px!important}.yd-sitebar{display:none!important}
