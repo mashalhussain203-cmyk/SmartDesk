@@ -82,7 +82,15 @@ def photos_from_info(info):
     return candidates[:30]
 
 
+def normalize_tiktok_url(url):
+    """yt-dlp currently recognises TikTok photo posts through the video route."""
+    parsed = urllib.parse.urlsplit(url)
+    path = re.sub(r"/photo/(\\d+)(?=/|$)", r"/video/\\1", parsed.path)
+    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, path, "", ""))
+
+
 def get_info(url):
+    url = normalize_tiktok_url(url)
     import yt_dlp
     options = {
         "quiet": True, "no_warnings": True, "noplaylist": True,
