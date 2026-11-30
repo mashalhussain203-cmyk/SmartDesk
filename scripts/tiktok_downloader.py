@@ -7,6 +7,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 import urllib.parse
@@ -82,14 +83,40 @@ def photos_from_info(info):
     return candidates[:30]
 
 
-def normalize_tiktok_url(url):
-    """Return a canonical TikTok URL before passing it to yt-dlp."""
+def get_photo_info(url):
+    """Resolve TikTok photo carousels with gallery-dl, not yt-dlp."""
+    command = [
+        sys.executable, "-m", "gallery_dl", "--quiet", "--no-colors", "--get-urls",
+        "-o", "extractor.tiktok.audio=false",
+        "-o", "extractor.tiktok.videos=false",
+        url,
+    ]
+    result = subprocess.run(
+        command, capture_output=True, text=True, timeout=35, check=False
+    )
+    images = []
+    for line in result.stdout.splitlines():
+        candidate = line.strip()
+        if safe_image_url(candidate) and candidate not in images:
+            images.append(candidate)
+        if len(images) >= 30:
+            break
+    if not images:
+        detail = (result.stderr or result.stdout or "Geen foto's gevonden.")[-300:]
+        raise RuntimeError("TikTok-fotopost niet beschikbaar: " + detail)
     parsed = urllib.parse.urlsplit(url)
-    path = re.sub(r"/photo/([0-9]{10,25})(?=/|$)", r"/video/\1", parsed.path)
-    return urllib.parse.urlunsplit((parsed.scheme, parsed.netloc, path, "", ""))
+    match = re.search(r"/@([^/]+)/photo/", parsed.path)
+    return {
+        "title": "TikTok-fotopost",
+        "uploader": match.group(1) if match else "",
+        "images": images,
+        "thumbnail": images[0],
+    }
+
 
 def get_info(url):
-    url = normalize_tiktok_url(url)
+    if re.search(r"/photo/\\d{10,25}(?:/|$)", urllib.parse.urlsplit(url).path):
+        return get_photo_info(url)
     import yt_dlp
     options = {
         "quiet": True, "no_warnings": True, "noplaylist": True,
