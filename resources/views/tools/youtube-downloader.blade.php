@@ -321,7 +321,8 @@
     let state={};try{state=await poll.json();}catch(_){throw new Error('De downloadstatus is ongeldig (HTTP '+poll.status+').');}
     if(!poll.ok)throw new Error(state.message||'Downloadstatus kon niet worden opgehaald.');
     if(state.status==='failed')throw new Error(state.message||'De download is mislukt.');
-    if(state.status==='awaiting_credits'){status.textContent=state.message||'Wacht op SocialKit-tegoed…';document.getElementById('ytd-process').textContent='Tegoed nodig';}\n    if(state.status==='queued'||state.status==='processing'){
+    if(state.status==='awaiting_credits'){status.textContent=state.message||'Wacht op SocialKit-tegoed…';document.getElementById('ytd-process').textContent='Tegoed nodig';}
+    if(state.status==='queued'||state.status==='processing'){
      status.textContent=state.status==='queued'?'Je download staat in de wachtrij…':'Video wordt verwerkt door de downloadservice…';
      document.getElementById('ytd-process').textContent=state.status==='queued'?'Wachtrij':'Bezig…';
     }
