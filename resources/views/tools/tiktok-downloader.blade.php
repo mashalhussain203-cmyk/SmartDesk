@@ -89,6 +89,56 @@
     .ttd-cover { background:#2b211b; }
     .ttd-media-meta,.ttd-result-heading,.ttd-hint { color:#b9a493; }
 
+
+    /* Final walnut palette: remove the remaining cool blue tones from this page. */
+    .ttd {
+        color: #f4e8dc !important;
+        background:
+            radial-gradient(ellipse 70% 38% at 50% 0%, rgba(151, 105, 70, .25), transparent 76%),
+            linear-gradient(180deg, #211812 0%, #17110e 58%, #130e0b 100%) !important;
+    }
+    .ttd h1 { color: #f5e9dd; }
+    .ttd h1 span {
+        background: linear-gradient(105deg, #f3dfca 0%, #d2a77f 52%, #986b4a 100%) !important;
+        -webkit-background-clip: text !important;
+        background-clip: text !important;
+    }
+    .ttd-panel {
+        background: linear-gradient(145deg, #38271d 0%, #241912 58%, #1c140f 100%) !important;
+        border-color: rgba(195, 151, 112, .34) !important;
+    }
+    .ttd-field {
+        background: #17100c !important;
+        border-color: rgba(183, 135, 96, .42) !important;
+    }
+    .ttd-input { color: #fff7ef !important; }
+    .ttd-btn:not(.secondary) {
+        background: linear-gradient(135deg, #b08059 0%, #8b5e3c 55%, #68452f 100%) !important;
+        border: 1px solid rgba(224, 185, 148, .36) !important;
+        color: #fff8f1 !important;
+    }
+    .ttd-btn.secondary {
+        background: linear-gradient(145deg, #59402f, #38271d) !important;
+        border-color: #896447 !important;
+        color: #f0dfcf !important;
+    }
+    .ttd-kicker, .ttd-number {
+        background: rgba(139, 94, 60, .18) !important;
+        border-color: rgba(195, 151, 112, .4) !important;
+        color: #e2bd9c !important;
+    }
+    .ttd-step, .ttd-info {
+        background: linear-gradient(145deg, rgba(55, 39, 29, .92), rgba(31, 22, 16, .94)) !important;
+        border-color: rgba(177, 132, 94, .3) !important;
+    }
+    .ttd-step h3, .ttd-info h2, .ttd-label { color: #f3e5d8 !important; }
+    .ttd-step p, .ttd-info p, .ttd-sub, .ttd-note { color: #c6b09c !important; }
+    .ttd-feedback, .ttd-result {
+        background: rgba(25, 17, 12, .88) !important;
+        border-color: rgba(177, 132, 94, .36) !important;
+        color: #ead7c5 !important;
+    }
+
 </style>
 @endpush
 
