@@ -9640,33 +9640,10 @@
 </body>
 </html>
 
-/* NAVBAR POLISH: compact brand mark + walnut hamburger and drawer */
-.studio-header-expert .studio-brand-mark,
-.studio-header .studio-brand-mark { width:36px !important; height:36px !important; flex-basis:36px !important; border-radius:11px !important; }
-.studio-header-expert .studio-brand-copy strong,
-.studio-header .studio-brand-copy strong { font-size:12px !important; }
-.studio-header-expert .studio-brand-copy small,
-.studio-header .studio-brand-copy small { font-size:6px !important; letter-spacing:.15em !important; }
-.studio-menu-toggle.expert-menu-toggle { border-color:rgba(153,115,78,.55) !important; background:linear-gradient(145deg,#493425,#241a13) !important; box-shadow:0 10px 24px rgba(0,0,0,.32) !important; }
-.studio-menu-toggle.expert-menu-toggle::before { border-color:rgba(170,130,92,.42) !important; background:rgba(117,82,54,.18) !important; }
-.studio-menu-toggle.expert-menu-toggle::after { background:#5b402c !important; }
-.studio-menu-toggle.expert-menu-toggle:hover,.studio-menu-toggle.expert-menu-toggle[aria-expanded=true] { border-color:rgba(191,151,111,.8) !important; box-shadow:0 0 0 4px rgba(153,115,78,.12),0 15px 34px rgba(0,0,0,.32) !important; }
-.studio-menu-toggle.expert-menu-toggle .studio-menu-line,.studio-menu-toggle.expert-menu-toggle[aria-expanded=true] .studio-menu-line { background:linear-gradient(90deg,#f3e4d2,#a47b55) !important; box-shadow:0 0 10px rgba(164,123,85,.2) !important; }
-.studio-menu-toggle.expert-menu-toggle .studio-menu-orbit { border-color:rgba(164,123,85,.35) !important; }
-.expert-mobile-drawer,.studio-mobile-drawer { --drawer-accent:#a47b55; }
-.expert-mobile-drawer { border-color:rgba(164,123,85,.3) !important; background:linear-gradient(160deg,#201811 0%,#120e0a 70%,#090807 100%) !important; }
-.expert-mobile-drawer a,.studio-mobile-drawer a { --studio-gold:#a47b55; --studio-gold-light:#d0ad88; }
-.expert-mobile-drawer .expert-nav-link,.expert-mobile-drawer .studio-mobile-nav a,.studio-mobile-drawer .studio-mobile-nav a { border-color:rgba(164,123,85,.12) !important; }
-.expert-mobile-drawer .expert-nav-link:hover,.expert-mobile-drawer .studio-mobile-nav a:hover,.studio-mobile-drawer .studio-mobile-nav a:hover { background:rgba(164,123,85,.13) !important; color:#f4e4d3 !important; }
 
-/* Refined walnut identity mark and wordmark */
-.studio-header .studio-brand-mark,.studio-header-expert .studio-brand-mark {
- background:linear-gradient(145deg,#a47b55 0%,#6b4930 48%,#342317 100%) !important;
- color:#fff4e5 !important;
- border:1px solid rgba(220,179,137,.7) !important;
- border-radius:11px !important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(80,48,25,.35) !important;
-}
-.studio-header .studio-brand-mark::before,.studio-header-expert .studio-brand-mark::before {background:rgba(255,239,216,.22) !important;}
-.studio-header .studio-brand-copy strong,.studio-header-expert .studio-brand-copy strong {color:#ead3b9 !important;letter-spacing:-.025em !important;}
-.studio-header .studio-brand-copy small,.studio-header-expert .studio-brand-copy small {color:#a98562 !important;letter-spacing:.18em !important;}
+/* Correct navbar selector: expert-brand; logo identity untouched, accents walnut */
+.studio-header-expert .expert-brand-mark { background:linear-gradient(145deg,#a47b55,#6b4930 52%,#342317) !important; border:1px solid rgba(220,179,137,.7) !important; box-shadow:inset 0 1px rgba(255,255,255,.22),0 6px 18px rgba(80,48,25,.3) !important; }
+.studio-header-expert .expert-brand-glyph { color:#fff4e5 !important; }
+.studio-header-expert .expert-brand-status { background:#4d3320 !important; box-shadow:0 0 0 3px rgba(164,123,85,.18) !important; }
+.studio-header-expert .expert-brand-copy strong { color:#ead3b9 !important; }
+.studio-header-expert .expert-brand-copy small { color:#a98562 !important; }
