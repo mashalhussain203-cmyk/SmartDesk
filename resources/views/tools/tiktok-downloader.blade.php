@@ -139,6 +139,40 @@
         color: #ead7c5 !important;
     }
 
+
+    /* Hard override: TikTok link/download card must never inherit the global green theme. */
+    main.ttd section.ttd-panel,
+    main.ttd .ttd-panel {
+        background: linear-gradient(145deg, #3b291e 0%, #291b13 58%, #1c130e 100%) !important;
+        background-color: #291b13 !important;
+        border: 1px solid rgba(195,151,112,.42) !important;
+        box-shadow: 0 25px 85px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,230,207,.07) !important;
+    }
+    main.ttd section.ttd-panel .ttd-field,
+    main.ttd .ttd-field {
+        background: #17100c !important;
+        background-color: #17100c !important;
+        border: 1px solid rgba(183,135,96,.48) !important;
+    }
+    main.ttd section.ttd-panel .ttd-btn.secondary,
+    main.ttd .ttd-btn.secondary {
+        background: linear-gradient(145deg,#59402f,#38271d) !important;
+        background-color: #463126 !important;
+        border: 1px solid #896447 !important;
+        color: #f0dfcf !important;
+    }
+    main.ttd section.ttd-panel .ttd-btn:not(.secondary),
+    main.ttd .ttd-btn:not(.secondary) {
+        background: linear-gradient(135deg,#b08059 0%,#8b5e3c 55%,#68452f 100%) !important;
+        background-color: #8b5e3c !important;
+        border: 1px solid rgba(224,185,148,.42) !important;
+        color: #fff8f1 !important;
+    }
+    main.ttd section.ttd-panel .ttd-label,
+    main.ttd section.ttd-panel .ttd-note {
+        color: #ead7c5 !important;
+    }
+
 </style>
 @endpush
 
