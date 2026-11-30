@@ -168,6 +168,21 @@
 .ytd-cta{display:flex;align-items:center;justify-content:space-between;max-width:260px;margin-top:20px;padding:13px 16px;border:1px solid rgba(198,151,102,.34);border-radius:12px;background:linear-gradient(135deg,#a97950,#68452e);color:#fff4e8;text-decoration:none;font-size:11px;font-weight:850}
 @media(max-width:700px){.ytd-sitebar{align-items:flex-start;flex-wrap:wrap;margin-bottom:25px}.ytd-site-links{order:3;width:100%;justify-content:space-between;gap:9px;padding-top:10px;border-top:1px solid rgba(198,151,102,.14)}.ytd-site-links a{font-size:9px}.ytd-sitebar .ytd-back{margin-left:auto!important}.ytd-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ytd-steps-grid{grid-template-columns:1fr}.ytd-feature-section,.ytd-steps-section{margin-top:24px;padding:19px 15px}.ytd-tab{font-size:10px}}
 
+
+/* Download progress dialog inspired by the YT1s mobile flow */
+.ytd-download-overlay{display:none;position:fixed;inset:0;z-index:99990;align-items:center;justify-content:center;padding:20px;background:rgba(7,5,4,.78);backdrop-filter:blur(9px)}
+.ytd-download-overlay.show{display:flex}
+.ytd-download-dialog{width:min(100%,520px);overflow:hidden;border:1px solid rgba(210,169,132,.35);border-radius:20px;background:linear-gradient(145deg,#2c2018,#17110d);box-shadow:0 30px 100px #000b}
+.ytd-download-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 19px;border-bottom:1px solid rgba(210,169,132,.2);color:#f5eadd;font-size:13px;font-weight:800}
+.ytd-download-dialog-title{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ytd-download-dialog-close{display:grid;place-items:center;flex:0 0 34px;width:34px;height:34px;border:1px solid rgba(210,169,132,.24);border-radius:50%;background:#3a2a20;color:#f5eadd;font-size:22px;cursor:pointer}
+.ytd-download-dialog-body{display:grid;justify-items:center;gap:13px;padding:35px 22px 30px;text-align:center}
+.ytd-download-spinner{width:38px;height:38px;border:3px solid rgba(212,177,145,.2);border-top-color:#d0a47c;border-radius:50%;animation:ytd-spin .8s linear infinite}
+.ytd-download-dialog-state{color:#f4e7da;font-size:17px;font-weight:850}
+.ytd-download-dialog-note{max-width:390px;color:#bba58e;font-size:12px;line-height:1.7}
+@keyframes ytd-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.ytd-download-spinner{animation:none}}
+
 </style>
 @endpush
 
@@ -249,6 +264,12 @@
 </section>
 
 <p class="ytd-note">Gebruik downloads alleen voor content die van jou is of waarvoor je toestemming hebt. Privévideo’s, DRM en accountbeperkingen worden niet omzeild. Beschikbaarheid kan veranderen door YouTube.</p>
+<div class="ytd-download-overlay" id="ytd-download-overlay" role="dialog" aria-modal="true" aria-labelledby="ytd-download-dialog-title" aria-hidden="true">
+ <div class="ytd-download-dialog">
+  <div class="ytd-download-dialog-head"><span class="ytd-download-dialog-title" id="ytd-download-dialog-title">Mashal Studio · Download</span><button type="button" class="ytd-download-dialog-close" id="ytd-download-dialog-close" aria-label="Venster sluiten">×</button></div>
+  <div class="ytd-download-dialog-body"><span class="ytd-download-spinner" id="ytd-download-spinner" aria-hidden="true"></span><strong class="ytd-download-dialog-state" id="ytd-download-dialog-state">Download voorbereiden…</strong><p class="ytd-download-dialog-note" id="ytd-download-dialog-note">Je gekozen formaat wordt klaargemaakt. Houd deze pagina open.</p></div>
+ </div>
+</div>
 </div></main>
 @endsection
 
@@ -392,13 +413,29 @@
   error.classList.remove('show');
   if(token){render();status.textContent=mode==='mp3'?'MP3-audio geselecteerd. Kies de gewenste bitrate.':'MP4-video geselecteerd. Kies de gewenste resolutie.';}
  }));
+ const downloadOverlay=document.getElementById('ytd-download-overlay');
+ const dialogTitle=document.getElementById('ytd-download-dialog-title');
+ const dialogState=document.getElementById('ytd-download-dialog-state');
+ const dialogNote=document.getElementById('ytd-download-dialog-note');
+ const dialogSpinner=document.getElementById('ytd-download-spinner');
+ const closeDialog=()=>{downloadOverlay.classList.remove('show');downloadOverlay.setAttribute('aria-hidden','true');};
+ const updateDialog=(title,state,note,finished=false)=>{
+  dialogTitle.textContent=title||'Mashal Studio · Download';dialogState.textContent=state;dialogNote.textContent=note||'';dialogSpinner.style.display=finished?'none':'block';
+ };
+ document.getElementById('ytd-download-dialog-close').addEventListener('click',closeDialog);
+ downloadOverlay.addEventListener('click',event=>{if(event.target===downloadOverlay)closeDialog();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&downloadOverlay.classList.contains('show'))closeDialog();});
+ const openDialog=item=>{
+  updateDialog((document.getElementById('ytd-video-title').textContent||'YouTube-video')+' · '+item.label,'Download voorbereiden…','Je gekozen formaat wordt klaargemaakt. Houd deze pagina open.');
+  downloadOverlay.classList.add('show');downloadOverlay.setAttribute('aria-hidden','false');
+ };
  async function startDownload(item,button){
-  if(busy||!token)return;busy=true;cardDownload.disabled=true;button.textContent='Starten…';status.textContent='Download wordt voorbereid…';document.getElementById('ytd-process').textContent='Needs processing';
+  if(busy||!token)return;busy=true;cardDownload.disabled=true;button.textContent='Starten…';status.textContent='Download wordt voorbereid…';document.getElementById('ytd-process').textContent='Bezig';openDialog(item);
   try{
    const body=new FormData();body.append('_token',csrf);body.append('token',token);body.append('format',item.format);if(item.quality)body.append('quality',String(item.quality));if(item.bitrate)body.append('bitrate',String(item.bitrate));
    const response=await fetchWithCsrf(@json(route('youtube-downloader.prepare')),{method:'POST',headers:{'Accept':'application/json','X-CSRF-TOKEN':csrf},body});
    const data=await response.json();if(!response.ok)throw new Error(data.message||'Download kon niet starten.');
-   status.textContent='Video wordt verwerkt. Dit kan even duren…';document.getElementById('ytd-process').textContent='Processing…';
+   status.textContent='Video wordt verwerkt. Dit kan even duren…';document.getElementById('ytd-process').textContent='Bezig';updateDialog(dialogTitle.textContent,'Download wordt verwerkt…','De server bereidt '+item.label+' voor. Dit kan even duren.');
    let finished=false;
    for(let i=0;i<180;i++){
     await new Promise(resolve=>setTimeout(resolve,2000));
@@ -408,15 +445,16 @@
     if(state.status==='failed')throw new Error(state.message||'Download mislukt.');
     if(state.status==='queued'||state.status==='processing'){
      status.textContent=state.status==='queued'?'Download staat in de wachtrij…':'Video wordt verwerkt…';
-     document.getElementById('ytd-process').textContent=state.status==='queued'?'Queued…':'Processing…';
+     document.getElementById('ytd-process').textContent=state.status==='queued'?'Wachtrij':'Bezig';updateDialog(dialogTitle.textContent,state.status==='queued'?'Wachten op verwerking…':'Download wordt verwerkt…',state.status==='queued'?'Je download staat in de wachtrij.':'Je gekozen bestand wordt klaargemaakt.');
     }
-    if(state.status==='ready'&&state.download_url){window.location.assign(state.download_url);status.textContent='Bestand klaar — de download wordt geopend.';document.getElementById('ytd-process').textContent='Ready';finished=true;break;}
+    if(state.status==='ready'&&state.download_url){updateDialog(dialogTitle.textContent,'Download gereed','Je browser opent nu het bestand. Controleer Downloads of Bestanden op je apparaat.',true);status.textContent='Bestand klaar — de download wordt geopend.';document.getElementById('ytd-process').textContent='Gereed';finished=true;setTimeout(()=>{closeDialog();window.location.assign(state.download_url);},450);break;}
    }
    if(!finished)throw new Error('De download duurt te lang. Probeer het opnieuw.');
   }catch(e){
    const message=e&&e.message?e.message:'Download mislukt.';
    status.textContent=message;
-   document.getElementById('ytd-process').textContent='Download mislukt';
+   document.getElementById('ytd-process').textContent='Mislukt';
+   updateDialog(dialogTitle.textContent,'Download niet gelukt',message,true);
    showError(message);
    error.scrollIntoView({behavior:'smooth',block:'center'});
   }
