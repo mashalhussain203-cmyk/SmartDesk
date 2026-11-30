@@ -69,6 +69,46 @@
 @media(max-width:620px){.yd-sitebar{position:relative}.yd-tools{font-size:14px}}
 
 </style>
+
+/* Mashal Studio bronze YouTube downloader refresh */
+.ytd-page{background:radial-gradient(ellipse at 50% -12%,rgba(173,125,76,.18),transparent 36rem),linear-gradient(180deg,#17130f 0%,#100e0b 58%,#0d0b09 100%)!important;color:#f5eee5!important}
+.ytd-wrap{max-width:920px!important}
+.yd-sitebar{display:none!important}
+.ytd-hero{display:block!important;text-align:left!important;margin:0 auto 26px!important;max-width:850px!important}
+.ytd-hero .ytd-pill{display:inline-flex!important;background:rgba(166,116,67,.12)!important;border-color:rgba(190,143,93,.32)!important;color:#d9b48b!important}
+.ytd-pill:before{background:#bd8957!important;box-shadow:0 0 14px rgba(189,137,87,.6)!important}
+.ytd-title{color:#f7eee3!important;font-size:clamp(36px,6vw,58px)!important;letter-spacing:-.055em!important}
+.ytd-title span{background:linear-gradient(105deg,#f0d2ad,#b9804c)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.ytd-sub{color:#b4a494!important}
+.ytd-panel,.ytd-page .yd-howto{background:linear-gradient(145deg,rgba(42,32,24,.98),rgba(25,20,16,.99))!important;border:1px solid rgba(198,151,102,.2)!important;border-radius:22px!important;box-shadow:0 28px 75px rgba(0,0,0,.32),inset 0 1px rgba(255,230,200,.035)!important;color:#f5eee5!important}
+.ytd-panel:before{display:block!important;background:linear-gradient(90deg,transparent,rgba(210,164,115,.7),transparent)!important}
+.ytd-panel h2,.ytd-panel h3,.ytd-video-meta h3,.yd-title{color:#f5eee5!important}
+.ytd-input{background:#15110e!important;border-color:rgba(204,163,121,.25)!important;color:#fff7ed!important}
+.ytd-input:focus{border-color:#bd8957!important;box-shadow:0 0 0 4px rgba(189,137,87,.14)!important}
+.ytd-input::placeholder{color:#8f7d6b!important}
+.ytd-utility,.ytd-tab{background:#211912!important;border-color:rgba(204,163,121,.24)!important;color:#ddc8b2!important}
+.ytd-utility:hover,.ytd-tab.active{background:rgba(166,116,67,.2)!important;border-color:#bd8957!important;color:#fff1df!important}
+.ytd-btn{background:linear-gradient(135deg,#c18b59,#8d5c34)!important;border-color:rgba(238,193,145,.42)!important;color:#fffaf4!important;box-shadow:0 9px 26px rgba(117,72,37,.28)!important}
+.ytd-btn:hover{filter:brightness(1.12)!important}
+.ytd-info article,.ytd-preview-panel,.ytd-format-panel,.ytd-faq details{background:linear-gradient(145deg,#2b2119,#1c1712)!important;border-color:rgba(198,151,102,.18)!important}
+.ytd-info strong,.ytd-faq summary{color:#f0e2d2!important}
+.ytd-info strong:before{background:#bd8957!important;box-shadow:0 0 10px rgba(189,137,87,.65)!important}
+.ytd-info span,.ytd-faq p,.ytd-hint,.ytd-note{color:#b09d89!important}
+.ytd-table-wrap{background:#17120e!important;border-color:rgba(198,151,102,.2)!important}
+.ytd-table th{background:#2b2119!important;color:#bba58e!important}
+.ytd-table td{border-color:rgba(198,151,102,.14)!important;color:#f2e7da!important}
+.ytd-table tbody tr:hover{background:rgba(189,137,87,.1)!important}
+.ytd-download{background:linear-gradient(135deg,#b77d49,#86552f)!important;border-color:rgba(231,184,137,.35)!important;color:#fff8ef!important;box-shadow:0 5px 16px rgba(110,69,36,.2)!important}
+.ytd-status:not(:empty){background:rgba(189,137,87,.08)!important;border-color:rgba(189,137,87,.22)!important;color:#dfc4a8!important}
+.ytd-status:not(:empty):before{background:#c18b59!important;box-shadow:0 0 12px rgba(193,139,89,.7)!important}
+.ytd-error{background:rgba(180,87,68,.1)!important}
+.yd-video-image{background:#211912!important}
+.yd-download-card,.yd-select-wrap select,.yd-stat,.yd-another{background:#241b14!important;border-color:rgba(198,151,102,.22)!important;color:#f2e3d2!important}
+.yd-process{color:#c6a17d!important}
+.yd-another:hover{border-color:#bd8957!important}
+.yd-howto h2{color:#f2e3d2!important}
+@media(max-width:620px){.ytd-page{padding:30px 13px 65px!important}.ytd-hero{margin-bottom:20px!important}.ytd-panel{border-radius:18px!important}}
+
 @endpush
 
 @section('content')
