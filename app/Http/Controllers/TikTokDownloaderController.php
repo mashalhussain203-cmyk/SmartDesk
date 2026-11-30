@@ -221,9 +221,11 @@ final class TikTokDownloaderController extends Controller
             return null;
         }
 
-        // yt-dlp's TikTok extractor recognises slideshow posts through the video route.
-        if (preg_match('~^/@([^/]+)/photo/(\\d+)(?:/|$)~', $path, $photoMatch)) {
+        // Canonicalize photo posts to the video route and remove tracking parameters.
+        if (preg_match('~^/@([^/]+)/photo/([0-9]{10,25})(?:/|$)~', $path, $photoMatch)) {
             $input = 'https://www.tiktok.com/@'.$photoMatch[1].'/video/'.$photoMatch[2];
+        } else {
+            $input = 'https://www.tiktok.com'.$path;
         }
 
         return $input;
