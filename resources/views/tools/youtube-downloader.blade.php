@@ -117,14 +117,26 @@
 .yd-process{color:#c6a17d!important}.yd-another:hover{border-color:#bd8957!important}.yd-howto h2{color:#f2e3d2!important}
 @media(max-width:620px){.ytd-page{padding:30px 13px 65px!important}.ytd-hero{margin-bottom:20px!important}.ytd-panel{border-radius:18px!important}}
 
+.ytd-sitebar{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 auto 54px;padding:13px 16px;border:1px solid rgba(198,151,102,.2);border-radius:16px;background:rgba(30,23,17,.82);backdrop-filter:blur(14px)}
+.ytd-brand{display:flex;align-items:center;gap:11px;color:#f2e4d7;text-decoration:none;font-size:11px;font-weight:850;letter-spacing:.13em}.ytd-brand small{display:block;margin-top:4px;color:#a98d71;font-size:8px;letter-spacing:.2em}
+.ytd-brand-mark{display:grid;place-items:center;width:37px;height:37px;border:1px solid rgba(206,160,112,.48);border-radius:11px;background:linear-gradient(145deg,#8c603d,#3d291b);color:#fff1df;font-size:12px}
+.ytd-site-links{display:flex;align-items:center;gap:7px}.ytd-site-links a{padding:10px 12px;border-radius:9px;color:#c3ad97;text-decoration:none;font-size:11px;font-weight:700;transition:.2s}.ytd-site-links a:hover,.ytd-site-links a.active{background:rgba(189,137,87,.15);color:#f3dfc9}
+.ytd-feature-section,.ytd-steps-section{max-width:1060px;margin:64px auto 0}.ytd-section-title{max-width:720px;margin:0 0 25px;color:#f5eadd;font-size:clamp(28px,4vw,43px);line-height:1.08;letter-spacing:-.055em}.ytd-section-title span{color:#c39a72}
+.ytd-feature-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ytd-feature-card,.ytd-steps-grid article{min-height:180px;padding:23px;border:1px solid rgba(198,151,102,.19);border-radius:17px;background:linear-gradient(145deg,rgba(48,35,25,.82),rgba(25,20,16,.94));box-shadow:inset 0 1px rgba(255,235,213,.035)}
+.ytd-feature-icon{display:grid;place-items:center;width:37px;height:37px;margin-bottom:22px;border:1px solid rgba(196,145,98,.3);border-radius:11px;background:rgba(189,137,87,.12);color:#dfb68d;font-size:19px}
+.ytd-feature-card h3,.ytd-steps-grid h3{margin:0 0 9px;color:#f0e2d2;font-size:14px;letter-spacing:-.02em}.ytd-feature-card p,.ytd-steps-grid p{margin:0;color:#b09d89;font-size:12px;line-height:1.75}
+.ytd-steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ytd-steps-grid article{min-height:155px}.ytd-steps-grid article>b{display:block;margin-bottom:22px;color:#c18b59;font-size:12px;letter-spacing:.16em}
+.ytd-cta{display:inline-flex;align-items:center;gap:18px;margin-top:20px;padding:13px 18px;border:1px solid rgba(238,193,145,.38);border-radius:11px;background:linear-gradient(135deg,#bd8957,#805333);color:#fff8ef;text-decoration:none;font-size:11px;font-weight:850;letter-spacing:.04em}.ytd-cta span{font-size:16px}
+@media(max-width:760px){.ytd-sitebar{align-items:flex-start;flex-wrap:wrap;margin-bottom:35px;padding:12px}.ytd-site-links{order:3;width:100%;overflow-x:auto}.ytd-site-links a{white-space:nowrap;font-size:10px;padding:9px}.ytd-sitebar .ytd-back{margin:0 0 0 auto}.ytd-feature-section,.ytd-steps-section{margin-top:42px}.ytd-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ytd-feature-card{min-height:175px;padding:16px}.ytd-steps-grid{grid-template-columns:1fr}.ytd-steps-grid article{min-height:0;padding:18px}.ytd-steps-grid article>b{margin-bottom:12px}}
+@media(max-width:420px){.ytd-brand{font-size:9px}.ytd-sitebar .ytd-back{font-size:9px;padding:8px}.ytd-feature-grid{grid-template-columns:1fr}.ytd-feature-card{min-height:0}.ytd-feature-icon{margin-bottom:13px}}
 </style>
 @endpush
 
 @section('content')
 
-<main class="ytd-page"><div class="ytd-wrap"><a class="ytd-back" href="{{ route('live-counts.index') }}">← TERUG NAAR CREATOR TOOLS</a>
+<main class="ytd-page"><div class="ytd-wrap"><nav class="ytd-sitebar" aria-label="YouTube tools"><a class="ytd-brand" href="{{ route('youtube-downloader.index') }}"><span class="ytd-brand-mark">MS</span><span>MASHAL STUDIO<small>MEDIA TOOLS</small></span></a><div class="ytd-site-links"><a class="active" href="#ytd-converter">Downloader</a><a href="#ytd-converter" data-ytd-mode="mp3">YouTube naar MP3</a><a href="#ytd-converter" data-ytd-mode="mp4">YouTube naar MP4</a></div><a class="ytd-back" href="{{ route('live-counts.index') }}">← CREATOR TOOLS</a></nav>
 <header class="ytd-hero"><div class="ytd-pill">MASHAL STUDIO · CREATOR TOOLS / 02</div><h1 class="ytd-title">YouTube <span>Downloader.</span></h1><p class="ytd-sub">Plak een openbare YouTube-link. Bekijk de werkelijk beschikbare kwaliteiten en start je MP4- of MP3-download direct vanuit Mashal Studio.</p></header>
-<section class="ytd-panel" aria-label="YouTube downloader"><div class="ytd-section-kicker">01 / VIDEO EXTRACTION · PUBLIC LINKS</div><h2 style="margin:0 0 16px;font-size:clamp(21px,3vw,28px)">Plak je YouTube-link</h2>
+<section class="ytd-panel" id="ytd-converter" aria-label="YouTube downloader"><div class="ytd-section-kicker">01 / VIDEO EXTRACTION · PUBLIC LINKS</div><h2 style="margin:0 0 16px;font-size:clamp(21px,3vw,28px)">Plak je YouTube-link</h2>
 <form id="ytd-form">@csrf<div class="ytd-inputrow"><label for="ytd-url" style="display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">YouTube link</label><input class="ytd-input" id="ytd-url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="url" required><button class="ytd-utility" id="ytd-paste" type="button">Plakken</button><button class="ytd-utility" id="ytd-clear" type="button">Wissen</button><button class="ytd-btn" id="ytd-submit" type="submit">Download</button></div><p class="ytd-hint">YouTube-video’s · Shorts · youtu.be-links. Plak de URL en analyseer de beschikbare formaten.</p><p class="ytd-hint" style="text-align:center;margin-top:14px"></p></form>
 <p class="ytd-error" id="ytd-error" role="alert"></p>
 <div id="ytd-entry-stage"><p class="ytd-hint" style="margin:0;text-align:right">GEEN ACCOUNT NODIG · DIRECTE ANALYSE</p></div>
@@ -142,6 +154,22 @@
   <button type="button" class="yd-another" id="ytd-another">↗　← Andere video analyseren</button>
  </div>
 </div>
+</section>
+<section class="ytd-feature-section" aria-label="Downloader voordelen">
+ <div class="ytd-section-kicker">MASHAL STUDIO / BUILT FOR CREATORS</div><h2 class="ytd-section-title">Alles voor je media.<span> Eén overzichtelijke workflow.</span></h2>
+ <div class="ytd-feature-grid">
+  <article class="ytd-feature-card"><span class="ytd-feature-icon">↧</span><h3>Heldere downloadstappen</h3><p>Plak een link, bekijk wat de bron beschikbaar stelt en kies daarna een uitvoeroptie.</p></article>
+  <article class="ytd-feature-card"><span class="ytd-feature-icon">◈</span><h3>Video en audio</h3><p>MP4 en MP3 zijn beschikbaar wanneer de bron of je eigen bestand de juiste media bevat.</p></article>
+  <article class="ytd-feature-card"><span class="ytd-feature-icon">▣</span><h3>Op elk scherm</h3><p>Een responsive interface voor desktop, tablet en telefoon, met duidelijke bediening.</p></article>
+  <article class="ytd-feature-card"><span class="ytd-feature-icon">◇</span><h3>Kwaliteit controleren</h3><p>Toon alleen resoluties die daadwerkelijk in de broninformatie zijn vastgesteld.</p></article>
+  <article class="ytd-feature-card"><span class="ytd-feature-icon">ϟ</span><h3>Voortgang zichtbaar</h3><p>Volg de verwerking en ontvang een duidelijke melding als een stap niet lukt.</p></article>
+  <article class="ytd-feature-card"><span class="ytd-feature-icon">⌑</span><h3>Eigen bestanden</h3><p>Upload je eigen media of materiaal waarvoor je toestemming hebt en converteer via Mashal Studio.</p></article>
+ </div>
+</section>
+<section class="ytd-steps-section" aria-label="Zo werkt het">
+ <div class="ytd-section-kicker">THREE SIMPLE STEPS</div><h2 class="ytd-section-title">Van link naar bestand.<span> In drie stappen.</span></h2>
+ <div class="ytd-steps-grid"><article><b>01</b><h3>Plak je link</h3><p>Voeg een ondersteunde YouTube-URL toe aan het invoerveld bovenaan.</p></article><article><b>02</b><h3>Controleer opties</h3><p>Bekijk de werkelijk beschikbare formaten en kies MP4 of audio als dat beschikbaar is.</p></article><article><b>03</b><h3>Start de export</h3><p>Start de verwerking en volg de status tot het bestand gereed is.</p></article></div>
+ <a class="ytd-cta" href="#ytd-converter">Naar de downloader <span>↗</span></a>
 </section>
 <section class="ytd-info"><article><strong>01 / Analyse</strong><span>De bron wordt gecontroleerd op beschikbare mediaformaten</span></article><article><strong>02 / Selectie</strong><span>Kies een beschikbare resolutie of MP3-audio</span></article><article><strong>03 / Export</strong><span>De server bereidt je download voor</span></article></section>
 
