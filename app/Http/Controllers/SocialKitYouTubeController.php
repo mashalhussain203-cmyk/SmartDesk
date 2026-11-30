@@ -1,11 +1,11 @@
 <?php
 
-namespace App\\Http\\Controllers;
+namespace App\Http\Controllers;
 
-use Illuminate\\Http\\JsonResponse;
-use Illuminate\\Http\\Request;
-use Illuminate\\Support\\Facades\\Http;
-use Illuminate\\Support\\Facades\\Log;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
 
 final class SocialKitYouTubeController extends Controller
 {
@@ -63,7 +63,7 @@ final class SocialKitYouTubeController extends Controller
                 'status' => (string) ($data['status'] ?? 'queued'),
                 'status_url' => route('youtube-downloader.status', ['jobId' => $jobId]),
             ], 202)->header('Cache-Control', 'private, no-store');
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             Log::warning('SocialKit YouTube start request failed', ['exception' => get_class($e)]);
             return response()->json(['message' => 'De externe downloadservice is tijdelijk niet bereikbaar. Probeer het later opnieuw.'], 503);
         }
@@ -139,7 +139,7 @@ final class SocialKitYouTubeController extends Controller
             }
 
             return response()->json($result)->header('Cache-Control', 'private, no-store');
-        } catch (\\Throwable $e) {
+        } catch (\Throwable $e) {
             Log::warning('SocialKit YouTube status request failed', ['exception' => get_class($e)]);
             return response()->json(['message' => 'De downloadstatus kan tijdelijk niet worden opgehaald.'], 503);
         }
