@@ -1,6 +1,7 @@
 <?php
 
-use App\Http\Controllers\YouTubeDownloaderController;\nuse App\Http\Controllers\SocialKitYouTubeController;
+use App\Http\Controllers\YouTubeDownloaderController;
+use App\Http\Controllers\SocialKitYouTubeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
