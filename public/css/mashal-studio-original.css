@@ -1073,3 +1073,341 @@ body:has(#msHome) #msHome .ms-create-version:after {
   body:has(#msHome) #msHome .ms-field { margin-top:15px !important; padding-top:11px !important; }
   body:has(#msHome) #msHome .ms-fake-input, body:has(#msHome) #msHome .ms-fake-toggle { min-height:40px !important; padding:0 9px !important; font-size:12px !important; }
 }
+
+
+/* EXPERIENCE REDESIGN 03 — Editorial product narrative.
+   Applies to export/version, workflow, private workspace, FAQ and final CTA.
+   Keeps all Blade content, named routes and interactions intact. */
+
+/* 03–05: Version, export and privacy become a premium feature gallery. */
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) {
+  position:relative !important;
+  overflow:hidden !important;
+  padding:clamp(82px,10vw,138px) 0 !important;
+  background:
+    radial-gradient(ellipse at 86% 12%,rgba(175,140,104,.14),transparent 30rem),
+    linear-gradient(180deg,#e9e0d4 0%,#e3d7c8 100%) !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-showcase-head {
+  position:relative !important;
+  max-width:790px !important;
+  margin-bottom:54px !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-kicker:before {
+  content:"" !important; display:inline-block !important; width:27px !important; height:1px !important;
+  margin:0 12px 3px 0 !important; background:#a88764 !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento {
+  display:grid !important;
+  grid-template-columns:repeat(12,minmax(0,1fr)) !important;
+  gap:16px !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card {
+  position:relative !important;
+  grid-column:span 4 !important;
+  min-height:330px !important;
+  padding:30px 30px 34px !important;
+  overflow:hidden !important;
+  isolation:isolate !important;
+  background:linear-gradient(145deg,#f6f0e7 0%,#e9dfd2 100%) !important;
+  border:1px solid rgba(105,77,51,.23) !important;
+  border-radius:5px !important;
+  box-shadow:0 14px 35px rgba(57,39,25,.07) !important;
+  transition:transform .35s ease,box-shadow .35s ease !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(1),
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(2) {
+  grid-column:span 6 !important;
+  min-height:365px !important;
+  background:linear-gradient(145deg,#493526 0%,#2b1f17 100%) !important;
+  border-color:#806044 !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(1) :is(h3,p),
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(2) :is(h3,p) {
+  color:#f3e8d9 !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(1) .ms-bento-index,
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(2) .ms-bento-index {
+  color:#d5b48d !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:hover {
+  transform:translateY(-5px) !important;
+  box-shadow:0 23px 48px rgba(57,39,25,.14) !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-index {
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:10px !important;
+  color:#927454 !important;
+  font-size:9px !important;
+  font-weight:800 !important;
+  letter-spacing:.2em !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-index:before {
+  content:"" !important; width:20px !important; height:1px !important; background:currentColor !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card h3 {
+  position:relative !important;
+  z-index:2 !important;
+  max-width:390px !important;
+  margin:34px 0 14px !important;
+  color:#35271d !important;
+  font:400 clamp(27px,3vw,39px)/1.04 Georgia,"Times New Roman",serif !important;
+  letter-spacing:-.05em !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card p {
+  position:relative !important; z-index:2 !important;
+  max-width:390px !important; margin:0 !important;
+  color:#7c6955 !important; font-size:13px !important; line-height:1.9 !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(1) .ms-bento-visual,
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(2) .ms-bento-orbit {
+  opacity:.88 !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(3):after {
+  content:"JPG   PNG   WEBP" !important;
+  position:absolute !important; right:22px !important; bottom:22px !important;
+  padding:9px 11px !important; color:#806044 !important; background:#e4d5c2 !important;
+  border:1px solid #c6ad90 !important; font-size:8px !important; font-weight:800 !important; letter-spacing:.16em !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(4):after {
+  content:"PRIVATE / ACCOUNT" !important;
+  position:absolute !important; right:22px !important; bottom:22px !important;
+  padding:9px 11px !important; color:#806044 !important; background:#e4d5c2 !important;
+  border:1px solid #c6ad90 !important; font-size:8px !important; font-weight:800 !important; letter-spacing:.14em !important;
+}
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(5):after {
+  content:"VERSION 01  /  02  /  03" !important;
+  position:absolute !important; right:22px !important; bottom:22px !important;
+  padding:9px 11px !important; color:#806044 !important; background:#e4d5c2 !important;
+  border:1px solid #c6ad90 !important; font-size:8px !important; font-weight:800 !important; letter-spacing:.12em !important;
+}
+
+/* Workflow: numbered editorial timeline with a strong visual spine. */
+body:has(#msHome) #msHome .ms-section:has(.ms-flow) {
+  position:relative !important;
+  padding:clamp(82px,10vw,136px) 0 !important;
+  color:#f2e8dc !important;
+  background:linear-gradient(135deg,#302219 0%,#211710 100%) !important;
+  overflow:hidden !important;
+}
+body:has(#msHome) #msHome .ms-section:has(.ms-flow):before {
+  content:"THE PROCESS / 01—04" !important;
+  position:absolute !important; top:36px !important; right:max(24px,calc((100vw - 1260px)/2)) !important;
+  color:#a98a68 !important; font-size:9px !important; font-weight:800 !important; letter-spacing:.22em !important;
+}
+body:has(#msHome) #msHome .ms-flow {
+  display:grid !important; grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr) !important;
+  gap:clamp(48px,9vw,140px) !important; align-items:start !important;
+}
+body:has(#msHome) #msHome .ms-flow-copy {
+  position:sticky !important; top:36px !important;
+}
+body:has(#msHome) #msHome .ms-flow-copy .ms-kicker { color:#c3a17b !important; }
+body:has(#msHome) #msHome .ms-flow-copy h2 {
+  margin:24px 0 !important; color:#f5ecdf !important;
+  font:400 clamp(44px,5.3vw,70px)/.98 Georgia,"Times New Roman",serif !important;
+  letter-spacing:-.065em !important;
+}
+body:has(#msHome) #msHome .ms-flow-copy p {
+  max-width:390px !important; color:#c3b19d !important; font-size:14px !important; line-height:1.95 !important;
+}
+body:has(#msHome) #msHome .ms-flow-list {
+  position:relative !important; display:grid !important; gap:0 !important;
+}
+body:has(#msHome) #msHome .ms-flow-list:before {
+  content:"" !important; position:absolute !important; top:28px !important; bottom:34px !important; left:27px !important;
+  width:1px !important; background:linear-gradient(#c3a17b,rgba(195,161,123,.12)) !important;
+}
+body:has(#msHome) #msHome .ms-flow-step {
+  position:relative !important; display:grid !important; grid-template-columns:56px minmax(0,1fr) !important;
+  column-gap:23px !important; padding:22px 0 34px !important;
+  border-bottom:1px solid rgba(218,192,161,.16) !important;
+}
+body:has(#msHome) #msHome .ms-flow-number {
+  position:relative !important; z-index:1 !important; display:grid !important; place-items:center !important;
+  width:56px !important; height:56px !important; grid-row:span 2 !important;
+  color:#f3e4d1 !important; background:#493526 !important; border:1px solid #a98763 !important;
+  border-radius:50% !important; font:400 16px Georgia,"Times New Roman",serif !important;
+  box-shadow:0 0 0 7px #302219 !important;
+}
+body:has(#msHome) #msHome .ms-flow-step h3 {
+  align-self:end !important; margin:3px 0 8px !important; color:#f4e9dc !important;
+  font:400 clamp(22px,2.4vw,29px)/1.15 Georgia,"Times New Roman",serif !important; letter-spacing:-.03em !important;
+}
+body:has(#msHome) #msHome .ms-flow-step p {
+  max-width:520px !important; margin:0 !important; color:#bba892 !important; font-size:13px !important; line-height:1.85 !important;
+}
+
+/* Private workspace: replace the old decorative grid with a convincing library frame. */
+body:has(#msHome) #msHome .ms-section--soft:has(.ms-workspace) {
+  padding:clamp(78px,9vw,124px) 0 !important;
+  background:linear-gradient(180deg,#e8ded1,#d9cbbb) !important;
+}
+body:has(#msHome) #msHome .ms-workspace {
+  display:grid !important; grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr) !important;
+  align-items:center !important; gap:clamp(42px,8vw,110px) !important;
+}
+body:has(#msHome) #msHome .ms-workspace h2 {
+  max-width:500px !important; margin:20px 0 17px !important; color:#302219 !important;
+  font:400 clamp(43px,5.3vw,68px)/.98 Georgia,"Times New Roman",serif !important; letter-spacing:-.065em !important;
+}
+body:has(#msHome) #msHome .ms-workspace > div:first-child > p {
+  max-width:440px !important; color:#796754 !important; font-size:14px !important; line-height:1.95 !important;
+}
+body:has(#msHome) #msHome .ms-workspace-actions { display:flex !important; flex-wrap:wrap !important; gap:10px !important; margin-top:28px !important; }
+body:has(#msHome) #msHome .ms-library-window {
+  position:relative !important; padding:0 !important; overflow:hidden !important;
+  color:#f0e5d7 !important; background:#261b14 !important;
+  border:1px solid #806044 !important; border-radius:7px !important;
+  box-shadow:0 28px 65px rgba(48,33,22,.22) !important;
+  transform:rotate(1.2deg) !important;
+}
+body:has(#msHome) #msHome .ms-library-head {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  min-height:62px !important; padding:0 23px !important;
+  color:#f2e8dc !important; background:#3a2a1e !important; border-bottom:1px solid rgba(215,184,148,.22) !important;
+}
+body:has(#msHome) #msHome .ms-library-head strong {
+  color:#f4eadc !important; font:400 20px Georgia,"Times New Roman",serif !important;
+}
+body:has(#msHome) #msHome .ms-library-head span {
+  padding:7px 10px !important; color:#d5b48d !important; background:rgba(213,180,141,.1) !important;
+  border:1px solid rgba(213,180,141,.25) !important; border-radius:2px !important;
+  font-size:8px !important; font-weight:800 !important; letter-spacing:.16em !important; text-transform:uppercase !important;
+}
+body:has(#msHome) #msHome .ms-library-grid {
+  display:grid !important; grid-template-columns:repeat(3,minmax(0,1fr)) !important; gap:13px !important; padding:22px !important;
+}
+body:has(#msHome) #msHome .ms-library-thumb {
+  position:relative !important; min-height:125px !important; overflow:hidden !important;
+  display:flex !important; align-items:flex-end !important; padding:10px !important;
+  background:
+    linear-gradient(160deg,transparent 30%,rgba(32,23,17,.62)),
+    radial-gradient(ellipse at 70% 22%,#d4b895 0%,transparent 27%),
+    linear-gradient(135deg,#a78b6b,#4c3a2b 62%,#211710) !important;
+  border:1px solid rgba(215,184,148,.24) !important; border-radius:3px !important;
+}
+body:has(#msHome) #msHome .ms-library-thumb:nth-child(2n) {
+  background:
+    linear-gradient(160deg,transparent 30%,rgba(32,23,17,.62)),
+    radial-gradient(ellipse at 25% 35%,#d9c4a8 0%,transparent 25%),
+    linear-gradient(135deg,#5b4b3b,#b18e69 60%,#302219) !important;
+}
+body:has(#msHome) #msHome .ms-library-thumb:nth-child(3n) {
+  background:
+    linear-gradient(160deg,transparent 30%,rgba(32,23,17,.62)),
+    radial-gradient(ellipse at 70% 60%,#e0c5a1 0%,transparent 30%),
+    linear-gradient(135deg,#302219,#927354 60%,#c2a17c) !important;
+}
+body:has(#msHome) #msHome .ms-library-tag {
+  color:#fff6e9 !important; font-size:8px !important; font-weight:800 !important; letter-spacing:.12em !important;
+  text-shadow:0 1px 5px rgba(0,0,0,.5) !important;
+}
+
+/* FAQ: calm two-column editorial layout with custom accordion dividers. */
+body:has(#msHome) #msHome .ms-section:has(.ms-faq-layout) {
+  padding:clamp(78px,9vw,124px) 0 !important; background:#f0e9df !important;
+}
+body:has(#msHome) #msHome .ms-faq-layout {
+  display:grid !important; grid-template-columns:minmax(240px,.72fr) minmax(0,1.28fr) !important;
+  gap:clamp(42px,9vw,130px) !important; align-items:start !important;
+}
+body:has(#msHome) #msHome .ms-faq-side { position:sticky !important; top:34px !important; }
+body:has(#msHome) #msHome .ms-faq-side h2 {
+  margin:21px 0 15px !important; color:#302219 !important;
+  font:400 clamp(46px,5.3vw,68px)/.95 Georgia,"Times New Roman",serif !important; letter-spacing:-.065em !important;
+}
+body:has(#msHome) #msHome .ms-faq-side p { max-width:330px !important; color:#806d59 !important; font-size:14px !important; line-height:1.9 !important; }
+body:has(#msHome) #msHome .ms-faq-list { border-top:1px solid #cdbba6 !important; }
+body:has(#msHome) #msHome .ms-faq-item { border-bottom:1px solid #cdbba6 !important; background:transparent !important; }
+body:has(#msHome) #msHome .ms-faq-question {
+  display:flex !important; align-items:center !important; justify-content:space-between !important;
+  width:100% !important; min-height:78px !important; padding:18px 4px !important;
+  color:#38291e !important; background:transparent !important; border:0 !important;
+  font:400 clamp(17px,1.8vw,21px)/1.35 Georgia,"Times New Roman",serif !important; text-align:left !important;
+}
+body:has(#msHome) #msHome .ms-faq-icon {
+  position:relative !important; flex:0 0 31px !important; width:31px !important; height:31px !important;
+  margin-left:20px !important; border:1px solid #b89a79 !important; border-radius:50% !important;
+}
+body:has(#msHome) #msHome .ms-faq-icon:before,
+body:has(#msHome) #msHome .ms-faq-icon:after {
+  content:"" !important; position:absolute !important; top:14px !important; left:9px !important;
+  width:11px !important; height:1px !important; background:#745238 !important;
+}
+body:has(#msHome) #msHome .ms-faq-icon:after { transform:rotate(90deg) !important; transition:transform .25s ease !important; }
+body:has(#msHome) #msHome .ms-faq-item.open .ms-faq-icon:after { transform:rotate(0) !important; }
+body:has(#msHome) #msHome .ms-faq-answer-inner {
+  max-width:650px !important; padding:0 48px 23px 4px !important;
+  color:#796754 !important; font-size:13px !important; line-height:1.9 !important;
+}
+
+/* Closing statement: full-bleed walnut panel with warm metallic detail. */
+body:has(#msHome) #msHome .ms-final {
+  position:relative !important; padding:clamp(60px,8vw,100px) 0 !important;
+  background:#e2d6c7 !important; overflow:hidden !important;
+}
+body:has(#msHome) #msHome .ms-final-panel {
+  position:relative !important; display:grid !important; grid-template-columns:minmax(0,1fr) auto !important;
+  align-items:center !important; gap:45px !important; min-height:360px !important;
+  padding:clamp(38px,6vw,82px) !important; overflow:hidden !important;
+  color:#f5eadc !important;
+  background:radial-gradient(ellipse at 90% 15%,rgba(198,166,128,.2),transparent 30rem),linear-gradient(120deg,#493526,#241a13 72%) !important;
+  border:1px solid #a98763 !important; border-radius:6px !important;
+  box-shadow:0 28px 60px rgba(48,33,22,.2) !important;
+}
+body:has(#msHome) #msHome .ms-final-panel:after {
+  content:"MS" !important; position:absolute !important; right:5% !important; bottom:-.42em !important;
+  color:rgba(231,201,165,.055) !important; font:400 clamp(190px,29vw,390px)/1 Georgia,"Times New Roman",serif !important;
+  letter-spacing:-.1em !important; pointer-events:none !important;
+}
+body:has(#msHome) #msHome .ms-final-copy { position:relative !important; z-index:1 !important; max-width:760px !important; }
+body:has(#msHome) #msHome .ms-final-copy .ms-kicker { color:#d5b48d !important; }
+body:has(#msHome) #msHome .ms-final-copy h2 {
+  max-width:720px !important; margin:22px 0 18px !important; color:#f6eee4 !important;
+  font:400 clamp(42px,5.7vw,74px)/.98 Georgia,"Times New Roman",serif !important; letter-spacing:-.065em !important;
+}
+body:has(#msHome) #msHome .ms-final-copy p { max-width:580px !important; color:#c8b7a3 !important; font-size:14px !important; line-height:1.9 !important; }
+body:has(#msHome) #msHome .ms-final-actions { display:flex !important; flex-wrap:wrap !important; gap:11px !important; margin-top:29px !important; }
+body:has(#msHome) #msHome .ms-final-actions .ms-button--primary {
+  color:#302219 !important; background:#d8c0a2 !important; border:1px solid #ead8c1 !important;
+  box-shadow:5px 5px 0 rgba(0,0,0,.22) !important;
+}
+body:has(#msHome) #msHome .ms-final-actions .ms-button:not(.ms-button--primary) {
+  color:#f4e7d7 !important; background:rgba(255,255,255,.04) !important; border:1px solid rgba(222,194,160,.45) !important;
+}
+
+/* Responsive layouts */
+@media(max-width:900px) {
+  body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card { grid-column:span 6 !important; }
+  body:has(#msHome) #msHome .ms-flow,
+  body:has(#msHome) #msHome .ms-workspace,
+  body:has(#msHome) #msHome .ms-faq-layout { grid-template-columns:1fr !important; gap:38px !important; }
+  body:has(#msHome) #msHome .ms-flow-copy,
+  body:has(#msHome) #msHome .ms-faq-side { position:static !important; }
+  body:has(#msHome) #msHome .ms-final-panel { grid-template-columns:1fr !important; }
+}
+@media(max-width:600px) {
+  body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) { padding:68px 0 !important; }
+  body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento { grid-template-columns:1fr !important; gap:11px !important; }
+  body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card,
+  body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(1),
+  body:has(#msHome) #msHome .ms-section--soft:has(.ms-bento) .ms-bento-card:nth-child(2) {
+    grid-column:1/-1 !important; min-height:270px !important; padding:25px !important;
+  }
+  body:has(#msHome) #msHome .ms-section:has(.ms-flow) { padding:72px 0 !important; }
+  body:has(#msHome) #msHome .ms-flow { gap:28px !important; }
+  body:has(#msHome) #msHome .ms-flow-step { grid-template-columns:44px minmax(0,1fr) !important; column-gap:16px !important; padding:18px 0 26px !important; }
+  body:has(#msHome) #msHome .ms-flow-list:before { left:21px !important; }
+  body:has(#msHome) #msHome .ms-flow-number { width:44px !important; height:44px !important; font-size:14px !important; }
+  body:has(#msHome) #msHome .ms-workspace { gap:30px !important; }
+  body:has(#msHome) #msHome .ms-library-grid { gap:8px !important; padding:13px !important; }
+  body:has(#msHome) #msHome .ms-library-thumb { min-height:92px !important; padding:7px !important; }
+  body:has(#msHome) #msHome .ms-library-tag { font-size:7px !important; }
+  body:has(#msHome) #msHome .ms-faq-layout { gap:24px !important; }
+  body:has(#msHome) #msHome .ms-faq-question { min-height:70px !important; font-size:17px !important; }
+  body:has(#msHome) #msHome .ms-final { padding:50px 0 !important; }
+  body:has(#msHome) #msHome .ms-final-panel { min-height:0 !important; padding:30px 23px !important; }
+  body:has(#msHome) #msHome .ms-final-copy h2 { font-size:43px !important; }
+}
