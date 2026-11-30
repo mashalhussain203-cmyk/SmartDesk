@@ -1184,9 +1184,9 @@ Route::get('/tools/vocal-remover/download/{token}/{stem}', [VocalRemoverControll
 | Read public TikTok metadata. No private stats or API keys required.
 */
 Route::get('/tools/tiktok-downloader', [TikTokDownloaderController::class, 'index'])->name('tiktok-downloader.index');
-Route::post('/tools/tiktok-downloader/analyze', [TikTokDownloaderController::class, 'analyze'])->middleware('throttle:8,1')->name('tiktok-downloader.analyze');
-Route::post('/tools/tiktok-downloader/prepare', [TikTokDownloaderController::class, 'prepare'])->middleware('throttle:3,1')->name('tiktok-downloader.prepare');
-Route::get('/tools/tiktok-downloader/status/{token}', [TikTokDownloaderController::class, 'status'])->where('token', '[a-f0-9]{40}')->middleware('throttle:60,1')->name('tiktok-downloader.status');
+Route::post('/tools/tiktok-downloader/analyze', [TikTokDownloaderController::class, 'analyze'])->middleware('throttle:30,1')->name('tiktok-downloader.analyze');
+Route::post('/tools/tiktok-downloader/prepare', [TikTokDownloaderController::class, 'prepare'])->middleware('throttle:10,1')->name('tiktok-downloader.prepare');
+Route::get('/tools/tiktok-downloader/status/{token}', [TikTokDownloaderController::class, 'status'])->where('token', '[a-f0-9]{40}')->middleware('throttle:120,1')->name('tiktok-downloader.status');
 Route::get('/tools/tiktok-downloader/download/{token}', [TikTokDownloaderController::class, 'download'])->where('token', '[a-f0-9]{40}')->name('tiktok-downloader.download');
 
 Route::get('/tools/video-optimizer', [VideoOptimizerController::class, 'index'])
