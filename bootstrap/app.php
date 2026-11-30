@@ -70,22 +70,47 @@ return Application::configure(
                 $request->expectsJson(),
         );
 
-        // A contact form submitted from an expired or replaced session
-        // should offer a fresh, CSRF-protected form instead of Laravel's
-        // generic 419 page. The token check remains fully enabled.
+        // Keep CSRF protection enabled, but never expose Laravel's technical
+        // "Page Expired" screen to visitors. Return a clear retry message and
+        // send browser forms back through a fresh GET/session.
         $exceptions->render(
             static function (HttpExceptionInterface $exception, Request $request) {
-                if (
-                    $exception->getStatusCode() === 419
-                    && $request->isMethod('POST')
-                    && $request->is('contact')
-                    && ! $request->expectsJson()
-                ) {
-                    return redirect()->route(
-                        'contact',
-                        ['session_expired' => '1'],
-                        303
-                    );
+                $status = $exception->getStatusCode();
+
+                if ($status === 419 && $request->isMethod('POST')) {
+                    $message = __('Je sessie is vernieuwd. Probeer het opnieuw.');
+
+                    if ($request->expectsJson() || $request->ajax()) {
+                        return response()->json([
+                            'message' => $message,
+                            'refresh' => true,
+                        ], 419, ['Cache-Control' => 'no-store']);
+                    }
+
+                    if ($request->is('contact')) {
+                        return redirect()->route(
+                            'contact',
+                            ['session_expired' => '1'],
+                            303
+                        );
+                    }
+
+                    return redirect()->back(303)->with('status', $message);
+                }
+
+                // Convert uncaught Laravel 429 pages into one consistent,
+                // friendly message. Route-specific security limits remain active.
+                if ($status === 429) {
+                    $message = __('Je doet dit iets te snel. Probeer het zo opnieuw.');
+
+                    if ($request->expectsJson() || $request->ajax()) {
+                        return response()->json([
+                            'message' => $message,
+                            'retry_after' => max(1, (int) $exception->getHeaders()['Retry-After'] ?? 60),
+                        ], 429, ['Cache-Control' => 'no-store']);
+                    }
+
+                    return redirect()->back(303)->with('status', $message);
                 }
 
                 return null;
