@@ -92,7 +92,12 @@ final class SocialKitYouTubeController extends Controller
                 ->get('https://api.socialkit.dev/v2/downloads/'.rawurlencode($jobId));
 
             if (!$response->successful()) {
-                return $this->providerError($response->status(), $response->json());
+                $providerBody = $response->json();
+                $providerCode = is_array($providerBody) ? (string) ($providerBody['code'] ?? $providerBody['errorCode'] ?? '') : '';
+                if ($response->status() === 403 && $providerCode === 'insufficient_credits') {
+                    return response()->json(['status' => 'awaiting_credits', 'message' => 'Er is extra SocialKit-tegoed nodig. Vul tegoed aan; deze downloadopdracht blijft behouden en wordt daarna opnieuw gecontroleerd.'])->header('Cache-Control', 'private, no-store');
+                }
+                return $this->providerError($response->status(), $providerBody);
             }
 
             $data = $response->json('data', []);
