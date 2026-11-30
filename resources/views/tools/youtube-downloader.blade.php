@@ -169,8 +169,6 @@
  let token=null, qualities=[], hasAudio=false, mode='video', busy=false, currentDuration=0, currentViews=null, currentLikes=null, currentComments=null, currentSizes={};
  const showError=(message)=>{error.textContent=message;error.classList.add('show');};
  const duration=(s)=>{s=Number(s||0);if(!s)return '';const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return [h,m,sec].map((n,i)=>i===0&&h===0?null:String(n).padStart(2,'0')).filter(Boolean).join(':');};
- document.getElementById('yd-theme').addEventListener('click',()=>document.querySelector('.ytd-page').classList.toggle('yd-dark'));
- document.getElementById('yd-menu').addEventListener('click',()=>document.querySelector('.yd-howto')?.scrollIntoView({behavior:'smooth'}));
  const qualitySelect=document.getElementById('ytd-quality-select'), cardDownload=document.getElementById('ytd-card-download'), formatDescription=document.getElementById('ytd-format-description');
  const render=()=>{
   qualitySelect.innerHTML='';
