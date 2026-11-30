@@ -1,12 +1,12 @@
 <?php
 
-use App\Http\Controllers\YouTubeDownloaderController;
+use App\Http\Controllers\YouTubeDownloaderController;\nuse App\Http\Controllers\SocialKitYouTubeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\Process\Process;
 
-// Public YouTube URL workflow, using the same queued Python/yt-dlp pattern as TikTok Downloader.
+// Public YouTube URL workflow, proxied through the SocialKit async API.
 Route::get('/tools/youtube-downloader', [YouTubeDownloaderController::class, 'index'])->name('youtube-downloader.index');
 Route::post('/tools/youtube-downloader/analyze', [SocialKitYouTubeController::class, 'start'])->middleware('throttle:4,1')->name('youtube-downloader.analyze');
 
