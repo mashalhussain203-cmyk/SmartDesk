@@ -109,12 +109,11 @@ def pot_extractor_args():
     return {
         # Prefer YouTube's browser-minted WebPoClient token provider. Keep
         # bgutil as a fallback for clients where WPC is unavailable.
-        # Try several public YouTube clients. mweb uses the installed PO-token
-        # providers; android_vr does not currently require a GVS PO token,
-        # web_safari can expose HLS formats, and web_embedded is a final
-        # fallback for videos that permit embedding. yt-dlp skips clients
-        # YouTube refuses and keeps formats returned by the others.
-        "youtube": {"player_client": ["android_vr", "web_safari", "web_embedded", "mweb"]},
+        # Prefer public clients that can return formats without a GVS PO token:
+        # web_embedded is limited to embeddable videos, while web_safari may
+        # expose HLS formats. Keep mweb last as a provider-backed fallback.
+        # Avoid android_vr: current yt-dlp notes report widespread HTTP 403s.
+        "youtube": {"player_client": ["web_embedded", "web_safari", "mweb"]},
         "youtubepot-wpc": {"browser_path": [chromium]},
         "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
     }
