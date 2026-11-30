@@ -447,6 +447,124 @@
         .ttd-faq-intro { margin-top:8px; }
     }
 
+
+    /* Result / export studio — bespoke editorial media console */
+    main.ttd .ttd-result {
+        position:relative; overflow:hidden; margin-top:26px;
+        padding:clamp(18px,3vw,30px); border-radius:23px !important;
+        background:
+          radial-gradient(ellipse 70% 55% at 100% 0%,rgba(166,117,78,.15),transparent 72%),
+          linear-gradient(145deg,#211710 0%,#17100c 100%) !important;
+        border:1px solid rgba(204,159,119,.34) !important;
+        box-shadow:inset 0 1px 0 rgba(255,239,222,.07),0 18px 48px rgba(0,0,0,.24);
+    }
+    main.ttd .ttd-result:before {
+        content:""; position:absolute; top:0; left:8%; right:8%; height:1px;
+        background:linear-gradient(90deg,transparent,rgba(226,188,151,.65),transparent);
+    }
+    main.ttd .ttd-result-top,.ttd-format-head {
+        display:flex; align-items:center; justify-content:space-between; gap:18px;
+    }
+    main.ttd .ttd-result-kicker,.ttd-media-label {
+        display:block; color:#b68d6a; font:800 9px/1.4 ui-monospace,monospace;
+        letter-spacing:.19em;
+    }
+    main.ttd .ttd-result-title {
+        margin:8px 0 0; color:#f0e2d5; font-size:clamp(18px,2.5vw,25px);
+        line-height:1.15; letter-spacing:-.045em; font-weight:760;
+    }
+    main.ttd .ttd-result-title span { color:#c99a70; }
+    main.ttd .ttd-result-status {
+        display:inline-flex; align-items:center; gap:8px; flex:0 0 auto;
+        padding:9px 11px; border:1px solid rgba(177,145,111,.27);
+        border-radius:999px; background:rgba(120,83,54,.15);
+        color:#d5b697; font:700 8px ui-monospace,monospace; letter-spacing:.11em;
+    }
+    main.ttd .ttd-result-status i {
+        width:6px; height:6px; border-radius:50%; background:#b9a17c;
+        box-shadow:0 0 9px rgba(201,170,127,.65);
+    }
+    main.ttd .ttd-media {
+        position:relative; display:grid; grid-template-columns:104px minmax(0,1fr) auto;
+        align-items:center; gap:19px; margin-top:23px; padding:16px;
+        border:1px solid rgba(193,149,111,.23); border-radius:17px;
+        background:linear-gradient(110deg,rgba(75,51,35,.58),rgba(36,25,18,.62));
+    }
+    main.ttd .ttd-cover-wrap {
+        position:relative; width:104px; height:122px; overflow:hidden;
+        display:grid; place-items:center; border-radius:11px;
+        background:linear-gradient(145deg,#6a4a34,#241811);
+        border:1px solid rgba(219,180,143,.25);
+    }
+    main.ttd .ttd-cover { width:100%; height:100%; object-fit:cover; border-radius:0; }
+    main.ttd .ttd-cover[hidden] { display:none !important; }
+    main.ttd .ttd-cover-placeholder {
+        position:absolute; color:#f1ddc8; font-size:23px; opacity:.72;
+        text-shadow:0 2px 12px #160e09; pointer-events:none;
+    }
+    main.ttd .ttd-cover-wrap:has(.ttd-cover:not([hidden])) .ttd-cover-placeholder { display:none; }
+    main.ttd .ttd-cover-tag {
+        position:absolute; z-index:2; top:8px; left:8px; padding:5px 7px;
+        border-radius:5px; background:rgba(22,14,9,.78); color:#f0d7bd;
+        font:800 7px ui-monospace,monospace; letter-spacing:.12em;
+    }
+    main.ttd .ttd-media-text { min-width:0; }
+    main.ttd .ttd-media-label { margin-bottom:9px; color:#a98769; }
+    main.ttd .ttd-media-title {
+        margin:0 0 8px; color:#f4e7db; font-size:15px; line-height:1.5;
+        font-weight:750; letter-spacing:-.015em; overflow-wrap:anywhere;
+    }
+    main.ttd .ttd-media-meta { color:#bda58f; font-size:11px; letter-spacing:.025em; }
+    main.ttd .ttd-media-index {
+        align-self:start; color:rgba(211,174,139,.55);
+        font:italic 24px Georgia,serif;
+    }
+    main.ttd .ttd-format-head { margin:25px 1px 12px; align-items:end; }
+    main.ttd .ttd-result-heading {
+        margin:6px 0 0; color:#f0dfd0; font-size:16px;
+        font-weight:760; letter-spacing:-.025em;
+    }
+    main.ttd .ttd-format-count {
+        color:#9e8269; font:700 8px ui-monospace,monospace;
+        letter-spacing:.13em; text-align:right;
+    }
+    main.ttd .ttd-formats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-top:0; }
+    main.ttd .ttd-formats .ttd-btn {
+        position:relative; justify-content:space-between; min-height:67px;
+        padding:13px 15px; border-radius:13px !important;
+        text-align:left; font-size:10px; letter-spacing:.08em;
+        background:linear-gradient(145deg,#4b3526,#2c1e15) !important;
+        border:1px solid rgba(194,148,108,.34) !important;
+        box-shadow:inset 0 1px 0 rgba(255,239,222,.06);
+    }
+    main.ttd .ttd-formats .ttd-btn:after {
+        content:"↗"; color:#d8b18d; font-size:15px; font-weight:400;
+    }
+    main.ttd .ttd-formats .ttd-btn:hover {
+        border-color:rgba(223,181,140,.72) !important;
+        background:linear-gradient(145deg,#684832,#3b281b) !important;
+    }
+    main.ttd .ttd-save {
+        width:100%; margin-top:15px; min-height:54px;
+        justify-content:center; border-radius:13px !important;
+    }
+    main.ttd .ttd-hint {
+        padding:10px 12px; border-left:2px solid #a77a57;
+        background:rgba(139,94,60,.11); color:#c4ad98 !important;
+        line-height:1.7;
+    }
+    @media(max-width:600px) {
+        main.ttd .ttd-result { padding:17px 13px; border-radius:19px !important; }
+        main.ttd .ttd-result-top { align-items:flex-start; flex-direction:column; gap:12px; }
+        main.ttd .ttd-media { grid-template-columns:78px minmax(0,1fr); gap:13px; padding:11px; }
+        main.ttd .ttd-cover-wrap { width:78px; height:100px; }
+        main.ttd .ttd-media-index { display:none; }
+        main.ttd .ttd-media-title { font-size:13px; }
+        main.ttd .ttd-format-count { display:none; }
+        main.ttd .ttd-formats { grid-template-columns:1fr; }
+        main.ttd .ttd-formats .ttd-btn { min-height:58px; }
+    }
+
 </style>
 @endpush
 
@@ -472,14 +590,27 @@
             <p class="ttd-note">{{ __('Ondersteunt openbare TikTok-video- en fotolinks, inclusief vm.tiktok.com en vt.tiktok.com. Geen account of API-sleutel nodig.') }}</p>
             <div class="ttd-feedback" role="status" aria-live="polite" id="ttd-feedback" hidden></div>
             <div class="ttd-result" id="ttd-result" hidden>
+                <div class="ttd-result-top">
+                    <div><span class="ttd-result-kicker">MEDIA ANALYSIS / COMPLETE</span><h2 class="ttd-result-title">Your download is ready to prepare<span>.</span></h2></div>
+                    <span class="ttd-result-status"><i></i> LINK VERIFIED</span>
+                </div>
                 <div class="ttd-media">
-                    <img class="ttd-cover" id="ttd-cover" alt="TikTok preview" hidden>
+                    <div class="ttd-cover-wrap">
+                        <span class="ttd-cover-tag">TIKTOK</span>
+                        <img class="ttd-cover" id="ttd-cover" alt="TikTok preview" hidden>
+                        <span class="ttd-cover-placeholder" aria-hidden="true">▶</span>
+                    </div>
                     <div class="ttd-media-text">
+                        <span class="ttd-media-label">SOURCE VIDEO</span>
                         <p class="ttd-media-title" id="ttd-title"></p>
                         <span class="ttd-media-meta" id="ttd-meta"></span>
                     </div>
+                    <span class="ttd-media-index">01</span>
                 </div>
-                <div class="ttd-result-heading">{{ __('Kies een beschikbaar formaat') }}</div>
+                <div class="ttd-format-head">
+                    <div><span class="ttd-result-kicker">EXPORT OPTIONS</span><div class="ttd-result-heading">{{ __('Kies je downloadformaat') }}</div></div>
+                    <span class="ttd-format-count">AVAILABLE FORMATS</span>
+                </div>
                 <div class="ttd-formats" id="ttd-formats"></div>
                 <a class="ttd-btn ttd-save" id="ttd-save" hidden>{{ __('Bestand opslaan') }} ↓</a>
                 <p class="ttd-hint" id="ttd-save-hint" hidden>{{ __('Op iPhone: tik op Bestand opslaan. Kies vervolgens Bewaar in Bestanden indien Safari dit vraagt.') }}</p>
