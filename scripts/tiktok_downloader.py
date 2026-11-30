@@ -114,8 +114,21 @@ def get_photo_info(url):
     }
 
 
+def resolve_tiktok_short_url(url):
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.hostname not in {"vm.tiktok.com", "vt.tiktok.com"}:
+        return url
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "Mozilla/5.0", "Referer": "https://www.tiktok.com/"}
+    )
+    with urllib.request.urlopen(request, timeout=12) as response:
+        resolved = response.geturl()
+    return resolved if valid_url(resolved) else url
+
+
 def get_info(url):
-    if re.search(r"/photo/\\d{10,25}(?:/|$)", urllib.parse.urlsplit(url).path):
+    url = resolve_tiktok_short_url(url)
+    if re.search(r"/photo/[0-9]{10,25}(?:/|$)", urllib.parse.urlsplit(url).path):
         return get_photo_info(url)
     import yt_dlp
     options = {
