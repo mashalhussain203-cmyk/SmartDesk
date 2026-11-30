@@ -6646,7 +6646,6 @@
         }
     </style>
 
-    @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/mobile-responsive.css') }}?v=20261130-brown-panel04">
     <style id="mashal-urdu-rtl-fixes">
       html[lang="ur"] { direction: rtl; }
@@ -7290,6 +7289,9 @@
       }
       body.msn-lock { overflow: hidden; }
     </style>
+
+    {{-- Page-specific styles load after shared styles so page designs remain intact. --}}
+    @stack('styles')
 
 </head>
 
