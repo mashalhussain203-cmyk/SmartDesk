@@ -168,6 +168,85 @@ class AppServiceProvider extends ServiceProvider
             return $limit->by('tiktok-studio:'.$routeName.':'.$identity);
         });
 
+
+        /*
+         * Route-scoped throttling for the rest of the website.
+         *
+         * Numeric throttle:N,1 middleware used Laravel's default IP key.
+         * That made unrelated pages and tools share one counter, so normal
+         * activity (polling, chat, uploads and navigation) could block login
+         * or another tool. Every route now has an independent bucket, scoped
+         * to the signed-in user or the visitor's session, with a separate
+         * generous per-route IP ceiling for abuse protection.
+         *
+         * Authentication and verification endpoints stay deliberately
+         * stricter. Polling and chunk uploads receive limits suitable for
+         * their normal automated traffic.
+         */
+        RateLimiter::for('site-route', static function (Request $request): array {
+            $route = $request->route();
+            $name = (string) ($route?->getName() ?? $route?->uri() ?? 'unknown');
+            $user = $request->user();
+            $identity = $user
+                ? 'user:'.$user->getAuthIdentifier()
+                : 'session:'.$request->session()->getId();
+
+            $isRead = $request->isMethod('GET') || $request->isMethod('HEAD');
+            $isPolling = preg_match('/(?:^|[.\\-])(status|active|pending|stats|cards|search|csrf)(?:$|[.\\-])/', $name) === 1;
+            $isChunk = str_contains($name, '.chunk') || str_contains($name, '.part');
+
+            if ($isChunk) {
+                $perVisitor = 1500;
+                $perIp = 3000;
+            } elseif ($isPolling) {
+                $perVisitor = 180;
+                $perIp = 600;
+            } elseif (preg_match('/login|register|password|verify|verification|two-factor|recovery|email-login|forgot-email|auth\\./', $name)) {
+                $perVisitor = preg_match('/send|resend|identify|password|verify|complete|challenge|recovery/', $name) ? 12 : 30;
+                $perIp = 60;
+            } elseif (str_contains($name, 'upload') || str_contains($name, 'process') || str_contains($name, 'publish')) {
+                $perVisitor = 30;
+                $perIp = 180;
+            } elseif ($isRead) {
+                $perVisitor = 120;
+                $perIp = 480;
+            } else {
+                $perVisitor = 60;
+                $perIp = 240;
+            }
+
+            // Preserve the deliberately low publishing quota, but scope it
+            // to the account/session instead of the whole shared IP address.
+            if ($name === 'video-optimizer.zernio.publish') {
+                return [
+                    Limit::perHour(5)->by('site-route-hour:'.$name.':'.$identity),
+                    Limit::perHour(30)->by('site-route-hour-ip:'.$name.':'.$request->ip()),
+                ];
+            }
+
+            $friendlyResponse = static function (Request $request, array $headers) {
+                $message = __('Je doet dit iets te snel. Probeer het zo opnieuw.');
+
+                if ($request->expectsJson() || $request->ajax()) {
+                    return response()->json([
+                        'message' => $message,
+                        'retry_after' => (int) ($headers['Retry-After'] ?? 60),
+                    ], 429, $headers);
+                }
+
+                return redirect()->back(303)->with('status', $message);
+            };
+
+            return [
+                Limit::perMinute($perVisitor)
+                    ->by('site-route:'.$name.':'.$identity)
+                    ->response($friendlyResponse),
+                Limit::perMinute($perIp)
+                    ->by('site-route-ip:'.$name.':'.$request->ip())
+                    ->response($friendlyResponse),
+            ];
+        });
+
         RateLimiter::for('contact-form', static function (Request $request): array {
             $email = mb_strtolower(trim((string) $request->input('email', '')));
 
