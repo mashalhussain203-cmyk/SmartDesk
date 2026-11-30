@@ -9658,3 +9658,15 @@
 .expert-mobile-drawer a,.studio-mobile-drawer a { --studio-gold:#a47b55; --studio-gold-light:#d0ad88; }
 .expert-mobile-drawer .expert-nav-link,.expert-mobile-drawer .studio-mobile-nav a,.studio-mobile-drawer .studio-mobile-nav a { border-color:rgba(164,123,85,.12) !important; }
 .expert-mobile-drawer .expert-nav-link:hover,.expert-mobile-drawer .studio-mobile-nav a:hover,.studio-mobile-drawer .studio-mobile-nav a:hover { background:rgba(164,123,85,.13) !important; color:#f4e4d3 !important; }
+
+/* Refined walnut identity mark and wordmark */
+.studio-header .studio-brand-mark,.studio-header-expert .studio-brand-mark {
+ background:linear-gradient(145deg,#a47b55 0%,#6b4930 48%,#342317 100%) !important;
+ color:#fff4e5 !important;
+ border:1px solid rgba(220,179,137,.7) !important;
+ border-radius:11px !important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 18px rgba(80,48,25,.35) !important;
+}
+.studio-header .studio-brand-mark::before,.studio-header-expert .studio-brand-mark::before {background:rgba(255,239,216,.22) !important;}
+.studio-header .studio-brand-copy strong,.studio-header-expert .studio-brand-copy strong {color:#ead3b9 !important;letter-spacing:-.025em !important;}
+.studio-header .studio-brand-copy small,.studio-header-expert .studio-brand-copy small {color:#a98562 !important;letter-spacing:.18em !important;}
