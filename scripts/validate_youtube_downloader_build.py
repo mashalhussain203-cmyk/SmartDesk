@@ -8,28 +8,23 @@ root = Path("/app")
 env = dict(os.environ)
 env["PYTHONPATH"] = "/app/.tiktok-python:/app/scripts"
 
-# Verify the actual runtime dependency, not just the Python import. A successful
-# import does not prove that Railway has a usable Chromium executable.
+# The downloader uses yt-dlp and FFmpeg directly. No external downloader
+# website, provider API, or API key is required.
 subprocess.run(
     [sys.executable, "-c",
      "import sys; sys.path.insert(0, '/app/scripts'); "
-     "from playwright.sync_api import sync_playwright; "
-     "from youtube_downloader import normalize_url; "
+     "import yt_dlp; "
+     "from youtube_downloader import normalize_url, pot_extractor_args; "
      "assert normalize_url('https://youtu.be/dQw4w9WgXcQ') == "
      "'https://www.youtube.com/watch?v=dQw4w9WgXcQ'; "
      "assert normalize_url('https://example.com/video') is None; "
-     "import os, shutil; "
-     "browser=os.getenv('CHROMIUM_PATH') or shutil.which('chromium') or shutil.which('chromium-browser') or shutil.which('google-chrome'); "
-     "assert browser and os.path.exists(browser), 'Chromium executable not found'; "
-     "p=sync_playwright().start(); "
-     "b=p.chromium.launch(headless=True, executable_path=browser, args=['--no-sandbox','--disable-dev-shm-usage']); "
-     "page=b.new_page(); page.set_content('<title>Mashal Studio browser check</title>'); "
-     "assert page.title() == 'Mashal Studio browser check'; "
-     "b.close(); p.stop(); "
-     "print('Playwright + Chromium runtime check passed')"],
+     "assert pot_extractor_args()['youtube']['player_client'] == ['mweb']; "
+     "print('Native yt-dlp runtime check passed')"],
     check=True,
     env=env,
 )
+if not shutil.which("ffmpeg"):
+    raise SystemExit("FFmpeg executable not found")
 subprocess.run(
     [sys.executable, "-m", "py_compile", str(root / "scripts/youtube_downloader.py")],
     check=True,
@@ -38,4 +33,4 @@ subprocess.run(
     ["php", "-l", str(root / "app/Http/Controllers/YouTubeDownloaderController.php")],
     check=True,
 )
-print("YouTube browser downloader build validation passed.")
+print("YouTube native downloader build validation passed.")
