@@ -114,7 +114,7 @@ def pot_extractor_args():
         # web_safari can expose HLS formats, and web_embedded is a final
         # fallback for videos that permit embedding. yt-dlp skips clients
         # YouTube refuses and keeps formats returned by the others.
-        "youtube": {"player_client": ["mweb", "android_vr", "web_safari", "web_embedded"]},
+        "youtube": {"player_client": ["android_vr", "web_safari", "web_embedded", "mweb"]},
         "youtubepot-wpc": {"browser_path": [chromium]},
         "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
     }
