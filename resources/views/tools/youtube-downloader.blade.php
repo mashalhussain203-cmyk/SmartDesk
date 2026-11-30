@@ -81,7 +81,7 @@
  .ytd-inputrow .ytd-utility{flex:1 1 calc(50% - 5px)}
 }
 
-</style>
+
 
 /* Fix: keep the result panel hidden until a real analysis succeeds. */
 .ytd-result{display:none!important}
@@ -118,6 +118,8 @@
 @media(max-width:620px){.ytd-page{padding:30px 13px 65px!important}.ytd-hero{margin-bottom:20px!important}.ytd-panel{border-radius:18px!important}}
 
 @endpush
+
+</style>
 
 @section('content')
 
