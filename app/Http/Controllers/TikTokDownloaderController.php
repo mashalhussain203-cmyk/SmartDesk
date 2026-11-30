@@ -217,7 +217,16 @@ final class TikTokDownloaderController extends Controller
             return null;
         }
 
-        return filter_var($input, FILTER_VALIDATE_URL) ? $input : null;
+        if (! filter_var($input, FILTER_VALIDATE_URL)) {
+            return null;
+        }
+
+        // yt-dlp's TikTok extractor recognises slideshow posts through the video route.
+        if (preg_match('~^/@([^/]+)/photo/(\\d+)(?:/|$)~', $path, $photoMatch)) {
+            $input = 'https://www.tiktok.com/@'.$photoMatch[1].'/video/'.$photoMatch[2];
+        }
+
+        return $input;
     }
 
     private function allowedRecord(mixed $record): bool
