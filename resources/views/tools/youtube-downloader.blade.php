@@ -238,7 +238,7 @@
  const pasteButton=document.getElementById('ytd-paste'),clearButton=document.getElementById('ytd-clear'),anotherButton=document.getElementById('ytd-another');
  pasteButton.addEventListener('click',async()=>{try{const value=await navigator.clipboard.readText();if(value){input.value=value;input.focus();}}catch(_){showError('Plakken is niet beschikbaar. Houd het invoerveld ingedrukt en kies Plak.');}});
  clearButton.addEventListener('click',()=>{input.value='';input.focus();error.classList.remove('show');result.classList.remove('show');entryStage.style.display='block';status.textContent='';});
- anotherButton.addEventListener('click',()=>{input.value='';token=null;qualities=[];result.classList.remove('show');entryStage.style.display='block';form.style.display='block';document.querySelector('.ytd-hint').style.display='block';error.classList.remove('show');status.textContent='';submit.disabled=false;submit.textContent='Download';input.focus();window.scrollTo({top:0,behavior:'smooth'});});
+ anotherButton.addEventListener('click',()=>{input.value='';result.classList.remove('show');entryStage.style.display='block';form.style.display='block';document.getElementById('ytd-preview-image').style.display='';error.classList.remove('show');status.textContent='';submit.disabled=false;submit.textContent='Download';input.focus();window.scrollTo({top:0,behavior:'smooth'});});
  const bestWrap=document.getElementById('ytd-best-wrap'), bestButton=document.getElementById('ytd-best-button'), bestLabel=document.getElementById('ytd-best-label');
 
  const fileInput=document.getElementById('ytd-file'), fileAnalyze=document.getElementById('ytd-file-analyze');
@@ -296,61 +296,6 @@
  });
 
  let busy=false;
- const showError=(message)=>{error.textContent=message;error.classList.add('show');};
- const duration=(seconds)=>{const s=Number(seconds||0);if(!s)return '';const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return [h,m,sec].map((n,i)=>i===0&&h===0?null:String(n).padStart(2,'0')).filter(Boolean).join(':');};
- const sourceFormat=document.getElementById('ytd-source-format');
- const sourceQuality=document.getElementById('ytd-source-quality');
- sourceFormat.addEventListener('change',()=>{sourceQuality.disabled=sourceFormat.value==='mp3';sourceQuality.style.opacity=sourceFormat.value==='mp3'?'.45':'1';});
- const pasteButton=document.getElementById('ytd-paste'),clearButton=document.getElementById('ytd-clear'),anotherButton=document.getElementById('ytd-another');
- pasteButton.addEventListener('click',async()=>{try{const value=await navigator.clipboard.readText();if(value){input.value=value;input.focus();}}catch(_){showError('Plakken is niet beschikbaar. Houd het invoerveld ingedrukt en kies Plak.');}});
- clearButton.addEventListener('click',()=>{input.value='';error.classList.remove('show');result.classList.remove('show');entryStage.style.display='block';form.style.display='block';status.textContent='';});
- anotherButton.addEventListener('click',()=>{input.value='';result.classList.remove('show');entryStage.style.display='block';form.style.display='block';error.classList.remove('show');status.textContent='';submit.disabled=false;submit.textContent='Download';input.focus();window.scrollTo({top:0,behavior:'smooth'});});
- const fileInput=document.getElementById('ytd-file'),fileAnalyze=document.getElementById('ytd-file-analyze');
- const fileError=document.getElementById('ytd-file-error'),fileResult=document.getElementById('ytd-file-result');
- const fileQuality=document.getElementById('ytd-file-quality'),fileFormat=document.getElementById('ytd-file-format'),fileDownload=document.getElementById('ytd-file-download');
- const fileStatus=document.getElementById('ytd-file-status');
- const syncFileFormat=()=>{const mp4=fileFormat.value==='mp4';fileQuality.style.display=mp4?'':'none';fileDownload.textContent=mp4?'MP4 downloaden ↓':'MP3 downloaden ↓';};
- fileFormat.addEventListener('change',syncFileFormat);
- let uploadToken=null,uploadBusy=false;
- const fileFail=(message)=>{fileError.textContent=message;fileError.classList.add('show');};
- fileAnalyze.addEventListener('click',async()=>{
-  fileError.classList.remove('show');fileResult.style.display='none';
-  const file=fileInput.files&&fileInput.files[0];if(!file){fileFail('Kies eerst een video- of audiobestand.');return;}
-  if(file.size>500*1024*1024){fileFail('Dit bestand is groter dan 500 MB.');return;}
-  fileAnalyze.disabled=true;fileAnalyze.textContent='Analyseren…';
-  try{
-   const body=new FormData();body.append('_token',csrf);body.append('media',file);
-   const response=await fetchWithCsrf(@json(route('youtube-downloader.upload')),{method:'POST',headers:{'Accept':'application/json','X-CSRF-TOKEN':csrf},body});
-   const data=await response.json();if(!response.ok)throw new Error(data.message||'Bestand kon niet worden geanalyseerd.');
-   uploadToken=data.token;document.getElementById('ytd-file-name').textContent=data.name||file.name;
-   document.getElementById('ytd-file-meta').textContent=data.width&&data.height?data.width+' × '+data.height+' px':'Audiobestand';
-   document.getElementById('ytd-file-source').textContent=data.width&&data.height?'BRON '+Math.min(data.width,data.height)+'p':'AUDIO';
-   fileQuality.innerHTML='';fileFormat.innerHTML='';
-   const qs=(data.qualities||[]).slice().sort((a,b)=>b-a),video=Boolean(data.has_video&&qs.length),audio=Boolean(data.has_audio);
-   if(!video&&!audio)throw new Error('Dit bestand bevat geen ondersteunde video- of audiostream.');
-   if(video){const o=document.createElement('option');o.value='mp4';o.textContent='MP4-video';fileFormat.appendChild(o);}
-   if(audio){const o=document.createElement('option');o.value='mp3';o.textContent='MP3-audio';fileFormat.appendChild(o);}
-   qs.forEach((q)=>{const o=document.createElement('option');o.value=String(q);o.textContent=q+'p MP4';fileQuality.appendChild(o);});
-   fileFormat.value=video?'mp4':'mp3';if(qs.length)fileQuality.value=String(Math.max(...qs));syncFileFormat();
-   fileResult.style.display='block';fileStatus.textContent='Bron gecontroleerd. Kies een formaat en start de conversie.';
-  }catch(e){fileFail(e.message||'Analyseren mislukt.');}
-  finally{fileAnalyze.disabled=false;fileAnalyze.textContent='Bestand analyseren →';}
- });
- fileDownload.addEventListener('click',async()=>{
-  if(!uploadToken||uploadBusy)return;uploadBusy=true;fileDownload.disabled=true;fileDownload.textContent='Converteren…';fileError.classList.remove('show');
-  try{
-   const format=fileFormat.value||'mp4',body=new FormData();body.append('_token',csrf);body.append('token',uploadToken);body.append('format',format);if(format==='mp4')body.append('quality',fileQuality.value);
-   fileStatus.textContent=(format==='mp4'?'MP4':'MP3')+' wordt opgebouwd…';
-   const response=await fetchWithCsrf(@json(route('youtube-downloader.convert')),{method:'POST',headers:{'Accept':'application/json','X-CSRF-TOKEN':csrf},body});
-   if(!response.ok){let data={};try{data=await response.json();}catch(_){}throw new Error(data.message||'Conversie mislukt.');}
-   const blob=await response.blob();if(!blob.size)throw new Error('De server heeft een leeg bestand teruggegeven.');
-   const disposition=response.headers.get('Content-Disposition')||'',match=disposition.match(/filename="?([^";]+)"?/i);
-   const name=match?match[1]:(format==='mp3'?'mashal-studio-audio.mp3':'mashal-studio-'+fileQuality.value+'p.mp4');
-   const objectUrl=URL.createObjectURL(blob),link=document.createElement('a');link.href=objectUrl;link.download=name;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);
-   fileStatus.textContent='Klaar. De download is gestart.';
-  }catch(e){fileFail(e.message||'Download mislukt.');fileStatus.textContent='';}
-  finally{uploadBusy=false;fileDownload.disabled=false;syncFileFormat();}
- });
  form.addEventListener('submit',async e=>{
   e.preventDefault();if(busy)return;
   error.classList.remove('show');result.classList.remove('show');status.textContent='Downloadopdracht wordt aangemaakt…';
