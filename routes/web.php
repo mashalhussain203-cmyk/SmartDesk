@@ -81,12 +81,12 @@ Route::post('/language', function (\Illuminate\Http\Request $request) {
 
     return redirect()->to($previousUrl);
 })
-    ->middleware('throttle:20,1')
+    ->middleware('throttle:site-route')
     ->name('language.switch');
 
 Route::post('/guest-chat/message', [GuestChatController::class, 'store'])
 
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:site-route')
 
     ->name('guest-chat.message');
 
@@ -208,7 +208,7 @@ Route::post(
 
 )
 
-    ->middleware('throttle:20,1')
+    ->middleware('throttle:site-route')
 
     ->name('images.upload');
 
@@ -230,7 +230,7 @@ Route::post(
 
 )
 
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
 
     ->name('login-security.context');
 
@@ -258,7 +258,7 @@ Route::get(
 
 )
 
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
 
     ->name('x.callback');
 
@@ -288,7 +288,7 @@ Route::get(
 
 )
 
-    ->middleware('throttle:60,1')
+    ->middleware('throttle:site-route')
 
     ->name('auth.telegram.mini-app');
 
@@ -300,7 +300,7 @@ Route::post(
 
 )
 
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
 
     ->name('auth.telegram.mini-app.auth');
 
@@ -314,7 +314,7 @@ Route::get(
 
     ->where('token', '[A-Za-z0-9]{64}')
 
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
 
     ->name('auth.telegram.handoff');
 
@@ -356,7 +356,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('register.submit');
 
@@ -386,7 +386,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:site-route')
 
         ->name('login.submit');
 
@@ -416,7 +416,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:60,1')
+        ->middleware('throttle:site-route')
 
         ->name('login.approval.status');
 
@@ -428,7 +428,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('login.approval.complete');
 
@@ -440,7 +440,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('login.approval.cancel');
 
@@ -464,7 +464,7 @@ Route::middleware('guest')->group(function () {
 
         )
 
-            ->middleware('throttle:10,1')
+            ->middleware('throttle:site-route')
 
             ->name('email-login.send');
 
@@ -484,7 +484,7 @@ Route::middleware('guest')->group(function () {
 
         )
 
-            ->middleware('throttle:20,1')
+            ->middleware('throttle:site-route')
 
             ->name('email-login.verify');
 
@@ -496,7 +496,7 @@ Route::middleware('guest')->group(function () {
 
         )
 
-            ->middleware('throttle:10,1')
+            ->middleware('throttle:site-route')
 
             ->name('email-login.link.send');
 
@@ -508,7 +508,7 @@ Route::middleware('guest')->group(function () {
 
         )
 
-            ->middleware('throttle:30,1')
+            ->middleware('throttle:site-route')
 
             ->name('email-login.link.verify');
 
@@ -528,7 +528,7 @@ Route::middleware('guest')->group(function () {
 
         )
 
-            ->middleware('throttle:20,1')
+            ->middleware('throttle:site-route')
 
             ->name('email-login.link.complete');
 
@@ -672,7 +672,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:site-route')
 
         ->name('auth.microsoft.redirect');
 
@@ -684,7 +684,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:30,1')
+        ->middleware('throttle:site-route')
 
         ->name('auth.microsoft.callback');
 
@@ -720,7 +720,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:30,1')
+        ->middleware('throttle:site-route')
 
         ->name('auth.telegram.callback');
 
@@ -732,7 +732,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:30,1')
+        ->middleware('throttle:site-route')
 
         ->name('auth.telegram.complete');
 
@@ -744,7 +744,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('auth.telegram.complete.submit');
 
@@ -790,7 +790,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('tiktok.complete.submit');
 
@@ -812,7 +812,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:site-route')
 
         ->name('x.redirect');
 
@@ -824,7 +824,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:site-route')
 
         ->name('x.registration');
 
@@ -836,7 +836,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('x.registration.complete');
 
@@ -866,7 +866,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:site-route')
 
         ->name('email.forgot.identify');
 
@@ -886,7 +886,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('email.forgot.verify.submit');
 
@@ -898,7 +898,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:site-route')
 
         ->name('email.forgot.resend');
 
@@ -936,7 +936,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:site-route')
 
         ->name('password.email');
 
@@ -966,7 +966,7 @@ Route::middleware('guest')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('password.update');
 
@@ -990,7 +990,7 @@ Route::get(
 
 )
 
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
 
     ->name('two-factor.challenge');
 
@@ -1002,7 +1002,7 @@ Route::post(
 
 )
 
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:site-route')
 
     ->name('two-factor.challenge.verify');
 
@@ -1014,7 +1014,7 @@ Route::post(
 
 )
 
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:site-route')
 
     ->name('two-factor.challenge.recovery');
 
@@ -1026,7 +1026,7 @@ Route::post(
 
 )
 
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:site-route')
 
     ->name('two-factor.challenge.cancel');
 
@@ -1078,7 +1078,7 @@ Route::post(
 
 )
 
-    ->middleware('throttle:6,1')
+    ->middleware('throttle:site-route')
 
     ->name('verification.send');
 
@@ -1090,7 +1090,7 @@ Route::post(
 
 )
 
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:site-route')
 
     ->name('verification.verify');
 
@@ -1113,12 +1113,12 @@ Route::get('/tools/youtube-subscribers/{channelId}', [YouTubeSubscriberControlle
     ->name('youtube-subscribers.show');
 
 Route::get('/api/tools/youtube-subscribers/search', [YouTubeSubscriberController::class, 'lookup'])
-    ->middleware('throttle:180,1')
+    ->middleware('throttle:site-route')
     ->name('youtube-subscribers.lookup');
 
 Route::get('/api/tools/youtube-subscribers/{channelId}', [YouTubeSubscriberController::class, 'stats'])
     ->where('channelId', 'UC[A-Za-z0-9_-]{22}')
-    ->middleware('throttle:60,1')
+    ->middleware('throttle:site-route')
     ->name('youtube-subscribers.stats');
 
 Route::get('/embed/youtube-subscribers/{channelId}', [YouTubeSubscriberController::class, 'embed'])
@@ -1133,12 +1133,12 @@ Route::get('/tools/youtube-views/{videoId}', [YouTubeViewCounterController::clas
     ->name('youtube-views.show');
 
 Route::get('/api/tools/youtube-views/search', [YouTubeViewCounterController::class, 'lookup'])
-    ->middleware('throttle:180,1')
+    ->middleware('throttle:site-route')
     ->name('youtube-views.lookup');
 
 Route::get('/api/tools/youtube-views/{videoId}', [YouTubeViewCounterController::class, 'stats'])
     ->where('videoId', '[A-Za-z0-9_-]{11}')
-    ->middleware('throttle:60,1')
+    ->middleware('throttle:site-route')
     ->name('youtube-views.stats');
 
 Route::get('/embed/youtube-views/{videoId}', [YouTubeViewCounterController::class, 'embed'])
@@ -1164,18 +1164,18 @@ Route::get('/tools/vocal-remover/csrf', function () {
         ->header('Cache-Control', 'private, no-store, no-cache, must-revalidate')
         ->header('Pragma', 'no-cache')
         ->header('Vary', 'Cookie');
-})->middleware('throttle:120,1')->name('vocal-remover.csrf');
+})->middleware('throttle:site-route')->name('vocal-remover.csrf');
 Route::post('/tools/vocal-remover/process', [VocalRemoverController::class, 'start'])
-    ->middleware('throttle:30,1')->name('vocal-remover.start');
+    ->middleware('throttle:site-route')->name('vocal-remover.start');
 Route::post('/tools/vocal-remover/upload/{uploadId}/chunk', [VocalRemoverController::class, 'uploadChunk'])
-    ->where('uploadId', '[a-f0-9]{40}')->middleware('throttle:1200,1')->name('vocal-remover.chunk');
+    ->where('uploadId', '[a-f0-9]{40}')->middleware('throttle:site-route')->name('vocal-remover.chunk');
 Route::post('/tools/vocal-remover/upload/{uploadId}/finish', [VocalRemoverController::class, 'finishUpload'])
-    ->where('uploadId', '[a-f0-9]{40}')->middleware('throttle:30,1')->name('vocal-remover.finish');
+    ->where('uploadId', '[a-f0-9]{40}')->middleware('throttle:site-route')->name('vocal-remover.finish');
 Route::get('/tools/vocal-remover/status/{token}', [VocalRemoverController::class, 'status'])
-    ->where('token', '[a-f0-9]{40}')->middleware('throttle:120,1')->name('vocal-remover.status');
+    ->where('token', '[a-f0-9]{40}')->middleware('throttle:site-route')->name('vocal-remover.status');
 Route::get('/tools/vocal-remover/download/{token}/{stem}', [VocalRemoverController::class, 'download'])
     ->where(['token' => '[a-f0-9]{40}', 'stem' => 'vocals|no_vocals'])
-    ->middleware('throttle:60,1')->name('vocal-remover.download');
+    ->middleware('throttle:site-route')->name('vocal-remover.download');
 
 /*
 |--------------------------------------------------------------------------
@@ -1184,9 +1184,9 @@ Route::get('/tools/vocal-remover/download/{token}/{stem}', [VocalRemoverControll
 | Read public TikTok metadata. No private stats or API keys required.
 */
 Route::get('/tools/tiktok-downloader', [TikTokDownloaderController::class, 'index'])->name('tiktok-downloader.index');
-Route::post('/tools/tiktok-downloader/analyze', [TikTokDownloaderController::class, 'analyze'])->middleware('throttle:30,1')->name('tiktok-downloader.analyze');
-Route::post('/tools/tiktok-downloader/prepare', [TikTokDownloaderController::class, 'prepare'])->middleware('throttle:10,1')->name('tiktok-downloader.prepare');
-Route::get('/tools/tiktok-downloader/status/{token}', [TikTokDownloaderController::class, 'status'])->where('token', '[a-f0-9]{40}')->middleware('throttle:120,1')->name('tiktok-downloader.status');
+Route::post('/tools/tiktok-downloader/analyze', [TikTokDownloaderController::class, 'analyze'])->middleware('throttle:site-route')->name('tiktok-downloader.analyze');
+Route::post('/tools/tiktok-downloader/prepare', [TikTokDownloaderController::class, 'prepare'])->middleware('throttle:site-route')->name('tiktok-downloader.prepare');
+Route::get('/tools/tiktok-downloader/status/{token}', [TikTokDownloaderController::class, 'status'])->where('token', '[a-f0-9]{40}')->middleware('throttle:site-route')->name('tiktok-downloader.status');
 Route::get('/tools/tiktok-downloader/download/{token}', [TikTokDownloaderController::class, 'download'])->where('token', '[a-f0-9]{40}')->name('tiktok-downloader.download');
 
 Route::get('/tools/video-optimizer', [VideoOptimizerController::class, 'index'])
@@ -1197,25 +1197,25 @@ Route::post('/tools/video-optimizer', [VideoOptimizerController::class, 'optimiz
     ->name('video-optimizer.optimize');
 
 Route::post('/tools/video-optimizer/zernio/accounts', [VideoPublishController::class, 'accounts'])
-    ->middleware('throttle:15,1')
+    ->middleware('throttle:site-route')
     ->name('video-optimizer.zernio.accounts');
 
 Route::post('/tools/video-optimizer/zernio/publish', [VideoPublishController::class, 'publish'])
-    ->middleware('throttle:5,60')
+    ->middleware('throttle:site-route')
     ->name('video-optimizer.zernio.publish');
 
 Route::get('/tools/video-optimizer/active', [VideoOptimizerController::class, 'active'])
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
     ->name('video-optimizer.active');
 
 Route::get('/tools/video-optimizer/status/{token}', [VideoOptimizerController::class, 'status'])
     ->where('token', '[a-f0-9]{40}')
-    ->middleware('throttle:60,1')
+    ->middleware('throttle:site-route')
     ->name('video-optimizer.status');
 
 Route::get('/tools/video-optimizer/verify/{token}', [VideoOptimizerController::class, 'verify'])
     ->where('token', '[a-f0-9]{40}')
-    ->middleware('throttle:10,1')
+    ->middleware('throttle:site-route')
     ->name('video-optimizer.verify');
 
 Route::get('/tools/video-optimizer/download/{token}', [VideoOptimizerController::class, 'download'])
@@ -1223,11 +1223,11 @@ Route::get('/tools/video-optimizer/download/{token}', [VideoOptimizerController:
     ->name('video-optimizer.download');
 
 Route::get('/tools/tiktok-analyzer', [TikTokAnalyticsController::class, 'video'])
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-analytics.video');
 
 Route::get('/tools/best-upload-times', [TikTokAnalyticsController::class, 'postingTimes'])
-    ->middleware('throttle:20,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-analytics.times');
 
 
@@ -1240,7 +1240,7 @@ Route::post(
     '/tools/tiktok-counter',
     [TikTokCounterController::class, 'lookup']
 )
-    ->middleware('throttle:20,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-counter.lookup');
 
 Route::get(
@@ -1255,7 +1255,7 @@ Route::get(
     [TikTokCounterController::class, 'stats']
 )
     ->whereNumber('videoId')
-    ->middleware('throttle:60,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-counter.stats');
 
 Route::get(
@@ -1263,7 +1263,7 @@ Route::get(
     [TikTokCounterController::class, 'supplemental']
 )
     ->whereNumber('videoId')
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-counter.supplemental');
 
 Route::get(
@@ -1271,7 +1271,7 @@ Route::get(
     [TikTokCounterController::class, 'livecountsCards']
 )
     ->whereNumber('videoId')
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-counter.livecounts-cards');
 
 
@@ -1290,7 +1290,7 @@ Route::post(
     '/tools/tiktok-follower-counter',
     [TikTokCounterController::class, 'followerLookup']
 )
-    ->middleware('throttle:20,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-follower-counter.lookup');
 
 Route::get(
@@ -1304,7 +1304,7 @@ Route::get(
     '/api/tools/tiktok-follower-counter/search',
     [TikTokCounterController::class, 'followerSearch']
 )
-    ->middleware('throttle:180,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-follower-counter.search');
 
 Route::get(
@@ -1312,7 +1312,7 @@ Route::get(
     [TikTokCounterController::class, 'followerCards']
 )
     ->where('username', '[A-Za-z0-9._]{1,24}')
-    ->middleware('throttle:30,1')
+    ->middleware('throttle:site-route')
     ->name('tiktok-follower-counter.livecounts-cards');
 
 /*
@@ -1405,7 +1405,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:60,1')
+        ->middleware('throttle:site-route')
 
         ->name('login-approval.pending');
 
@@ -1419,7 +1419,7 @@ Route::middleware('auth')->group(function () {
 
         ->whereUuid('challenge')
 
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:site-route')
 
         ->name('login-approval.respond');
 
@@ -1499,7 +1499,7 @@ Route::middleware('auth')->group(function () {
 
             ->whereNumber('image')
 
-            ->middleware('throttle:60,1')
+            ->middleware('throttle:site-route')
 
             ->name('images.process');
 
@@ -1655,7 +1655,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('two-factor.enable');
 
@@ -1667,7 +1667,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('two-factor.confirm');
 
@@ -1679,7 +1679,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('two-factor.cancel');
 
@@ -1691,7 +1691,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:site-route')
 
         ->name('two-factor.recovery-codes');
 
@@ -1703,7 +1703,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:site-route')
 
         ->name('two-factor.disable');
 
@@ -1725,7 +1725,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('x.link');
 
@@ -1791,7 +1791,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:site-route')
 
         ->name('gmail.connect');
 
@@ -1813,7 +1813,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:30,1')
+        ->middleware('throttle:site-route')
 
         ->name('gmail.callback');
 
@@ -1835,7 +1835,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:60,1')
+        ->middleware('throttle:site-route')
 
         ->name('gmail.inbox');
 
@@ -1857,7 +1857,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:60,1')
+        ->middleware('throttle:site-route')
 
         ->name('gmail.show');
 
@@ -1879,7 +1879,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:site-route')
 
         ->name('gmail.send');
 
@@ -1901,7 +1901,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('gmail.disconnect');
 
@@ -1949,7 +1949,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:site-route')
 
         ->name('account.recovery-email.send');
 
@@ -1969,7 +1969,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('account.recovery-email.verify.submit');
 
@@ -1981,7 +1981,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:site-route')
 
         ->name('account.recovery-email.resend');
 
@@ -1993,7 +1993,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:5,1')
+        ->middleware('throttle:site-route')
 
         ->name('account.recovery-email.destroy');
 
@@ -2015,7 +2015,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:10,1')
+        ->middleware('throttle:site-route')
 
         ->name('account.password.update');
 
@@ -2045,7 +2045,7 @@ Route::middleware('auth')->group(function () {
 
     )
 
-        ->middleware('throttle:20,1')
+        ->middleware('throttle:site-route')
 
         ->name('checkout.submit');
 
