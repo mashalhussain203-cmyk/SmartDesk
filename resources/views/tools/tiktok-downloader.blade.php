@@ -889,11 +889,10 @@
             var response = await request(url);
             if (response.status === 'ready' && response.download_url) {
                 busy(false);
-                showMessage('Je bestand staat klaar. Tik op Bestand opslaan.', false);
-                save.href = response.download_url;
-                save.hidden = false;
-                saveHint.hidden = false;
-                save.focus();
+                save.hidden = true;
+                saveHint.hidden = true;
+                showMessage('Download gestart. Je bestand wordt direct opgeslagen.', false);
+                window.location.assign(response.download_url);
                 return;
             }
             if (response.status === 'failed') throw new Error(response.message || 'Download mislukt.');
