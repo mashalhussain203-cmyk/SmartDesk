@@ -375,7 +375,7 @@
  function formatCount(value){const n=Number(value||0);if(!n)return '';if(n>=1000000)return (n/1000000).toFixed(1).replace('.0','')+'M';if(n>=1000)return (n/1000).toFixed(1).replace('.0','')+'K';return String(n);}
  function updateSelected(){
   const value=qualitySelect.value;
-  if(value==='audio'){bitrateWrap.style.display='block';formatDescription.textContent='MP3 · '+bitrateSelect.value+' kbps';cardDownload.onclick=()=>startDownload({label:'MP3 '+bitrateSelect.value+' kbps',format:'mp3',quality:null,bitrate:Number(bitrateSelect.value)},cardDownload);return;}
+  if(value==='audio'){bitrateWrap.style.display='none';formatDescription.textContent='MP3 · '+bitrateSelect.value+' kbps';cardDownload.onclick=()=>startDownload({label:'MP3 '+bitrateSelect.value+' kbps',format:'mp3',quality:null,bitrate:Number(bitrateSelect.value)},cardDownload);return;}
   bitrateWrap.style.display='none';
   const q=Number(value||qualities[0]||0),label=q>=2160?'4K':q>=1440?'2K':q>=1080?'FHD':q>=720?'HD':q+'p';
   const size=currentSizes[q];formatDescription.textContent='MP4 · '+label+(size&&size.bytes?' · '+(size.approx?'~':'')+(Number(size.bytes)/1000000).toFixed(2)+' MB':'');
