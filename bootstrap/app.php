@@ -106,7 +106,7 @@ return Application::configure(
                     if ($request->expectsJson() || $request->ajax()) {
                         return response()->json([
                             'message' => $message,
-                            'retry_after' => max(1, (int) $exception->getHeaders()['Retry-After'] ?? 60),
+                            'retry_after' => max(1, (int) ($exception->getHeaders()['Retry-After'] ?? 60)),
                         ], 429, ['Cache-Control' => 'no-store']);
                     }
 
