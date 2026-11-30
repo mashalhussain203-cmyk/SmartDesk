@@ -111,7 +111,7 @@ def modes_for(info):
 
 
 def write_status(directory, status, **extras):
-    data = {"status": status, "updated_at": int(time()), **extras}
+    data = {"status": status, "updated_at": int(time.time()), **extras}
     temp = directory / "status.json.tmp"
     temp.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     os.replace(temp, directory / "status.json")
