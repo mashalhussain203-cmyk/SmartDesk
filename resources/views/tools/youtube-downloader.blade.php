@@ -117,9 +117,8 @@
 .yd-process{color:#c6a17d!important}.yd-another:hover{border-color:#bd8957!important}.yd-howto h2{color:#f2e3d2!important}
 @media(max-width:620px){.ytd-page{padding:30px 13px 65px!important}.ytd-hero{margin-bottom:20px!important}.ytd-panel{border-radius:18px!important}}
 
-@endpush
-
 </style>
+@endpush
 
 @section('content')
 
