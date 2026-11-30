@@ -30,3 +30,8 @@
 #msHome .ms-proof-item:nth-child(2){color:#e8c19a}
 #msHome .ms-proof-item:nth-child(3){color:#c9b29f}
 @media(max-width:640px){#msHome .ms-proof{display:grid;grid-template-columns:1fr 1fr;gap:8px}#msHome .ms-proof-item{border-radius:11px;text-align:center;padding:11px 8px}#msHome .ms-proof-item:nth-child(3){grid-column:1/-1}}
+
+/* Upload panel metadata: centered directly above the intake window */
+#msHome .ms-proof--upload{justify-content:center;text-align:center;margin:0 0 16px;gap:8px}
+#msHome .ms-studio-wrap{position:relative}
+@media(max-width:640px){#msHome .ms-proof--upload{grid-template-columns:1fr 1fr;margin-bottom:12px}#msHome .ms-proof--upload .ms-proof-item:nth-child(3){grid-column:1/-1}}
