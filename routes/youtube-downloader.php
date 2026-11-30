@@ -8,6 +8,8 @@ use Symfony\Component\Process\Process;
 
 // Public YouTube URL workflow, using the same Playwright browser-worker pattern as Live Counts.
 Route::get('/tools/youtube-downloader', [YouTubeDownloaderController::class, 'index'])->name('youtube-downloader.index');
+Route::get('/tools/youtube-to-mp3', fn () => view('tools.youtube-downloader', ['pageMode' => 'mp3']))->name('youtube-downloader.mp3');
+Route::get('/tools/youtube-to-mp4', fn () => view('tools.youtube-downloader', ['pageMode' => 'mp4']))->name('youtube-downloader.mp4');
 Route::post('/tools/youtube-downloader/analyze', [YouTubeDownloaderController::class, 'analyze'])->middleware('throttle:8,1')->name('youtube-downloader.analyze');
 Route::post('/tools/youtube-downloader/prepare', [YouTubeDownloaderController::class, 'prepare'])->middleware('throttle:30,1')->name('youtube-downloader.prepare');
 Route::get('/tools/youtube-downloader/status/{token}', [YouTubeDownloaderController::class, 'status'])->where('token', '[a-f0-9]{40}')->middleware('throttle:60,1')->name('youtube-downloader.status');
