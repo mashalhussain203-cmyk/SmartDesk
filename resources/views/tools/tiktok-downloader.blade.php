@@ -752,7 +752,8 @@
     var saveHint = document.getElementById('ttd-save-hint');
     var currentToken = null;
     var polling = null;
-    var csrf = @json(csrf_token());
+    var csrfMeta = document.querySelector('meta[name="csrf-token"]');
+    var csrf = csrfMeta ? csrfMeta.getAttribute('content') : @json(csrf_token());
     var analyzeUrl = @json(route('tiktok-downloader.analyze'));
     var prepareUrl = @json(route('tiktok-downloader.prepare'));
     var labelMap = {
@@ -782,17 +783,62 @@
         document.getElementById('ttd-paste').disabled = value;
         formats.querySelectorAll('button').forEach(function (button) { button.disabled = value; });
     }
-    async function request(url, body) {
+    async function refreshCsrfToken() {
+        var response = await fetch(window.location.pathname + window.location.search, {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'no-store',
+            headers: {'Accept': 'text/html', 'X-Requested-With': 'XMLHttpRequest'}
+        });
+
+        if (!response.ok) return false;
+
+        var html = await response.text();
+        var parsed = new DOMParser().parseFromString(html, 'text/html');
+        var freshMeta = parsed.querySelector('meta[name="csrf-token"]');
+        var freshToken = freshMeta ? freshMeta.getAttribute('content') : null;
+
+        if (!freshToken) return false;
+
+        csrf = freshToken;
+        if (csrfMeta) csrfMeta.setAttribute('content', freshToken);
+        return true;
+    }
+
+    async function request(url, body, retryAfterRefresh) {
         var response = await fetch(url, {
             method: body ? 'POST' : 'GET',
             credentials: 'same-origin',
-            headers: Object.assign({'Accept': 'application/json'}, body ? {'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf} : {}),
+            cache: 'no-store',
+            headers: Object.assign(
+                {'Accept': 'application/json'},
+                body ? {'Content-Type': 'application/json', 'X-CSRF-TOKEN': csrf} : {}
+            ),
             body: body ? JSON.stringify(body) : undefined
         });
+
+        if (response.status === 419 && body && retryAfterRefresh !== false) {
+            var refreshed = false;
+            try { refreshed = await refreshCsrfToken(); } catch (_) { refreshed = false; }
+
+            if (refreshed) {
+                return request(url, body, false);
+            }
+
+            throw new Error('Je sessie is verlopen. Vernieuw de pagina en probeer opnieuw.');
+        }
+
         var data;
         try { data = await response.json(); }
-        catch (_) { throw new Error('De server gaf geen geldig antwoord.'); }
-        if (!response.ok) throw new Error(data.message || 'Er ging iets mis. Probeer opnieuw.');
+        catch (_) { throw new Error('De aanvraag kon niet worden verwerkt. Probeer het opnieuw.'); }
+
+        if (!response.ok) {
+            if (response.status === 419) {
+                throw new Error('Je sessie is vernieuwd. Tik nog een keer op Download.');
+            }
+            throw new Error(data.message || 'Dat lukte niet. Probeer het zo opnieuw.');
+        }
+
         return data;
     }
     function render(data) {
