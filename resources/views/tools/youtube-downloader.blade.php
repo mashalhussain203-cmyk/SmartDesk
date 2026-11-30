@@ -137,7 +137,7 @@
 <main class="ytd-page"><div class="ytd-wrap"><nav class="ytd-sitebar" aria-label="YouTube tools"><a class="ytd-brand" href="{{ route('youtube-downloader.index') }}"><span class="ytd-brand-mark">MS</span><span>MASHAL STUDIO<small>MEDIA TOOLS</small></span></a><div class="ytd-site-links"><a class="active" href="#ytd-converter">Downloader</a><a href="#ytd-converter" data-ytd-mode="mp3">YouTube naar MP3</a><a href="#ytd-converter" data-ytd-mode="mp4">YouTube naar MP4</a></div><a class="ytd-back" href="{{ route('live-counts.index') }}">← CREATOR TOOLS</a></nav>
 <header class="ytd-hero"><div class="ytd-pill">MASHAL STUDIO · CREATOR TOOLS / 02</div><h1 class="ytd-title">YouTube <span>Downloader.</span></h1><p class="ytd-sub">Plak een openbare YouTube-link. Bekijk de werkelijk beschikbare kwaliteiten en start je MP4- of MP3-download direct vanuit Mashal Studio.</p></header>
 <section class="ytd-panel" id="ytd-converter" aria-label="YouTube downloader"><div class="ytd-section-kicker">01 / VIDEO EXTRACTION · PUBLIC LINKS</div><h2 style="margin:0 0 16px;font-size:clamp(21px,3vw,28px)">Plak je YouTube-link</h2>
-<form id="ytd-form">@csrf<div class="ytd-inputrow"><label for="ytd-url" style="display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">YouTube link</label><input class="ytd-input" id="ytd-url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="url" required><button class="ytd-utility" id="ytd-paste" type="button">Plakken</button><button class="ytd-utility" id="ytd-clear" type="button">Wissen</button><button class="ytd-btn" id="ytd-submit" type="submit">Download</button></div><div class="ytd-inputrow" style="margin-top:10px;gap:10px"><select class="ytd-input" id="ytd-source-format" aria-label="Downloadformaat" style="flex:1"><option value="mp4">MP4-video</option><option value="mp3">MP3-audio</option></select><select class="ytd-input" id="ytd-source-quality" aria-label="Videokwaliteit" style="flex:1"><option value="480p">480p · aanbevolen</option><option value="720p">720p · HD</option><option value="1080p">1080p · Full HD</option><option value="360p">360p</option><option value="240p">240p</option></select></div><p class="ytd-hint">YouTube-video’s · Shorts · youtu.be-links. Kies MP4 of MP3 en de gewenste kwaliteit.</p><p class="ytd-hint" style="color:#d2ae88!important">Let op: externe downloadkosten in credits. MP3 en maximaal 480p: 1 credit per begonnen minuut; 720p/1080p: 4 credits per begonnen minuut.</p><p class="ytd-hint" style="text-align:center;margin-top:14px"></p></form>
+<form id="ytd-form">@csrf<div class="ytd-inputrow"><label for="ytd-url" style="display:block;position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">YouTube link</label><input class="ytd-input" id="ytd-url" type="url" placeholder="https://www.youtube.com/watch?v=…" autocomplete="url" required><button class="ytd-utility" id="ytd-paste" type="button">Plakken</button><button class="ytd-utility" id="ytd-clear" type="button">Wissen</button><button class="ytd-btn" id="ytd-submit" type="submit">Download</button></div><p class="ytd-hint">YouTube-video’s · Shorts · youtu.be-links. Plak de URL en analyseer de beschikbare formaten.</p><p class="ytd-hint" style="text-align:center;margin-top:14px"></p></form>
 <p class="ytd-error" id="ytd-error" role="alert"></p>
 <div id="ytd-entry-stage"><p class="ytd-hint" style="margin:0;text-align:right">GEEN ACCOUNT NODIG · DIRECTE ANALYSE</p></div>
 <div class="ytd-result" id="ytd-result">
@@ -238,7 +238,7 @@
  const pasteButton=document.getElementById('ytd-paste'),clearButton=document.getElementById('ytd-clear'),anotherButton=document.getElementById('ytd-another');
  pasteButton.addEventListener('click',async()=>{try{const value=await navigator.clipboard.readText();if(value){input.value=value;input.focus();}}catch(_){showError('Plakken is niet beschikbaar. Houd het invoerveld ingedrukt en kies Plak.');}});
  clearButton.addEventListener('click',()=>{input.value='';input.focus();error.classList.remove('show');result.classList.remove('show');entryStage.style.display='block';status.textContent='';});
- anotherButton.addEventListener('click',()=>{input.value='';result.classList.remove('show');entryStage.style.display='block';form.style.display='block';document.getElementById('ytd-preview-image').style.display='';error.classList.remove('show');status.textContent='';submit.disabled=false;submit.textContent='Download';input.focus();window.scrollTo({top:0,behavior:'smooth'});});
+ anotherButton.addEventListener('click',()=>{input.value='';token=null;qualities=[];result.classList.remove('show');entryStage.style.display='block';form.style.display='block';document.querySelector('.ytd-hint').style.display='block';error.classList.remove('show');status.textContent='';submit.disabled=false;submit.textContent='Download';input.focus();window.scrollTo({top:0,behavior:'smooth'});});
  const bestWrap=document.getElementById('ytd-best-wrap'), bestButton=document.getElementById('ytd-best-button'), bestLabel=document.getElementById('ytd-best-label');
 
  const fileInput=document.getElementById('ytd-file'), fileAnalyze=document.getElementById('ytd-file-analyze');
@@ -295,54 +295,73 @@
   finally{uploadBusy=false;fileDownload.disabled=false;syncFileFormat();}
  });
 
- let busy=false;
- form.addEventListener('submit',async e=>{
-  e.preventDefault();if(busy)return;
-  error.classList.remove('show');result.classList.remove('show');status.textContent='Downloadopdracht wordt aangemaakt…';
-  submit.disabled=true;submit.textContent='Starten…';busy=true;
-  const format=sourceFormat.value||'mp4',quality=sourceQuality.value||'480p';
+ let token=null, qualities=[], hasAudio=false, mode='video', busy=false, currentDuration=0, currentViews=null, currentLikes=null, currentComments=null, currentSizes={};
+ const showError=(message)=>{error.textContent=message;error.classList.add('show');};
+ const duration=(s)=>{s=Number(s||0);if(!s)return '';const h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;return [h,m,sec].map((n,i)=>i===0&&h===0?null:String(n).padStart(2,'0')).filter(Boolean).join(':');};
+ const qualitySelect=document.getElementById('ytd-quality-select'), cardDownload=document.getElementById('ytd-card-download'), formatDescription=document.getElementById('ytd-format-description');
+ const bitrateWrap=document.getElementById('ytd-bitrate-wrap'), bitrateSelect=document.getElementById('ytd-bitrate-select'), thumbnailDownload=document.getElementById('ytd-thumbnail-download');
+ const render=()=>{
+  qualitySelect.innerHTML='';
+  qualities.slice().sort((a,b)=>b-a).forEach(q=>{const option=document.createElement('option');option.value=String(q);const size=currentSizes[q];option.textContent=q+'p · MP4'+(q>=2160?' · 4K':q>=1440?' · 2K':q>=1080?' · FHD':q>=720?' · HD':'')+(size&&size.bytes?' · '+(size.approx?'~':'')+(Number(size.bytes)/1000000).toFixed(2)+' MB':'');qualitySelect.appendChild(option);});
+  if(hasAudio){const audio=document.createElement('option');audio.value='audio';audio.textContent='Audio · MP3';qualitySelect.appendChild(audio);}
+  updateSelected();
+  const stats=document.getElementById('ytd-stats');stats.innerHTML='';
+  [[ '◷',duration(currentDuration) ],[ '◉',formatCount(currentViews) ],[ '♡',formatCount(currentLikes) ],[ '◯',formatCount(currentComments) ]].forEach(([icon,value])=>{if(!value)return;const item=document.createElement('span');item.className='yd-stat';item.textContent=icon+' '+value;stats.appendChild(item);});
+ };
+ function formatCount(value){const n=Number(value||0);if(!n)return '';if(n>=1000000)return (n/1000000).toFixed(1).replace('.0','')+'M';if(n>=1000)return (n/1000).toFixed(1).replace('.0','')+'K';return String(n);}
+ function updateSelected(){
+  const value=qualitySelect.value;
+  if(value==='audio'){bitrateWrap.style.display='block';formatDescription.textContent='MP3 · '+bitrateSelect.value+' kbps';cardDownload.onclick=()=>startDownload({label:'MP3 '+bitrateSelect.value+' kbps',format:'mp3',quality:null,bitrate:Number(bitrateSelect.value)},cardDownload);return;}
+  bitrateWrap.style.display='none';
+  const q=Number(value||qualities[0]||0),label=q>=2160?'4K':q>=1440?'2K':q>=1080?'FHD':q>=720?'HD':q+'p';
+  const size=currentSizes[q];formatDescription.textContent='MP4 · '+label+(size&&size.bytes?' · '+(size.approx?'~':'')+(Number(size.bytes)/1000000).toFixed(2)+' MB':'');
+  cardDownload.onclick=()=>startDownload({label:q+'p',format:'mp4',quality:q},cardDownload);
+ }
+ qualitySelect.addEventListener('change',updateSelected);
+ bitrateSelect.addEventListener('change',updateSelected);
+
+ document.querySelectorAll('.ytd-tab').forEach(t=>t.addEventListener('click',()=>{mode=t.dataset.mode;render();}));
+ async function startDownload(item,button){
+  if(busy||!token)return;busy=true;cardDownload.disabled=true;button.textContent='Starten…';status.textContent='Download wordt voorbereid…';document.getElementById('ytd-process').textContent='Needs processing';
   try{
-   const response=await fetchWithCsrf(@json(route('youtube-downloader.analyze')),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({url:input.value.trim(),format,quality})});
-   let data={};try{data=await response.json();}catch(_){}
-   if(!response.ok)throw new Error(data.message||'De download kon niet worden gestart.');
-   if(!data.status_url)throw new Error('De downloadservice gaf geen statuslink terug.');
-   form.style.display='none';entryStage.style.display='none';result.classList.add('show');
-   document.getElementById('ytd-video-title').textContent='Download wordt voorbereid';
-   document.getElementById('ytd-preview-image').style.display='none';document.querySelector('.yd-video-image').style.display='none';document.querySelector('.yd-card .yd-select-wrap').style.display='none';
-   document.getElementById('ytd-stats').innerHTML='';
-   document.getElementById('ytd-process').textContent='In wachtrij';
-   document.getElementById('ytd-format-description').textContent=format.toUpperCase()+(format==='mp4'?' · '+quality:' · audio');
-   status.textContent='De externe dienst haalt de video op. Dit kan enkele minuten duren.';
-   result.scrollIntoView({behavior:'smooth',block:'start'});
-   let ready=false;
-   for(let i=0;i<240;i++){
-    await new Promise(resolve=>setTimeout(resolve,3000));
-    const poll=await window['fetch'](data.status_url,{credentials:'same-origin',cache:'no-store',headers:{'Accept':'application/json'}});
-    let state={};try{state=await poll.json();}catch(_){throw new Error('De downloadstatus is ongeldig (HTTP '+poll.status+').');}
-    if(!poll.ok)throw new Error(state.message||'Downloadstatus kon niet worden opgehaald.');
-    if(state.status==='failed')throw new Error(state.message||'De download is mislukt.');
-    if(state.status==='awaiting_credits'){status.textContent=state.message||'Wacht op SocialKit-tegoed…';document.getElementById('ytd-process').textContent='Tegoed nodig';}
+   const body=new FormData();body.append('_token',csrf);body.append('token',token);body.append('format',item.format);if(item.quality)body.append('quality',String(item.quality));if(item.bitrate)body.append('bitrate',String(item.bitrate));
+   const response=await fetchWithCsrf(@json(route('youtube-downloader.prepare')),{method:'POST',headers:{'Accept':'application/json','X-CSRF-TOKEN':csrf},body});
+   const data=await response.json();if(!response.ok)throw new Error(data.message||'Download kon niet starten.');
+   status.textContent='Video wordt verwerkt. Dit kan even duren…';document.getElementById('ytd-process').textContent='Processing…';
+   let finished=false;
+   for(let i=0;i<180;i++){
+    await new Promise(resolve=>setTimeout(resolve,2000));
+    const poll=await fetchWithCsrf(data.status_url,{headers:{'Accept':'application/json'},credentials:'same-origin',cache:'no-store'});
+    let state={};try{state=await poll.json();}catch(_){throw new Error('De server gaf geen geldige downloadstatus terug (HTTP '+poll.status+').');}
+    if(!poll.ok)throw new Error(state.message||'Downloadstatus kon niet worden opgehaald (HTTP '+poll.status+').');
+    if(state.status==='failed')throw new Error(state.message||'Download mislukt.');
     if(state.status==='queued'||state.status==='processing'){
-     status.textContent=state.status==='queued'?'Je download staat in de wachtrij…':'Video wordt verwerkt door de downloadservice…';
-     document.getElementById('ytd-process').textContent=state.status==='queued'?'Wachtrij':'Bezig…';
+     status.textContent=state.status==='queued'?'Download staat in de wachtrij…':'Video wordt verwerkt…';
+     document.getElementById('ytd-process').textContent=state.status==='queued'?'Queued…':'Processing…';
     }
-    if(state.status==='ready'&&state.download_url){
-     document.getElementById('ytd-video-title').textContent=state.title||'Je download is gereed';
-     document.getElementById('ytd-format-description').textContent=(state.format||format).toUpperCase()+(state.quality?' · '+state.quality:'')+(state.file_size?' · '+state.file_size:'');
-     const stats=document.getElementById('ytd-stats');stats.innerHTML='';
-     [[state.quality?'Kwaliteit '+state.quality:'',state.file_size||''],[state.duration?duration(state.duration):'',state.credits_cost!=null?'Kosten '+state.credits_cost+' credits':'']].forEach(pair=>pair.forEach(value=>{if(value){const s=document.createElement('span');s.className='yd-stat';s.textContent=value;stats.appendChild(s);}}));
-     status.textContent='Klaar. Je bestand wordt nu gedownload. De downloadlink is tijdelijk beschikbaar.';
-     document.getElementById('ytd-process').textContent='Gereed';
-     const link=state.download_url; if(!/^https:\/\/socialkit-downloads\.s3\.amazonaws\.com\//i.test(link))throw new Error('De downloadservice gaf een ongeldige downloadlink terug.');
-     ready=true;window.location.assign(link);break;
-    }
+    if(state.status==='ready'&&state.download_url){window.location.assign(state.download_url);status.textContent='Bestand klaar — de download wordt geopend.';document.getElementById('ytd-process').textContent='Ready';finished=true;break;}
    }
-   if(!ready)throw new Error('De verwerking duurt langer dan verwacht. Je kunt later opnieuw proberen.');
-  }catch(err){
-   const message=err&&err.message?err.message:'Download mislukt.';
-   status.textContent=message;document.getElementById('ytd-process').textContent='Niet gelukt';showError(message);
+   if(!finished)throw new Error('De download duurt te lang. Probeer het opnieuw.');
+  }catch(e){
+   const message=e&&e.message?e.message:'Download mislukt.';
+   status.textContent=message;
+   document.getElementById('ytd-process').textContent='Download mislukt';
+   showError(message);
    error.scrollIntoView({behavior:'smooth',block:'center'});
-  }finally{busy=false;submit.disabled=false;submit.textContent='Download';}
+  }
+  finally{busy=false;cardDownload.disabled=false;button.textContent='↓ Opnieuw proberen';}
+ }
+ form.addEventListener('submit',async e=>{
+  e.preventDefault();error.classList.remove('show');result.classList.remove('show');status.textContent='YouTube-formaten ophalen…';submit.disabled=true;submit.textContent='Analyseren…';token=null;
+  try{
+   const response=await fetchWithCsrf(@json(route('youtube-downloader.analyze')),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({url:input.value.trim()})});
+   const data=await response.json();if(!response.ok)throw new Error(data.message||'De YouTube-link kon niet worden geanalyseerd.');
+   token=data.token;qualities=data.qualities||[];hasAudio=!!data.has_audio;currentDuration=Number(data.duration||0);currentViews=data.view_count;currentLikes=data.like_count;currentComments=data.comment_count;currentSizes=data.quality_sizes||{};
+   document.getElementById('ytd-preview-image').src=data.thumbnail||'';document.getElementById('ytd-video-title').textContent=data.title||'YouTube-video';
+   thumbnailDownload.style.display=data.thumbnail?'block':'none';thumbnailDownload.href=data.thumbnail||'#';thumbnailDownload.download='mashal-studio-youtube-thumbnail.jpg';
+   mode='video';render();entryStage.style.display='none';form.style.display='none';document.querySelector('.ytd-hint').style.display='none';result.classList.add('show');status.textContent=qualities.length+' beschikbare videokwaliteiten gevonden'+(hasAudio?' · audio beschikbaar':'');result.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(e){status.textContent='';showError(e.message||'Er ging iets mis.');}
+  finally{submit.disabled=false;submit.textContent='Download';}
  });
 })();
 </script>
