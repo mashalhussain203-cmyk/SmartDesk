@@ -315,3 +315,27 @@
 #msHome .ms-upload-empty p { color: #b8a48e !important; }
 #msHome .ms-dropzone:before { border-color: rgba(211,181,143,.11) !important; }
 #msHome .ms-dropzone:after { color: #c6a987 !important; }
+
+
+/* PERSONAL WORKSPACE ACTIONS — force both account/library buttons to walnut brown
+   in every interaction state (normal, hover, focus, active and visited). */
+#msHome .ms-workspace-actions a.ms-button,
+#msHome .ms-workspace-actions a.ms-button:link,
+#msHome .ms-workspace-actions a.ms-button:visited,
+#msHome .ms-workspace-actions a.ms-button:focus,
+#msHome .ms-workspace-actions a.ms-button:focus-visible,
+#msHome .ms-workspace-actions a.ms-button:active,
+#msHome .ms-workspace-actions a.ms-button:hover {
+    color: #fff7ec !important;
+    background: linear-gradient(135deg, #5b402c 0%, #302219 100%) !important;
+    border: 1px solid #8a6949 !important;
+    box-shadow: 6px 6px 0 #c6ad90, inset 0 1px rgba(255,255,255,.09) !important;
+    text-decoration: none !important;
+}
+#msHome .ms-workspace-actions a.ms-button:hover,
+#msHome .ms-workspace-actions a.ms-button:focus-visible {
+    background: linear-gradient(135deg, #79583b 0%, #493425 100%) !important;
+    border-color: #b18b62 !important;
+    transform: translate(2px,2px) !important;
+    box-shadow: 4px 4px 0 #c6ad90 !important;
+}
