@@ -221,12 +221,11 @@ final class TikTokDownloaderController extends Controller
             return null;
         }
 
-        // Canonicalize photo posts to the video route and remove tracking parameters.
-        if (preg_match('~^/@([^/]+)/photo/([0-9]{10,25})(?:/|$)~', $path, $photoMatch)) {
-            $input = 'https://www.tiktok.com/@'.$photoMatch[1].'/video/'.$photoMatch[2];
-        } else {
-            $input = 'https://www.tiktok.com'.$path;
-        }
+        // Keep TikTok's original route: /photo/ is handled by gallery-dl.
+        // Preserve short-link hosts so their redirect can resolve normally.
+        $input = $isShort
+            ? 'https://'.$host.$path
+            : 'https://www.tiktok.com'.$path;
 
         return $input;
     }
