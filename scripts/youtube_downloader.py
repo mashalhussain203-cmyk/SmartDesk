@@ -62,7 +62,14 @@ def youtube_client_variants():
     mweb,tv,web_safari. Keep individual clients as fallbacks so a client
     capability change does not prevent other public clients from being tried.
     """
-    return [["mweb", "tv", "web_safari"]]
+    return [
+        ["mweb", "tv", "web_safari"],
+        ["mweb"],
+        ["tv"],
+        ["web_safari"],
+        ["android_vr"],
+        ["ios"],
+    ]
 
 
 def is_bot_challenge(error):
