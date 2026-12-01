@@ -1732,6 +1732,198 @@
         }
     }
 
+
+    /* Colorlib Login Page V03-inspired Mashal Studio refresh */
+    @property --login-ring-angle {
+        syntax: "<angle>";
+        initial-value: 0deg;
+        inherits: false;
+    }
+
+    .glass-auth-page {
+        min-height: calc(100dvh - 76px) !important;
+        align-items: center !important;
+        background-color: #080a10 !important;
+        background-image:
+            linear-gradient(rgba(147,157,184,.055) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(147,157,184,.055) 1px, transparent 1px),
+            radial-gradient(ellipse at 50% 0%, rgba(84,91,180,.19), transparent 58%),
+            linear-gradient(180deg,#090b12 0%,#070910 100%) !important;
+        background-size: 34px 34px,34px 34px,auto,auto !important;
+        padding: 46px 18px 56px !important;
+    }
+    .glass-bg, .glass-ribbon, .glass-auth-transition-flash,
+    .glass-code-panel, .glass-corner, .glass-fold-seal { display:none !important; }
+    .glass-stage {
+        width: min(100%, 520px) !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+        justify-content: center !important;
+    }
+    .glass-poster-title {
+        margin: 0 0 28px !important;
+        font-size: clamp(29px,5vw,39px) !important;
+        line-height: 1.12 !important;
+        letter-spacing: -.045em !important;
+        font-weight: 750 !important;
+        text-shadow: none !important;
+    }
+    .glass-poster-title span {
+        margin-top: 7px !important;
+        color: #a7a9c7 !important;
+        font-size: 13px !important;
+        font-weight: 500 !important;
+        letter-spacing: .025em !important;
+    }
+    .glass-card-shell {
+        width: min(100%, 456px) !important;
+        border-radius: 20px !important;
+        padding: 1px !important;
+        overflow: visible !important;
+        background: conic-gradient(from var(--login-ring-angle),#766cff,#42c8ee,#8a6cff,#766cff) !important;
+        box-shadow: 0 24px 90px rgba(0,0,0,.52),0 0 42px rgba(92,105,255,.09) !important;
+        animation: loginRingRotate 8s linear infinite !important;
+    }
+    @keyframes loginRingRotate { to { --login-ring-angle: 360deg; } }
+    .glass-card-border {
+        position: relative !important;
+        inset: auto !important;
+        padding: 0 !important;
+        border-radius: 19px !important;
+        background: transparent !important;
+    }
+    .glass-card {
+        border: 0 !important;
+        border-radius: 19px !important;
+        background: linear-gradient(145deg,rgba(19,23,35,.98),rgba(10,13,21,.99)) !important;
+        backdrop-filter: blur(20px) !important;
+        -webkit-backdrop-filter: blur(20px) !important;
+    }
+    .glass-card::before { display:none !important; }
+    .glass-inner { padding: 34px 34px 30px !important; }
+    .glass-icon {
+        width: 43px !important;height:43px !important;margin-bottom:17px !important;
+        border-radius:13px !important;color:#b8b4ff !important;
+        border-color:rgba(143,137,255,.28) !important;
+        background:rgba(122,108,255,.10) !important;
+        box-shadow:0 0 28px rgba(122,108,255,.12) !important;
+    }
+    .glass-heading {
+        color:#f5f6fb !important;font-size:25px !important;
+        font-weight:750 !important;letter-spacing:-.035em !important;
+    }
+    .glass-heading strong { color:#a9a4ff !important; }
+    .glass-description {
+        margin:10px auto 23px !important;color:#9298aa !important;
+        font-size:12px !important;line-height:1.6 !important;
+    }
+    .glass-auth-switch {
+        display:flex !important;gap:7px !important;padding:4px !important;
+        margin:0 0 21px !important;border:1px solid rgba(255,255,255,.075) !important;
+        border-radius:11px !important;background:rgba(0,0,0,.19) !important;
+    }
+    .glass-auth-switch a {
+        flex:1 !important;padding:10px 12px !important;border-radius:8px !important;
+        color:#9298aa !important;font-size:11px !important;font-weight:650 !important;
+        text-align:center !important;text-decoration:none !important;
+    }
+    .glass-auth-switch a.active {
+        color:#f5f4ff !important;background:rgba(126,116,255,.16) !important;
+        box-shadow:inset 0 0 0 1px rgba(151,143,255,.18) !important;
+    }
+    .login-tabs {
+        margin:0 0 19px !important;padding:4px !important;gap:4px !important;
+        border:1px solid rgba(255,255,255,.08) !important;
+        border-radius:11px !important;background:rgba(0,0,0,.22) !important;
+    }
+    .login-tab {
+        min-height:38px !important;border-radius:8px !important;
+        color:#8f95a8 !important;font-size:10px !important;font-weight:650 !important;
+    }
+    .login-tab.active {
+        color:#f1f0ff !important;background:rgba(126,116,255,.16) !important;
+        border-color:rgba(151,143,255,.18) !important;
+    }
+    .glass-field { margin-bottom:16px !important; }
+    .glass-label-row { margin-bottom:7px !important; }
+    .glass-label-row label {
+        color:#c0c4d2 !important;font-size:10px !important;
+        font-weight:650 !important;letter-spacing:.015em !important;
+    }
+    .glass-field-error {font-size:10px !important;}
+    .glass-input {
+        height:48px !important;padding:0 14px !important;
+        border:1px solid rgba(180,190,220,.16) !important;
+        border-radius:10px !important;background:rgba(3,6,13,.48) !important;
+        color:#f5f6fb !important;font-size:13px !important;
+    }
+    .glass-input.with-toggle {padding-right:82px !important;}
+    .glass-input:focus {
+        border-color:rgba(143,137,255,.72) !important;
+        box-shadow:0 0 0 3px rgba(122,108,255,.13) !important;
+        background:rgba(8,10,20,.78) !important;
+    }
+    .glass-input::placeholder {color:#687086 !important;}
+    .glass-password-toggle {
+        right:7px !important;height:32px !important;padding:0 10px !important;
+        border:1px solid rgba(255,255,255,.09) !important;
+        border-radius:7px !important;color:#b9b7dc !important;
+        background:#171b2a !important;font-size:10px !important;
+    }
+    .login-options {margin:3px 0 18px !important;gap:12px !important;}
+    .login-remember {color:#9ba1b2 !important;font-size:10px !important;}
+    .login-remember input {accent-color:#8980ff !important;}
+    .glass-small-link {color:#aaa4ff !important;font-size:10px !important;}
+    .glass-primary {
+        min-height:48px !important;border-radius:10px !important;
+        background:linear-gradient(105deg,#7770f5,#4f9de8) !important;
+        box-shadow:0 9px 24px rgba(82,91,221,.23),inset 0 1px rgba(255,255,255,.22) !important;
+        font-size:12px !important;font-weight:750 !important;
+    }
+    .glass-secondary {
+        min-height:42px !important;border-radius:9px !important;
+        border-color:rgba(143,137,255,.25) !important;color:#c1bdff !important;
+        background:rgba(122,108,255,.10) !important;font-size:10px !important;
+    }
+    .glass-divider {margin:20px 0 !important;color:#777f93 !important;font-size:9px !important;}
+    .login-passwordless-card {
+        padding:14px !important;border-color:rgba(255,255,255,.09) !important;
+        border-radius:12px !important;background:rgba(0,0,0,.18) !important;
+    }
+    .login-passwordless-copy strong {font-size:11px !important;color:#e5e7f0 !important;}
+    .login-passwordless-copy span {font-size:9px !important;color:#8f96a9 !important;}
+    .login-passwordless-form .glass-input {height:42px !important;}
+    .login-oauth-grid {gap:9px !important;}
+    .login-oauth {
+        min-height:58px !important;padding:0 12px !important;
+        border-color:rgba(255,255,255,.11) !important;border-radius:10px !important;
+        background:rgba(3,6,13,.38) !important;
+    }
+    .login-oauth:hover {
+        border-color:rgba(143,137,255,.45) !important;
+        background:rgba(122,108,255,.08) !important;
+    }
+    .login-oauth-copy strong {font-size:10px !important;color:#e8eaf3 !important;}
+    .login-oauth-copy span {font-size:8px !important;color:#8991a5 !important;}
+    .login-oauth-icon {width:29px !important;height:29px !important;}
+    .glass-footer {margin-top:19px !important;color:#788095 !important;font-size:10px !important;}
+    .glass-footer a {color:#b4b1d5 !important;}
+    .glass-message {padding:11px 12px !important;border-radius:9px !important;font-size:11px !important;}
+    .login-glass-card {min-height:0 !important;}
+    @media (max-width:540px) {
+        .glass-auth-page {padding:34px 14px 42px !important;min-height:100dvh !important;}
+        .glass-poster-title {margin-bottom:23px !important;font-size:32px !important;}
+        .glass-inner {padding:27px 20px 24px !important;}
+        .glass-heading {font-size:23px !important;}
+        .glass-description {font-size:11px !important;}
+        .login-options {align-items:flex-start !important;flex-direction:column !important;}
+        .login-recovery-links {justify-content:flex-start !important;text-align:left !important;}
+        .login-oauth-grid {grid-template-columns:1fr 1fr !important;}
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .glass-card-shell {animation:none !important;}
+    }
+
 </style>
 @endpush
 
@@ -1751,7 +1943,7 @@
 
     <main class="glass-stage">
         <h1 class="glass-poster-title">
-            {{ __('Glassy Login') }}
+            {{ __('Welcome back') }}
             <span>Mashal Studio</span>
         </h1>
 
