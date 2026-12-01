@@ -31,6 +31,16 @@ class LiveRecordingController extends Controller
         if ($archive->configured()) {
             try {
                 $recordings = $archive->listVideosForAccounts(self::ACCOUNTS);
+                // Use a short-lived URL on the admin page so the browser connects
+                // directly to private object storage, without an extra Laravel hop.
+                foreach ($recordings as &$recording) {
+                    $recording['download_url'] = $archive->downloadUrlForRecording(
+                        $recording['account'],
+                        $recording['filename'],
+                        $recording['key'] ?? null
+                    );
+                }
+                unset($recording);
             } catch (\Throwable $exception) {
                 report($exception);
                 $archiveError = 'De privéopslag is tijdelijk niet bereikbaar.';
