@@ -248,6 +248,119 @@ body:has(.ytd-page) #ytd-quality-select{width:100%;height:39px;padding:0 12px;bo
 body:has(.ytd-page) #ytd-quality-wrap .yd-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
 body:has(.ytd-page) #ytd-bitrate-wrap{display:none!important}
 @media(max-width:520px){body:has(.ytd-page) .ytd-choice-grid{grid-template-columns:1fr 1fr;gap:8px}body:has(.ytd-page) .ytd-choice-field>label:first-child{font-size:10px}}
+
+/* Premium responsive refinement */
+body:has(.ytd-page) .ytd-page{
+  min-height:100svh!important;
+  padding:clamp(34px,6vh,76px) clamp(16px,4vw,36px) 64px!important;
+  background:
+    radial-gradient(ellipse at 50% 4%,rgba(96,105,255,.25),transparent 34rem),
+    radial-gradient(ellipse at 12% 72%,rgba(25,190,202,.13),transparent 28rem),
+    radial-gradient(ellipse at 88% 58%,rgba(127,75,220,.13),transparent 30rem),
+    linear-gradient(135deg,#080b17 0%,#111a35 52%,#071d29 100%)!important;
+}
+body:has(.ytd-page) .ytd-wrap{width:min(100%,920px)!important}
+body:has(.ytd-page) .ytd-hero{margin-bottom:clamp(28px,4vw,42px)!important}
+body:has(.ytd-page) .ytd-title{
+  font-size:clamp(39px,6.1vw,68px)!important;
+  letter-spacing:-.055em!important;
+  line-height:1.04!important;
+  filter:drop-shadow(0 10px 28px rgba(49,135,231,.12));
+}
+body:has(.ytd-page) .ytd-sub{font-size:clamp(13px,1.5vw,16px)!important;color:#c5ccdf!important}
+body:has(.ytd-page) .ytd-hero:after{margin-top:15px!important;padding:6px 12px!important;font-size:10px!important;letter-spacing:.015em}
+body:has(.ytd-page) .ytd-panel#ytd-converter{
+  width:min(100%,700px)!important;
+  padding:clamp(20px,3vw,30px)!important;
+  border:1px solid rgba(255,255,255,.13)!important;
+  border-radius:22px!important;
+  background:linear-gradient(145deg,rgba(17,19,29,.97),rgba(7,9,15,.98))!important;
+  box-shadow:0 28px 90px rgba(0,0,0,.46),0 1px 0 rgba(255,255,255,.07) inset,0 0 55px rgba(80,104,224,.08)!important;
+}
+body:has(.ytd-page) #ytd-form{gap:16px!important}
+body:has(.ytd-page) #ytd-converter .ytd-inputrow{gap:17px!important}
+body:has(.ytd-page) #ytd-url{
+  height:56px!important;padding:0 17px!important;
+  border:1px solid rgba(169,184,220,.2)!important;border-radius:12px!important;
+  background:rgba(4,7,14,.86)!important;
+  font-size:14px!important;letter-spacing:.005em;
+  box-shadow:0 2px 0 rgba(255,255,255,.025) inset,0 8px 22px rgba(0,0,0,.13)!important;
+  transition:border-color .2s,box-shadow .2s,background .2s;
+}
+body:has(.ytd-page) #ytd-url:focus{
+  outline:none!important;border-color:rgba(112,145,255,.8)!important;
+  background:#080d19!important;box-shadow:0 0 0 4px rgba(99,119,255,.14)!important;
+}
+body:has(.ytd-page) .ytd-choice-grid{gap:16px!important}
+body:has(.ytd-page) .ytd-choice-field>label:first-child{margin-bottom:9px!important;color:#c8ccda!important;font-size:11px!important;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+body:has(.ytd-page) #ytd-converter .ytd-tab{
+  min-height:46px!important;border-radius:10px!important;
+  background:rgba(255,255,255,.035)!important;border-color:rgba(255,255,255,.09)!important;
+  font-size:11px!important;letter-spacing:.035em!important;transition:transform .18s,border-color .18s,filter .18s;
+}
+body:has(.ytd-page) #ytd-converter .ytd-tab:hover{transform:translateY(-1px);border-color:rgba(255,255,255,.25)!important}
+body:has(.ytd-page) #ytd-converter .ytd-tab.active{
+  background:linear-gradient(105deg,#7944d5 0%,#4c70df 52%,#12a99e 100%)!important;
+  box-shadow:0 7px 22px rgba(86,91,220,.22),0 1px 0 rgba(255,255,255,.2) inset!important;
+}
+body:has(.ytd-page) #ytd-quality-select{
+  height:46px!important;padding:0 14px!important;border-radius:10px!important;
+  border-color:rgba(255,255,255,.12)!important;background-color:#0b0e18!important;
+  font-size:13px!important;cursor:pointer;
+}
+body:has(.ytd-page) #ytd-submit{
+  min-height:54px!important;border-radius:12px!important;
+  background:linear-gradient(100deg,#7542d4 0%,#4d73e5 52%,#10a99c 100%)!important;
+  box-shadow:0 12px 30px rgba(62,95,215,.24),0 1px 0 rgba(255,255,255,.22) inset!important;
+  font-size:14px!important;letter-spacing:.025em;transition:transform .2s,filter .2s,box-shadow .2s;
+}
+body:has(.ytd-page) #ytd-submit:hover:not(:disabled){
+  transform:translateY(-2px);filter:brightness(1.09);
+  box-shadow:0 17px 36px rgba(62,95,215,.32),0 1px 0 rgba(255,255,255,.24) inset!important;
+}
+body:has(.ytd-page) #ytd-submit:active{transform:translateY(0)}
+body:has(.ytd-page) .ytd-author-card{
+  width:min(100%,360px)!important;margin:26px auto 0!important;padding:19px 22px!important;
+  border:1px solid rgba(255,255,255,.12)!important;border-radius:17px!important;
+  background:linear-gradient(145deg,rgba(15,18,29,.88),rgba(7,9,15,.92))!important;
+  box-shadow:0 18px 55px rgba(0,0,0,.2),0 1px 0 rgba(255,255,255,.05) inset!important;
+}
+body:has(.ytd-page) .ytd-author-avatar{
+  width:48px!important;height:48px!important;border:1px solid rgba(255,255,255,.28);
+  box-shadow:0 7px 22px rgba(94,90,221,.25);font-weight:800;
+}
+body:has(.ytd-page) .ytd-author-card strong{font-size:13px!important;letter-spacing:.015em}
+body:has(.ytd-page) .ytd-author-card small{font-size:10px!important;color:#929bad!important}
+body:has(.ytd-page) .ytd-author-links span{border-color:rgba(255,255,255,.1)!important;background:rgba(255,255,255,.025);font-size:9px!important}
+body:has(.ytd-page) #ytd-error:not(:empty){width:min(100%,700px);margin:14px auto 0!important;border-radius:12px!important}
+body:has(.ytd-page) #ytd-result{width:min(100%,700px);margin:24px auto 0!important}
+body:has(.ytd-page) .yd-card{border-radius:18px!important;background:linear-gradient(145deg,#111521,#090c14)!important;border-color:rgba(255,255,255,.12)!important;box-shadow:0 20px 60px rgba(0,0,0,.24)!important}
+body:has(.ytd-page) .ytd-table-wrap{overflow-x:auto}
+body:has(.ytd-page) button:focus-visible,
+body:has(.ytd-page) a:focus-visible,
+body:has(.ytd-page) select:focus-visible{outline:2px solid #8a9bff!important;outline-offset:3px}
+@media(max-width:600px){
+ body:has(.ytd-page) .ytd-page{padding:30px 14px 42px!important}
+ body:has(.ytd-page) .ytd-hero{margin-bottom:24px!important}
+ body:has(.ytd-page) .ytd-title{font-size:clamp(36px,10.5vw,49px)!important;line-height:1.06!important}
+ body:has(.ytd-page) .ytd-sub{max-width:340px!important;font-size:13px!important}
+ body:has(.ytd-page) .ytd-panel#ytd-converter{padding:19px 16px!important;border-radius:18px!important}
+ body:has(.ytd-page) #ytd-url{height:52px!important;font-size:13px!important}
+ body:has(.ytd-page) .ytd-choice-grid{gap:9px!important}
+ body:has(.ytd-page) #ytd-converter .ytd-tab{min-height:44px!important;padding:0 5px!important;font-size:10px!important}
+ body:has(.ytd-page) #ytd-quality-select{height:44px!important;padding:0 8px!important;font-size:12px!important}
+ body:has(.ytd-page) #ytd-submit{min-height:51px!important}
+ body:has(.ytd-page) .ytd-author-card{margin-top:19px!important;padding:16px!important}
+}
+@media(max-width:360px){
+ body:has(.ytd-page) .ytd-page{padding-right:11px!important;padding-left:11px!important}
+ body:has(.ytd-page) .ytd-panel#ytd-converter{padding:16px 12px!important}
+ body:has(.ytd-page) .ytd-choice-grid{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body:has(.ytd-page) #ytd-submit,body:has(.ytd-page) #ytd-converter .ytd-tab{transition:none!important}
+}
+
 </style>
 @endpush
 
@@ -360,6 +473,7 @@ body:has(.ytd-page) #ytd-bitrate-wrap{display:none!important}
   <div class="ytd-download-dialog-body"><span class="ytd-download-spinner" id="ytd-download-spinner" aria-hidden="true"></span><strong class="ytd-download-dialog-state" id="ytd-download-dialog-state">Download voorbereiden…</strong><p class="ytd-download-dialog-note" id="ytd-download-dialog-note">Je gekozen formaat wordt klaargemaakt. Houd deze pagina open.</p></div>
  </div>
 </div>
+<section class="ytd-author-card" aria-label="Over Mashal Studio"><div class="ytd-author-avatar" aria-hidden="true">M</div><strong>Mashal Hussain</strong><small>Creator · Mashal Studio</small><div class="ytd-author-links"><span>Creator tools</span><span>Made with care</span></div></section>
 </div></main>
 @endsection
 
