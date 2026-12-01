@@ -56,7 +56,7 @@ def write_status(directory, status, **extra):
 
 def youtube_client_variants():
     """Try yt-dlp defaults first, then supported public clients as fallbacks."""
-    return [None, ["web_embedded"], ["android_vr"], ["mweb"], ["ios"]]
+    return [None, ["web_safari"], ["web_embedded"], ["mweb"], ["android_vr"], ["ios"]]
 
 
 def is_bot_challenge(error):
@@ -81,6 +81,7 @@ def extract_info(url):
             "skip_download": True,
             "cachedir": False,
             "socket_timeout": 25,
+            "force_ipv4": True,
             "retries": 1,
             "extractor_retries": 1,
             "ignoreerrors": False,
@@ -215,6 +216,7 @@ def download(url, mode, quality, directory):
                 "noplaylist": True,
                 "cachedir": False,
                 "socket_timeout": 45,
+                "force_ipv4": True,
                 "retries": 3,
                 "fragment_retries": 5,
                 "extractor_retries": 3,
