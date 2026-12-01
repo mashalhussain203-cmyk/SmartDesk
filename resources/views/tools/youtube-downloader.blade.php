@@ -631,19 +631,21 @@ body:has(.ytd-page) .ytd-author-avatar img{display:block;width:100%;height:100%;
    const body=new FormData();body.append('_token',csrf);body.append('token',token);body.append('format',item.format);if(item.quality)body.append('quality',String(item.quality));if(item.bitrate)body.append('bitrate',String(item.bitrate));
    const response=await fetchWithCsrf(@json(route('youtube-downloader.prepare')),{method:'POST',headers:{'Accept':'application/json','X-CSRF-TOKEN':csrf},body});
    const data=await response.json();if(!response.ok)throw new Error(data.message||'Download kon niet starten.');
-   status.textContent='Video wordt verwerkt. Dit kan even duren…';document.getElementById('ytd-process').textContent='Bezig';updateDialog(dialogTitle.textContent,'Download wordt verwerkt…','De server bereidt '+item.label+' voor. Dit kan even duren.');
+   status.textContent='Download gestart — je browser opent de downloadmelding terwijl de server het bestand afrondt.';document.getElementById('ytd-process').textContent='Bezig';
+   const streamTemplate=@json(route('youtube-downloader.stream',['token'=>'__TOKEN__']));
+   window.location.assign(streamTemplate.replace('__TOKEN__',encodeURIComponent(token)));
    let finished=false;
    for(let i=0;i<180;i++){
-    await new Promise(resolve=>setTimeout(resolve,2000));
+    await new Promise(resolve=>setTimeout(resolve,1000));
     const poll=await fetchWithCsrf(data.status_url,{headers:{'Accept':'application/json'},credentials:'same-origin',cache:'no-store'});
     let state={};try{state=await poll.json();}catch(_){throw new Error('De server gaf geen geldige downloadstatus terug (HTTP '+poll.status+').');}
     if(!poll.ok)throw new Error(state.message||'Downloadstatus kon niet worden opgehaald (HTTP '+poll.status+').');
     if(state.status==='failed')throw new Error(state.message||'Download mislukt.');
     if(state.status==='queued'||state.status==='processing'){
-     status.textContent=state.status==='queued'?'Download staat in de wachtrij…':'Video wordt verwerkt…';
-     document.getElementById('ytd-process').textContent=state.status==='queued'?'Wachtrij':'Bezig';updateDialog(dialogTitle.textContent,state.status==='queued'?'Wachten op verwerking…':'Download wordt verwerkt…',state.status==='queued'?'Je download staat in de wachtrij.':'Je gekozen bestand wordt klaargemaakt.');
+     status.textContent=state.status==='queued'?'Download staat in de wachtrij…':'Je download wordt klaargemaakt en verschijnt zodra de server klaar is…';
+     document.getElementById('ytd-process').textContent=state.status==='queued'?'Wachtrij':'Bezig';
     }
-    if(state.status==='ready'&&state.download_url){updateDialog(dialogTitle.textContent,'Download gereed','Je browser opent nu het bestand. Controleer Downloads of Bestanden op je apparaat.',true);status.textContent='Bestand klaar — de download wordt geopend.';document.getElementById('ytd-process').textContent='Gereed';finished=true;setTimeout(()=>{closeDialog();window.location.assign(state.download_url);},450);break;}
+    if(state.status==='ready'){status.textContent='Bestand klaar — het wordt naar je apparaat verzonden.';document.getElementById('ytd-process').textContent='Gereed';finished=true;break;}
    }
    if(!finished)throw new Error('De download duurt te lang. Probeer het opnieuw.');
   }catch(e){
