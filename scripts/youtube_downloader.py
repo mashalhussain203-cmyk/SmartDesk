@@ -275,7 +275,7 @@ def _invidious_stream(instance, item, target):
         if length and int(length) > MAX_BYTES:
             raise RuntimeError("Stream overschrijdt de maximale bestandsgrootte")
         while True:
-            chunk = response.read(1024 * 1024)
+            chunk = response.read(4 * 1024 * 1024)
             if not chunk:
                 break
             written += len(chunk)
@@ -427,6 +427,7 @@ def download(url, mode, quality, directory):
                 "force_ipv4": True,
                 "retries": 3,
                 "fragment_retries": 5,
+                "concurrent_fragment_downloads": 4,
                 "extractor_retries": 3,
                 "file_access_retries": 3,
                 "outtmpl": output,
@@ -535,11 +536,38 @@ def download(url, mode, quality, directory):
             raise RuntimeError("YouTube heeft geen videobestand geleverd; er is niets om naar MP4 om te zetten.")
         source = max(sources, key=lambda p: p.stat().st_size)
         target = directory / "download.mp4"
+        # Probe codecs first. Most YouTube MP4 streams are already H.264/AAC;
+        # copying those streams avoids a costly full video re-encode.
+        probe = shutil.which("ffprobe")
+        if not probe:
+            raise RuntimeError("FFprobe ontbreekt; de MP4 kan niet veilig worden gecontroleerd.")
+        probed = subprocess.run([
+            probe, "-v", "error", "-show_entries", "stream=codec_type,codec_name",
+            "-of", "json", str(source)
+        ], capture_output=True, text=True, timeout=30)
+        if probed.returncode != 0:
+            raise RuntimeError("De codecs van de gedownloade video konden niet worden gecontroleerd.")
+        try:
+            streams = json.loads(probed.stdout).get("streams") or []
+        except (ValueError, TypeError):
+            streams = []
+        video_codec = next((s.get("codec_name") for s in streams if s.get("codec_type") == "video"), None)
+        audio_codec = next((s.get("codec_name") for s in streams if s.get("codec_type") == "audio"), None)
+        if not video_codec:
+            raise RuntimeError("Het gedownloade bestand bevat geen videostream.")
+        video_args = (
+            ["-c:v", "copy"] if video_codec == "h264"
+            else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p"]
+        )
+        audio_args = (
+            ["-c:a", "copy"] if audio_codec in {"aac", "mp3"}
+            else ["-c:a", "aac", "-b:a", "192k"] if audio_codec
+            else ["-an"]
+        )
         result = subprocess.run([
             ffmpeg, "-y", "-i", str(source),
             "-map", "0:v:0", "-map", "0:a:0?",
-            "-c:v", "libx264", "-preset", "veryfast", "-crf", "21",
-            "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k",
+            *video_args, *audio_args,
             "-movflags", "+faststart", "-f", "mp4", str(target)
         ], capture_output=True, text=True, timeout=900)
         if result.returncode != 0 or not target.is_file() or target.stat().st_size < 1024:
