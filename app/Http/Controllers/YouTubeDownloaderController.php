@@ -229,6 +229,101 @@ final class YouTubeDownloaderController extends Controller
         ]);
     }
 
+    /**
+     * Start the browser attachment response immediately, then stream the
+     * completed background file as soon as the worker marks it ready.
+     * This lets Safari show its download confirmation without waiting for
+     * the entire YouTube file to be processed first.
+     */
+    public function streamDownload(Request $request, string $token)
+    {
+        $record = $request->session()->get(self::SESSION_PREFIX.$token);
+        abort_unless($this->allowedRecord($record) && isset($record['job'], $record['format']), 404);
+
+        $directory = $this->jobDirectory($record['job']);
+        $state = $this->readState($directory);
+        if (($state['status'] ?? null) === 'failed') {
+            return response()->json(['message' => (string) ($state['message'] ?? 'Download mislukt.')], 422);
+        }
+
+        $format = $record['format'];
+        $filename = 'mashal-studio-youtube-'.$record['job'].($format === 'mp3' ? '.mp3' : '-'.$record['quality'].'p.mp4');
+
+        if (($state['status'] ?? null) === 'ready') {
+            abort_unless($this->validOutputFile($directory, $state, $format), 404);
+            return response()->download($directory.'/'.$state['file'], $filename, [
+                'Content-Type' => $format === 'mp3' ? 'audio/mpeg' : 'video/mp4',
+                'Cache-Control' => 'private, no-store, no-transform',
+                'X-Content-Type-Options' => 'nosniff',
+            ]);
+        }
+
+        return response()->streamDownload(function () use ($directory, $record, $format): void {
+            if (function_exists('set_time_limit')) {
+                @set_time_limit(0);
+            }
+
+            $deadline = time() + 600;
+            while (time() <= $deadline) {
+                if (connection_aborted()) {
+                    return;
+                }
+
+                $state = $this->readState($directory);
+                $status = (string) ($state['status'] ?? 'queued');
+
+                if ($status === 'failed') {
+                    Log::warning('YouTube streamed download ended before file was ready', [
+                        'detail' => mb_substr((string) ($state['detail'] ?? $state['message'] ?? ''), 0, 350),
+                    ]);
+                    return;
+                }
+
+                if ($status === 'ready') {
+                    if (! $this->validOutputFile($directory, $state, $format)) {
+                        Log::warning('YouTube streamed download file failed validation');
+                        return;
+                    }
+
+                    $handle = @fopen($directory.'/'.$state['file'], 'rb');
+                    if ($handle === false) {
+                        Log::warning('YouTube streamed download file could not be opened');
+                        return;
+                    }
+
+                    try {
+                        while (! feof($handle)) {
+                            if (connection_aborted()) {
+                                break;
+                            }
+                            $chunk = fread($handle, 1024 * 1024);
+                            if ($chunk === false || $chunk === '') {
+                                break;
+                            }
+                            echo $chunk;
+                            if (ob_get_level() > 0) {
+                                @ob_flush();
+                            }
+                            flush();
+                        }
+                    } finally {
+                        fclose($handle);
+                    }
+                    return;
+                }
+
+                usleep(250000);
+            }
+
+            Log::warning('YouTube streamed download timed out while waiting for worker');
+        }, 'mashal-studio-youtube-'.$record['job'].($format === 'mp3' ? '.mp3' : '-'.$record['quality'].'p.mp4'), [
+            'Content-Type' => $format === 'mp3' ? 'audio/mpeg' : 'video/mp4',
+            'Cache-Control' => 'private, no-store, no-transform',
+            'X-Content-Type-Options' => 'nosniff',
+            'X-Accel-Buffering' => 'no',
+        ]);
+    }
+
     private function validYouTubeUrl(string $input): ?string
     {
         $input = trim($input);
