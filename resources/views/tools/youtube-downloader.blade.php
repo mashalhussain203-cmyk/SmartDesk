@@ -636,7 +636,7 @@ body:has(.ytd-page) .ytd-author-avatar img{display:block;width:100%;height:100%;
    window.location.assign(streamTemplate.replace('__TOKEN__',encodeURIComponent(token)));
    let finished=false;
    for(let i=0;i<180;i++){
-    await new Promise(resolve=>setTimeout(resolve,1000));
+    await new Promise(resolve=>setTimeout(resolve,2000));
     const poll=await fetchWithCsrf(data.status_url,{headers:{'Accept':'application/json'},credentials:'same-origin',cache:'no-store'});
     let state={};try{state=await poll.json();}catch(_){throw new Error('De server gaf geen geldige downloadstatus terug (HTTP '+poll.status+').');}
     if(!poll.ok)throw new Error(state.message||'Downloadstatus kon niet worden opgehaald (HTTP '+poll.status+').');
