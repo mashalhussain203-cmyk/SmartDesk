@@ -1924,6 +1924,96 @@
         .glass-card-shell {animation:none !important;}
     }
 
+
+    /* V03 structure pass: provider SSO first, credentials below, no hidden tabs */
+    .glass-inner {
+        display:flex !important;
+        flex-direction:column !important;
+    }
+    .glass-inner > .glass-icon { order:1 !important; }
+    .glass-inner > .glass-heading { order:2 !important; }
+    .glass-inner > .glass-description { order:3 !important; }
+    .glass-inner > .glass-auth-switch { order:4 !important; }
+    .glass-inner > .login-pending,
+    .glass-inner > .glass-message { order:5 !important; }
+    .glass-inner > .passkey-login,
+    .glass-inner > [data-passkey-login],
+    .glass-inner > .passkeys-panel { order:6 !important; }
+    .glass-inner > .login-tabs { display:none !important; }
+    .glass-inner > .login-panel-section[data-auth-panel="oauth"] {
+        display:block !important;
+        order:7 !important;
+        margin:0 0 17px !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="oauth"][hidden] {
+        display:block !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="password"] {
+        display:block !important;
+        order:8 !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="password"][hidden] {
+        display:block !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="passwordless"] {
+        display:block !important;
+        order:9 !important;
+        margin-top:17px !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="passwordless"][hidden] {
+        display:block !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="oauth"]::before {
+        content:"OR CONTINUE WITH EMAIL";
+        display:flex;
+        align-items:center;
+        gap:12px;
+        margin:0 0 13px;
+        color:#858da1;
+        font-size:9px;
+        font-weight:750;
+        letter-spacing:.13em;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="oauth"]::before::before,
+    .glass-inner > .login-panel-section[data-auth-panel="oauth"]::before::after {
+        content:"";
+        height:1px;
+        flex:1;
+        background:rgba(255,255,255,.10);
+    }
+    .login-oauth-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    }
+    .login-oauth {
+        min-height:54px !important;
+        padding:9px 11px !important;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="password"]::before {
+        content:"WORK EMAIL";
+        display:block;
+        margin:0 0 12px;
+        color:#aab1c2;
+        font-size:9px;
+        font-weight:750;
+        letter-spacing:.13em;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="passwordless"]::before {
+        content:"PASSWORD-FREE SIGN IN";
+        display:block;
+        margin:0 0 11px;
+        color:#aab1c2;
+        font-size:9px;
+        font-weight:750;
+        letter-spacing:.13em;
+    }
+    .glass-inner > .login-panel-section[data-auth-panel="passwordless"] .login-passwordless-card {
+        margin-top:9px;
+    }
+    @media(max-width:540px) {
+        .login-oauth-grid { grid-template-columns:1fr 1fr !important; }
+        .glass-inner > .login-panel-section[data-auth-panel="oauth"] { margin-bottom:14px !important; }
+    }
+
 </style>
 @endpush
 
