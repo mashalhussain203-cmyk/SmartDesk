@@ -625,6 +625,7 @@ body:has(.ytd-page) .ytd-author-avatar img{display:block;width:100%;height:100%;
  const updateDialog=()=>{};
  const closeDialog=()=>{};
  const openDialog=()=>{};
+ const dialogTitle={textContent:'Download'};
  async function startDownload(item,button){
   if(busy||!token)return;busy=true;cardDownload.disabled=true;button.textContent='Starten…';status.textContent='Download wordt voorbereid…';document.getElementById('ytd-process').textContent='Bezig';openDialog(item);
   try{
