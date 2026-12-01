@@ -64,7 +64,7 @@ final class LiveArchiveS3
             static fn ($k) => rawurlencode((string) $k).'='.rawurlencode((string) $query[$k]),
             array_keys($query)
         ));
-        $now = gmdate('Ymd\THis\Z');
+        $now = gmdate('Ymd\\THis\\Z');
         $date = substr($now, 0, 8);
         $payloadHash = $bodyFilePath === null ? hash('sha256', '') : hash_file('sha256', $bodyFilePath);
         if ($payloadHash === false) throw new RuntimeException('Unable to read private video upload.');
