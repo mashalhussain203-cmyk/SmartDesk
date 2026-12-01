@@ -298,9 +298,61 @@ final class LiveArchiveS3
         return $storedKey;
     }
 
-    public function streamVideo(Request $request, string $account, string $filename, bool $download, ?string $storedKey = null): StreamedResponse
+    /**
+     * Create a short-lived SigV4 URL for a private object. The browser downloads
+     * directly from object storage instead of proxying gigabytes through PHP.
+     */
+    private function temporaryDownloadUrl(string $key, string $filename): string
+    {
+        $cfg = $this->config();
+        $endpoint = parse_url($cfg['endpoint']);
+        $virtual = (config('services.live_archive.url_style', 'path') === 'virtual-host');
+        $host = (string) ($endpoint['host'] ?? '');
+        if ($host === '') throw new RuntimeException('S3 endpoint has no host.');
+        if ($virtual) $host = $cfg['bucket'].'.'.$host;
+        if (isset($endpoint['port'])) $host .= ':'.$endpoint['port'];
+
+        $prefix = rtrim((string) ($endpoint['path'] ?? ''), '/');
+        $object = implode('/', array_map('rawurlencode', explode('/', $key)));
+        $uri = $virtual ? ($prefix.'/'.$object) : ($prefix.'/'.rawurlencode($cfg['bucket']).'/'.$object);
+        $now = gmdate('Ymd\\THis\\Z');
+        $date = substr($now, 0, 8);
+        $scope = $date.'/'.$cfg['region'].'/s3/aws4_request';
+        $safeFilename = str_replace(["\\r", "\\n", '"', "\\\\"], ['', '', '', ''], $filename);
+        $query = [
+            'X-Amz-Algorithm' => 'AWS4-HMAC-SHA256',
+            'X-Amz-Credential' => $cfg['key'].'/'.$scope,
+            'X-Amz-Date' => $now,
+            'X-Amz-Expires' => '3600',
+            'X-Amz-SignedHeaders' => 'host',
+            'response-content-disposition' => 'attachment; filename="'.$safeFilename.'"',
+            'response-content-type' => 'video/mp4',
+        ];
+        ksort($query, SORT_STRING);
+        $encode = static fn ($value) => rawurlencode((string) $value);
+        $canonicalQuery = implode('&', array_map(
+            static fn ($k) => $encode($k).'='.$encode($query[$k]),
+            array_keys($query)
+        ));
+        $canonical = "GET\\n{$uri}\\n{$canonicalQuery}\\nhost:{$host}\\n\\nhost\\nUNSIGNED-PAYLOAD";
+        $stringToSign = "AWS4-HMAC-SHA256\\n{$now}\\n{$scope}\\n".hash('sha256', $canonical);
+        $dateKey = hash_hmac('sha256', $date, 'AWS4'.$cfg['secret'], true);
+        $regionKey = hash_hmac('sha256', $cfg['region'], $dateKey, true);
+        $serviceKey = hash_hmac('sha256', 's3', $regionKey, true);
+        $signingKey = hash_hmac('sha256', 'aws4_request', $serviceKey, true);
+        $signature = hash_hmac('sha256', $stringToSign, $signingKey);
+
+        return 'https://'.$host.$uri.'?'.$canonicalQuery.'&X-Amz-Signature='.$signature;
+    }
+
+    public function streamVideo(Request $request, string $account, string $filename, bool $download, ?string $storedKey = null): \\Symfony\\Component\\HttpFoundation\\RedirectResponse|StreamedResponse
     {
         $key = $this->resolveStoredObjectKey($account, $filename, $storedKey);
+        if ($download) {
+            return redirect()->away($this->temporaryDownloadUrl($key, $filename), 302)
+                ->header('Cache-Control', 'private, no-store')
+                ->header('X-Content-Type-Options', 'nosniff');
+        }
         // Probe the object first. This gives Safari the reliable size and allows
         // us to validate/normalize byte ranges before requesting the payload.
         $head = $this->request('HEAD', $key);
