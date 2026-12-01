@@ -18,7 +18,7 @@ subprocess.run(
      "assert normalize_url('https://youtu.be/dQw4w9WgXcQ') == "
      "'https://www.youtube.com/watch?v=dQw4w9WgXcQ'; "
      "assert normalize_url('https://example.com/video') is None; "
-     "assert pot_extractor_args()['youtube']['player_client'] == ['web_embedded', 'web_safari', 'mweb']; ""assert pot_extractor_args()['youtubepot-wpc']['browser_path'] == ['/usr/bin/chromium']; ""import yt_dlp_plugins.extractor.getpot_wpc as wpc; ""assert 'headless=True' in open(wpc.__file__, encoding='utf-8').read(); "
+     "assert 'player_client' not in pot_extractor_args().get('youtube', {}); ""assert pot_extractor_args()['youtubepot-wpc']['browser_path'] == ['/usr/bin/chromium']; ""import yt_dlp_plugins.extractor.getpot_wpc as wpc; ""assert 'headless=True' in open(wpc.__file__, encoding='utf-8').read(); "
      "print('Native yt-dlp runtime check passed')"],
     check=True,
     env=env,
