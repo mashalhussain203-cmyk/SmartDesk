@@ -7292,9 +7292,12 @@
 
     {{-- Page-specific styles must load after global and responsive stylesheets. --}}
     @stack('styles')
+    @if (request()->routeIs('login'))
+        <link rel="stylesheet" href="{{ asset('css/login-colorlib-v03.css') }}?v=7e6fcf5">
+    @endif
 </head>
 
-<body>
+<body @class(['ms-login-page' => request()->routeIs('login')])>
     <a
         class="studio-skip-link"
         href="#studioMain"
