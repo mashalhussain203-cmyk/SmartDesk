@@ -260,6 +260,108 @@
 }
 @media(prefers-reduced-motion:reduce){.ytd-feature-card,.ytd-quality-card,.ytd-btn,.ytd-utility{transition:none}}
 
+
+/* GLASSMORPHISM — translucent creator workspace */
+.ytd-page{
+ --gold:#c8b8ff;--gold2:#e1d8ff;--line:rgba(207,198,255,.2);
+ color:#f7f5ff;
+ background:
+  radial-gradient(ellipse at 16% 8%,rgba(110,88,255,.25),transparent 34rem),
+  radial-gradient(ellipse at 87% 24%,rgba(45,190,224,.16),transparent 32rem),
+  radial-gradient(ellipse at 50% 100%,rgba(115,82,191,.13),transparent 38rem),
+  linear-gradient(135deg,#090d1b 0%,#10152b 48%,#0a1020 100%);
+}
+.ytd-page:before{background-image:linear-gradient(rgba(220,225,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(220,225,255,.045) 1px,transparent 1px);opacity:.2}
+.ytd-sitebar{border-color:rgba(211,216,255,.15)}
+.ytd-brand{color:#f5f4ff!important}
+.ytd-brand-mark{border:1px solid rgba(204,195,255,.32);background:linear-gradient(145deg,rgba(137,118,255,.32),rgba(67,81,151,.15));box-shadow:0 10px 35px #02061780,inset 0 1px rgba(255,255,255,.25);color:#e2dcff;backdrop-filter:blur(18px)}
+.ytd-site-links{border-color:rgba(210,218,255,.15);background:rgba(255,255,255,.055);backdrop-filter:blur(22px);box-shadow:inset 0 1px rgba(255,255,255,.08)}
+.ytd-site-links a{color:#b8c0df!important}
+.ytd-site-links a:hover,.ytd-site-links a.active{background:rgba(158,145,255,.2);color:#fff!important}
+.ytd-back{border-color:rgba(210,218,255,.19);color:#d7d4ff!important;background:rgba(255,255,255,.045);backdrop-filter:blur(16px)}
+.ytd-hero .ytd-pill{border-color:rgba(184,175,255,.3);background:rgba(139,124,255,.12);color:#d8d2ff;box-shadow:0 8px 30px rgba(87,75,180,.12),inset 0 1px rgba(255,255,255,.12)}
+.ytd-pill:before{background:#a99aff;box-shadow:0 0 14px #9d8aff}
+.ytd-title{color:#fff!important;text-shadow:0 8px 50px rgba(119,103,255,.2)}
+.ytd-title span{background:linear-gradient(105deg,#fff 0%,#c9c1ff 45%,#8fe7f1 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ytd-sub{color:#b9c3e1}
+.ytd-panel,.ytd-page .yd-howto{
+ border:1px solid rgba(209,216,255,.2)!important;
+ border-radius:28px!important;
+ background:linear-gradient(135deg,rgba(255,255,255,.105),rgba(255,255,255,.035))!important;
+ box-shadow:0 30px 90px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.16);
+ backdrop-filter:blur(28px) saturate(145%);
+ -webkit-backdrop-filter:blur(28px) saturate(145%);
+}
+.ytd-panel:before{background:linear-gradient(90deg,transparent,rgba(220,222,255,.75),transparent)}
+.ytd-section-kicker{color:#bdb3ff}
+.ytd-section-kicker:after{background:linear-gradient(90deg,#a79aff,transparent)}
+.ytd-panel h2,.ytd-panel h3,.ytd-video-meta h3,.yd-title,.yd-howto h2{color:#f7f7ff!important}
+.ytd-converter-tabs{border-color:rgba(210,218,255,.15);background:rgba(5,10,26,.42);backdrop-filter:blur(16px)}
+.ytd-converter-tabs .ytd-tab{color:#aeb8d9}
+.ytd-converter-tabs .ytd-tab.active{border-color:rgba(180,169,255,.42);background:linear-gradient(120deg,rgba(142,125,255,.28),rgba(69,182,214,.12));color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.16),0 8px 24px #090e2470}
+.ytd-inputrow{border-color:rgba(211,219,255,.2);border-radius:18px;background:rgba(5,10,25,.4);box-shadow:inset 0 1px rgba(255,255,255,.07),0 14px 40px #02061735;backdrop-filter:blur(18px)}
+.ytd-inputrow .ytd-input{color:#fff!important}
+.ytd-inputrow .ytd-input::placeholder{color:#8794b8}
+.ytd-inputrow .ytd-input:focus{box-shadow:0 0 0 3px rgba(159,145,255,.18)!important}
+.ytd-utility{border-color:rgba(205,213,255,.18);background:rgba(255,255,255,.075);color:#dce1ff;backdrop-filter:blur(14px)}
+.ytd-utility:hover{border-color:rgba(186,177,255,.48);background:rgba(151,137,255,.16)}
+.ytd-btn,.yd-download{border:1px solid rgba(225,220,255,.55);background:linear-gradient(115deg,#a99aff,#7d8eff 55%,#64cce0);color:#10152b;box-shadow:0 10px 28px rgba(111,111,255,.25),inset 0 1px rgba(255,255,255,.55)}
+.ytd-btn:hover,.yd-download:hover{filter:brightness(1.09);box-shadow:0 14px 34px rgba(111,111,255,.34)}
+.ytd-hint{color:#9eabd0}
+.ytd-error{border-color:rgba(255,139,159,.3);background:rgba(194,64,100,.12);color:#ffc1cf}
+.ytd-status:not(:empty){border-color:rgba(187,178,255,.18);background:rgba(143,127,255,.09);color:#d9d4ff}
+.ytd-status:not(:empty):before{background:#b4a7ff;box-shadow:0 0 12px #a99aff}
+.ytd-result{border-color:rgba(211,219,255,.17)}
+.ytd-preview-panel,.ytd-format-panel{border-color:rgba(211,219,255,.17);border-radius:20px;background:rgba(5,10,25,.3);backdrop-filter:blur(16px)}
+.yd-video-image{border-color:rgba(211,219,255,.2)}
+.yd-play{border-color:rgba(255,255,255,.55);background:rgba(18,23,48,.65);backdrop-filter:blur(12px)}
+.yd-stat{border-color:rgba(211,219,255,.16);background:rgba(255,255,255,.065);color:#dce2ff}
+.ytd-output-tabs button{border-color:rgba(211,219,255,.16);background:rgba(255,255,255,.045);color:#b0bbdf}
+.ytd-output-tabs button.active{border-color:rgba(185,174,255,.48);background:linear-gradient(120deg,rgba(143,126,255,.24),rgba(75,194,221,.12));color:#fff;box-shadow:inset 0 1px rgba(255,255,255,.12)}
+.ytd-table-wrap{border-color:rgba(211,219,255,.16);background:rgba(5,10,25,.3)}
+.ytd-table{color:#eef0ff}
+.ytd-table th{background:rgba(125,115,214,.15);color:#c8c4ff}
+.ytd-table td{border-color:rgba(211,219,255,.1);color:#e4e9ff}
+.ytd-table tbody tr:hover{background:rgba(147,134,255,.09)}
+.yd-select-wrap select{border-color:rgba(211,219,255,.2);background:rgba(5,10,25,.62);color:#f5f5ff}
+.yd-download-card{border-color:rgba(211,219,255,.17);background:rgba(255,255,255,.065);backdrop-filter:blur(16px)}
+.yd-download-info{color:#e6e9ff}
+.yd-process{background:rgba(151,137,255,.16);color:#d2caff}
+.yd-another{border-color:rgba(211,219,255,.18);background:rgba(255,255,255,.055);color:#e3e5ff}
+.yd-another:hover{border-color:rgba(180,170,255,.48)}
+.ytd-feature-card,.ytd-quality-card{border-color:rgba(211,219,255,.16);border-radius:21px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:0 18px 48px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.09);backdrop-filter:blur(20px)}
+.ytd-feature-card:after,.ytd-quality-card:after{border-color:rgba(198,191,255,.14);box-shadow:0 0 0 14px rgba(198,191,255,.035),0 0 0 28px rgba(198,191,255,.02)}
+.ytd-feature-card:hover,.ytd-quality-card:hover{border-color:rgba(185,174,255,.4);background:linear-gradient(145deg,rgba(147,133,255,.15),rgba(255,255,255,.035));box-shadow:0 24px 55px #02061770}
+.ytd-feature-icon,.ytd-quality-icon{border-color:rgba(192,183,255,.25);background:linear-gradient(145deg,rgba(158,144,255,.22),rgba(79,192,218,.08));color:#d7d1ff}
+.ytd-feature-card h3,.ytd-quality-card h3{color:#f0f1ff}
+.ytd-feature-card p,.ytd-quality-card p,.ytd-info span,.ytd-faq p{color:#aeb9d9}
+.ytd-section-title{color:#f4f4ff}
+.ytd-section-title span{color:#aeb9d9}
+.ytd-steps-grid>*{border-color:rgba(211,219,255,.16);border-radius:17px;background:linear-gradient(145deg,rgba(145,131,255,.1),rgba(255,255,255,.025))}
+.ytd-info article{border-color:rgba(211,219,255,.15);background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));backdrop-filter:blur(16px)}
+.ytd-info strong{color:#e9e9ff}
+.ytd-info strong:before{background:#a99aff}
+.ytd-faq details{border-color:rgba(211,219,255,.15);background:rgba(255,255,255,.045);backdrop-filter:blur(16px)}
+.ytd-faq summary{color:#eceeff}
+.ytd-faq details[open]{border-color:rgba(185,174,255,.42)}
+.ytd-faq summary:after{color:#bdb3ff}
+.ytd-cta{border-color:rgba(196,188,255,.24);background:radial-gradient(ellipse at 90% 0,rgba(143,126,255,.2),transparent 52%),linear-gradient(135deg,rgba(255,255,255,.09),rgba(255,255,255,.025));backdrop-filter:blur(20px)}
+.ytd-footer{border-color:rgba(211,219,255,.14);color:#8794b8}
+.ytd-note{color:#8794b8}
+.ytd-download-overlay{background:rgba(4,7,18,.72);backdrop-filter:blur(18px)}
+.ytd-download-dialog{border-color:rgba(211,219,255,.23)!important;background:linear-gradient(145deg,rgba(35,42,76,.96),rgba(13,19,40,.98))!important;box-shadow:0 35px 100px #000b}
+.ytd-download-dialog-head{border-color:rgba(211,219,255,.15)}
+.ytd-download-dialog-title{color:#f4f3ff}
+.ytd-download-dialog-close{color:#d7d4ff}
+.ytd-download-dialog-note{color:#aeb9d9}
+@supports not ((backdrop-filter:blur(2px))){.ytd-panel,.ytd-feature-card,.ytd-quality-card,.ytd-faq details{background:#171d35!important}}
+@media(max-width:620px){
+ .ytd-page{background-attachment:scroll}
+ .ytd-panel{border-radius:22px!important}
+ .ytd-inputrow{background:rgba(5,10,25,.55)}
+ .ytd-feature-card,.ytd-quality-card{background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.035))}
+}
+
 </style>
 @endpush
 
