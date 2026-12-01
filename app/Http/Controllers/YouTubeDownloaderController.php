@@ -16,9 +16,13 @@ final class YouTubeDownloaderController extends Controller
     private const SESSION_PREFIX = 'youtube_downloader.';
     private const EXPIRES_AFTER = 1800;
 
-    public function index(): View
+    public function index()
     {
-        return view('tools.youtube-downloader');
+        return response()->view('tools.youtube-downloader')->withHeaders([
+            'Cache-Control' => 'private, no-store, no-cache, must-revalidate, max-age=0',
+            'Pragma' => 'no-cache',
+            'Expires' => '0',
+        ]);
     }
 
     public function analyze(Request $request): JsonResponse
