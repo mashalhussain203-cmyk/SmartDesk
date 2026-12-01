@@ -1,6 +1,7 @@
 @extends('layouts.site-layout')
 
 @php($pageMode = $pageMode ?? 'all')
+@php($ytdProfileUser = auth()->user())
 @section('title', ($pageMode === 'mp3' ? 'YouTube naar MP3' : ($pageMode === 'mp4' ? 'YouTube naar MP4' : 'YouTube Downloader')).' | Mashal Studio')
 @section('meta_description', 'Analyseer openbare YouTube-video’s en download beschikbare MP4-resoluties of MP3-audio.')
 
@@ -472,8 +473,8 @@ body:has(.ytd-page) .ytd-author-avatar img{display:block;width:100%;height:100%;
  </footer>
  <p class="ytd-note">Gebruik downloads alleen voor content die van jou is of waarvoor je toestemming hebt. Privévideo’s, DRM en accountbeperkingen worden niet omzeild. Beschikbaarheid kan veranderen door YouTube.</p>
 <section class="ytd-author-card" aria-label="Over Mashal Studio"><div class="ytd-author-avatar" aria-label="Mashal Studio profiel">
-@if(isset($layoutUser) && $layoutUser && method_exists($layoutUser, 'avatarUrl') && $layoutUser->avatarUrl())
- <img src="{{ $layoutUser->avatarUrl() }}" alt="Profielfoto van {{ $layoutUser->name }}" loading="lazy">
+@if($ytdProfileUser && method_exists($ytdProfileUser, 'avatarUrl') && $ytdProfileUser->avatarUrl())
+ <img src="{{ $ytdProfileUser->avatarUrl() }}" alt="Profielfoto van {{ $ytdProfileUser->name }}" loading="eager" referrerpolicy="no-referrer">
 @else
  <img src="{{ asset('mashal-ai-512.png') }}" alt="Mashal Studio logo" loading="lazy">
 @endif
