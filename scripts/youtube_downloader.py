@@ -204,7 +204,10 @@ def invidious_as_ytdlp_info(info):
         elif mime.startswith("audio/"):
             formats.append({"vcodec": "none", "acodec": "invidious"})
     thumbs = info.get("videoThumbnails") or []
-    thumb = next((x.get("url") for x in thumbs if isinstance(x, dict) and x.get("quality") in {"maxres", "maxresdefault", "high"}), None)
+    # hqdefault is consistently available where maxresdefault may be a
+    # black/empty placeholder for videos without a genuine max-resolution image.
+    video_id = str(info.get("videoId") or "")
+    thumb = "https://i.ytimg.com/vi/" + video_id + "/hqdefault.jpg" if re.fullmatch(r"[A-Za-z0-9_-]{11}", video_id) else None
     return {
         "title": info.get("title") or "YouTube-video",
         "channel": info.get("author") or "YouTube",
@@ -228,8 +231,14 @@ def _invidious_stream(instance, item, target):
     request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": instance + "/", "Accept": "*/*"})
     written = 0
     with urlopen(request, timeout=45) as response, open(target, "wb") as output:
-        if (urlsplit(response.geturl()).hostname or "").lower() != host:
-            raise RuntimeError("Unexpected stream redirect")
+        # Invidious may proxy the media itself or issue a signed redirect to
+        # YouTube's media CDN. Permit only the original instance or HTTPS
+        # googlevideo.com hosts; reject arbitrary redirect destinations.
+        final_url = urlsplit(response.geturl())
+        final_host = (final_url.hostname or "").lower()
+        is_google_media_cdn = final_host == "googlevideo.com" or final_host.endswith(".googlevideo.com")
+        if final_url.scheme != "https" or (final_host != host and not is_google_media_cdn):
+            raise RuntimeError("Unexpected stream redirect to an unapproved host")
         length = response.headers.get("Content-Length")
         if length and int(length) > MAX_BYTES:
             raise RuntimeError("Stream overschrijdt de maximale bestandsgrootte")
@@ -557,7 +566,9 @@ def main():
                 "success": True,
                 "title": str(info.get("title") or "YouTube-video")[:180],
                 "author": str(info.get("channel") or info.get("uploader") or "YouTube")[:120],
-                "thumbnail": info.get("thumbnail"),
+                # Prefer YouTube's standard thumbnail; maxresdefault can
+                # resolve to a black placeholder when the video has no max-res art.
+                "thumbnail": "https://i.ytimg.com/vi/" + url.rsplit("v=", 1)[-1] + "/hqdefault.jpg",
                 "duration": int(info.get("duration") or 0),
                 "qualities": heights,
                 "has_audio": has_audio,
