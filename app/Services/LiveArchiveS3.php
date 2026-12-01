@@ -318,7 +318,7 @@ final class LiveArchiveS3
         $now = gmdate('Ymd\\THis\\Z');
         $date = substr($now, 0, 8);
         $scope = $date.'/'.$cfg['region'].'/s3/aws4_request';
-        $safeFilename = str_replace(["\\r", "\\n", '"', "\\\\"], ['', '', '', ''], $filename);
+"\\\\\\\"], ['', '', '', ''], $filename);, "\\\\"], ['', '', '', ''], $filename);
         $query = [
             'X-Amz-Algorithm' => 'AWS4-HMAC-SHA256',
             'X-Amz-Credential' => $cfg['key'].'/'.$scope,
