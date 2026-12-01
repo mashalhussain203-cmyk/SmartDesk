@@ -318,7 +318,7 @@ final class LiveArchiveS3
         $now = gmdate('Ymd\\THis\\Z');
         $date = substr($now, 0, 8);
         $scope = $date.'/'.$cfg['region'].'/s3/aws4_request';
-"\\\\\\\"], ['', '', '', ''], $filename);, "\\\\"], ['', '', '', ''], $filename);
+        $safeFilename = str_replace(["\r", "\n", '"', "\\"], ['', '', '', ''], $filename);
         $query = [
             'X-Amz-Algorithm' => 'AWS4-HMAC-SHA256',
             'X-Amz-Credential' => $cfg['key'].'/'.$scope,
@@ -334,7 +334,7 @@ final class LiveArchiveS3
             static fn ($k) => $encode($k).'='.$encode($query[$k]),
             array_keys($query)
         ));
-        $canonical = "GET\\n{$uri}\\n{$canonicalQuery}\\nhost:{$host}\\n\\nhost\\nUNSIGNED-PAYLOAD";
+        $canonical = "GET\n{$uri}\n{$canonicalQuery}\nhost:{$host}\n\nhost\nUNSIGNED-PAYLOAD";
         $stringToSign = "AWS4-HMAC-SHA256\\n{$now}\\n{$scope}\\n".hash('sha256', $canonical);
         $dateKey = hash_hmac('sha256', $date, 'AWS4'.$cfg['secret'], true);
         $regionKey = hash_hmac('sha256', $cfg['region'], $dateKey, true);
@@ -345,7 +345,7 @@ final class LiveArchiveS3
         return 'https://'.$host.$uri.'?'.$canonicalQuery.'&X-Amz-Signature='.$signature;
     }
 
-    public function streamVideo(Request $request, string $account, string $filename, bool $download, ?string $storedKey = null): \\Symfony\\Component\\HttpFoundation\\RedirectResponse|StreamedResponse
+    public function streamVideo(Request $request, string $account, string $filename, bool $download, ?string $storedKey = null): \Symfony\Component\HttpFoundation\RedirectResponse|StreamedResponse
     {
         $key = $this->resolveStoredObjectKey($account, $filename, $storedKey);
         if ($download) {
