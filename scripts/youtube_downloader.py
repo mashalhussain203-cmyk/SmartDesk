@@ -423,14 +423,34 @@ def main():
         return 1
     except Exception as exc:
         if action == "info":
-            safe_message = str(exc)
-            if not (
-                safe_message.startswith("YouTube vereist aanmelding")
-                or safe_message.startswith("YouTube weigert toegang")
-            ):
+            detail = str(exc).strip()
+            lowered = detail.lower()
+            if detail.startswith("YouTube weigert toegang") or detail.startswith("YouTube vereist aanmelding"):
+                safe_message = detail
+            elif any(term in lowered for term in (
+                "private video", "this video is private", "video is private",
+                "members-only", "members only", "join this channel",
+                "video unavailable", "this video is unavailable",
+                "has been removed", "account associated with this video has been terminated",
+                "not available in your country", "geo-restricted",
+                "age-restricted", "confirm your age",
+            )):
                 safe_message = (
-                    "Deze YouTube-video is privé, beperkt, niet beschikbaar of kon niet worden "
-                    "geanalyseerd. Alleen openbaar toegankelijke video's worden ondersteund."
+                    "YouTube meldt dat deze video privé, verwijderd, regiogeblokkeerd "
+                    "of leeftijdsbeperkt is. Alleen video's die zonder account toegankelijk "
+                    "zijn, worden ondersteund."
+                )
+            elif "requested format" in lowered or "no video formats found" in lowered:
+                safe_message = (
+                    "YouTube heeft geen bruikbare openbare videostreams teruggegeven. "
+                    "Probeer het later opnieuw of controleer of de video openbaar is."
+                )
+            elif "timed out" in lowered or "timeout" in lowered:
+                safe_message = "YouTube reageert niet op tijd. Probeer het over een paar minuten opnieuw."
+            else:
+                safe_message = (
+                    "YouTube kon de video niet analyseren. Dit bewijst niet dat de video privé is; "
+                    "de server kan tijdelijk door YouTube zijn geblokkeerd of geen videogegevens ontvangen."
                 )
             emit({"success": False, "message": safe_message[:300]})
         else:
