@@ -107,13 +107,9 @@ def pot_extractor_args():
     # provider's documented script-mode argument is server_home (not script_path).
     chromium = os.getenv("CHROMIUM_PATH", "/usr/bin/chromium")
     return {
-        # Prefer YouTube's browser-minted WebPoClient token provider. Keep
-        # bgutil as a fallback for clients where WPC is unavailable.
-        # Prefer public clients that can return formats without a GVS PO token:
-        # web_embedded is limited to embeddable videos, while web_safari may
-        # expose HLS formats. Keep mweb last as a provider-backed fallback.
-        # Avoid android_vr: current yt-dlp notes report widespread HTTP 403s.
-        "youtube": {"player_client": ["web_embedded", "web_safari", "mweb"]},
+        # Let the installed yt-dlp release select its current supported YouTube
+        # player clients. Hard-coding an older list can disable newly added
+        # clients and current extractor fixes.
         "youtubepot-wpc": {"browser_path": [chromium]},
         "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
     }
