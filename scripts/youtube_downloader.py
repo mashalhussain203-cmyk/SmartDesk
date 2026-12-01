@@ -229,11 +229,15 @@ class _SafeInvidiousRedirectHandler(HTTPRedirectHandler):
     @staticmethod
     def _is_youtube_media_host(host):
         host = (host or "").lower().rstrip(".")
+        # This is the verified Companion host returned by the configured
+        # yt.chocolatemoo53.com Invidious instance. Keep it exact: do not
+        # allow every subdomain of chocolatemoo53.com.
         return (
             host == "googlevideo.com"
             or host.endswith(".googlevideo.com")
             or host == "c.youtube.com"
             or host.endswith(".c.youtube.com")
+            or host == "yt-comp1.chocolatemoo53.com"
         )
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
