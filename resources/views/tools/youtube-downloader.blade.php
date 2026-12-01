@@ -361,6 +361,10 @@ body:has(.ytd-page) select:focus-visible{outline:2px solid #8a9bff!important;out
  body:has(.ytd-page) #ytd-submit,body:has(.ytd-page) #ytd-converter .ytd-tab{transition:none!important}
 }
 
+
+body:has(.ytd-page) .ytd-download-overlay{display:none!important;visibility:hidden!important;pointer-events:none!important}
+body:has(.ytd-page) .ytd-author-avatar{overflow:hidden!important;padding:0!important;border-radius:50%!important}
+body:has(.ytd-page) .ytd-author-avatar img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 </style>
 @endpush
 
@@ -467,13 +471,13 @@ body:has(.ytd-page) select:focus-visible{outline:2px solid #8a9bff!important;out
   <span style="color:#8f7a66;font-size:10px">© {{ date('Y') }} Mashal Studio</span>
  </footer>
  <p class="ytd-note">Gebruik downloads alleen voor content die van jou is of waarvoor je toestemming hebt. Privévideo’s, DRM en accountbeperkingen worden niet omzeild. Beschikbaarheid kan veranderen door YouTube.</p>
-<div class="ytd-download-overlay" id="ytd-download-overlay" role="dialog" aria-modal="true" aria-labelledby="ytd-download-dialog-title" aria-hidden="true">
- <div class="ytd-download-dialog">
-  <div class="ytd-download-dialog-head"><span class="ytd-download-dialog-title" id="ytd-download-dialog-title">Mashal Studio · Download</span><button type="button" class="ytd-download-dialog-close" id="ytd-download-dialog-close" aria-label="Venster sluiten">×</button></div>
-  <div class="ytd-download-dialog-body"><span class="ytd-download-spinner" id="ytd-download-spinner" aria-hidden="true"></span><strong class="ytd-download-dialog-state" id="ytd-download-dialog-state">Download voorbereiden…</strong><p class="ytd-download-dialog-note" id="ytd-download-dialog-note">Je gekozen formaat wordt klaargemaakt. Houd deze pagina open.</p></div>
- </div>
-</div>
-<section class="ytd-author-card" aria-label="Over Mashal Studio"><div class="ytd-author-avatar" aria-hidden="true">M</div><strong>Mashal Hussain</strong><small>Creator · Mashal Studio</small><div class="ytd-author-links"><span>Creator tools</span><span>Made with care</span></div></section>
+<section class="ytd-author-card" aria-label="Over Mashal Studio"><div class="ytd-author-avatar" aria-label="Mashal Studio profiel">
+@if(isset($layoutUser) && $layoutUser && method_exists($layoutUser, 'avatarUrl') && $layoutUser->avatarUrl())
+ <img src="{{ $layoutUser->avatarUrl() }}" alt="Profielfoto van {{ $layoutUser->name }}" loading="lazy">
+@else
+ <img src="{{ asset('mashal-ai-512.png') }}" alt="Mashal Studio logo" loading="lazy">
+@endif
+</div><strong>Mashal Hussain</strong><small>Creator · Mashal Studio</small><div class="ytd-author-links"><span>Creator tools</span><span>Made with care</span></div></section>
 </div></main>
 @endsection
 
@@ -617,22 +621,10 @@ body:has(.ytd-page) select:focus-visible{outline:2px solid #8a9bff!important;out
   error.classList.remove('show');
   if(token){render();status.textContent=mode==='mp3'?'MP3-audio geselecteerd. Kies de gewenste bitrate.':'MP4-video geselecteerd. Kies de gewenste resolutie.';}
  }));
- const downloadOverlay=document.getElementById('ytd-download-overlay');
- const dialogTitle=document.getElementById('ytd-download-dialog-title');
- const dialogState=document.getElementById('ytd-download-dialog-state');
- const dialogNote=document.getElementById('ytd-download-dialog-note');
- const dialogSpinner=document.getElementById('ytd-download-spinner');
- const closeDialog=()=>{downloadOverlay.classList.remove('show');downloadOverlay.setAttribute('aria-hidden','true');};
- const updateDialog=(title,state,note,finished=false)=>{
-  dialogTitle.textContent=title||'Mashal Studio · Download';dialogState.textContent=state;dialogNote.textContent=note||'';dialogSpinner.style.display=finished?'none':'block';
- };
- document.getElementById('ytd-download-dialog-close').addEventListener('click',closeDialog);
- downloadOverlay.addEventListener('click',event=>{if(event.target===downloadOverlay)closeDialog();});
- document.addEventListener('keydown',event=>{if(event.key==='Escape'&&downloadOverlay.classList.contains('show'))closeDialog();});
- const openDialog=item=>{
-  updateDialog((document.getElementById('ytd-video-title').textContent||'YouTube-video')+' · '+item.label,'Download voorbereiden…','Je gekozen formaat wordt klaargemaakt. Houd deze pagina open.');
-  downloadOverlay.classList.add('show');downloadOverlay.setAttribute('aria-hidden','false');
- };
+ // Geen blokkerende pop-up: downloadstatus blijft zichtbaar in de pagina.
+ const updateDialog=()=>{};
+ const closeDialog=()=>{};
+ const openDialog=()=>{};
  async function startDownload(item,button){
   if(busy||!token)return;busy=true;cardDownload.disabled=true;button.textContent='Starten…';status.textContent='Download wordt voorbereid…';document.getElementById('ytd-process').textContent='Bezig';openDialog(item);
   try{
