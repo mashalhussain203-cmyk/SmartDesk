@@ -315,7 +315,7 @@ final class LiveArchiveS3
         $prefix = rtrim((string) ($endpoint['path'] ?? ''), '/');
         $object = implode('/', array_map('rawurlencode', explode('/', $key)));
         $uri = $virtual ? ($prefix.'/'.$object) : ($prefix.'/'.rawurlencode($cfg['bucket']).'/'.$object);
-        $now = gmdate('Ymd\\THis\\Z');
+        $now = gmdate('Ymd'). 'T'.gmdate('His'). 'Z';
         $date = substr($now, 0, 8);
         $scope = $date.'/'.$cfg['region'].'/s3/aws4_request';
         $safeFilename = str_replace(["\r", "\n", '"', "\\"], ['', '', '', ''], $filename);
@@ -335,7 +335,7 @@ final class LiveArchiveS3
             array_keys($query)
         ));
         $canonical = "GET\n{$uri}\n{$canonicalQuery}\nhost:{$host}\n\nhost\nUNSIGNED-PAYLOAD";
-        $stringToSign = "AWS4-HMAC-SHA256\\n{$now}\\n{$scope}\\n".hash('sha256', $canonical);
+        $stringToSign = implode("\n", ['AWS4-HMAC-SHA256', $now, $scope, hash('sha256', $canonical)]);
         $dateKey = hash_hmac('sha256', $date, 'AWS4'.$cfg['secret'], true);
         $regionKey = hash_hmac('sha256', $cfg['region'], $dateKey, true);
         $serviceKey = hash_hmac('sha256', 's3', $regionKey, true);
