@@ -557,12 +557,16 @@ def download(url, mode, quality, directory):
         audio_codec = next((s.get("codec_name") for s in streams if s.get("codec_type") == "audio"), None)
         if not video_codec:
             raise RuntimeError("Het gedownloade bestand bevat geen videostream.")
+        # Prefer lossless stream-copy for codecs supported by the MP4
+        # muxer. In particular, re-encoding 2160p VP9 to H.264 is extremely
+        # CPU- and disk-intensive and can fail on small Railway instances.
+        # FFmpeg's MP4 muxer supports VP9/AV1 and Opus in current builds.
         video_args = (
-            ["-c:v", "copy"] if video_codec == "h264"
+            ["-c:v", "copy"] if video_codec in {"h264", "hevc", "vp9", "av1"}
             else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p"]
         )
         audio_args = (
-            ["-c:a", "copy"] if audio_codec in {"aac", "mp3"}
+            ["-c:a", "copy"] if audio_codec in {"aac", "mp3", "opus"}
             else ["-c:a", "aac", "-b:a", "192k"] if audio_codec
             else ["-an"]
         )
