@@ -271,7 +271,7 @@ def download_via_invidious(url, mode, quality, directory):
             mime = str(item.get("type") or item.get("mimeType") or "").lower()
             # Some Invidious instances populate qualityLabel but omit resolution.
             label = " ".join(str(item.get(key) or "") for key in ("resolution", "qualityLabel", "quality"))
-            match = re.search(r"(?:x)?(\d{3,4})p?(?:\d+)?", label, re.IGNORECASE)
+            match = re.search(r"x(\d{3,4})", label, re.IGNORECASE) or re.search(r"(\d{3,4})p(?:\d+)?", label, re.IGNORECASE)
             if mime.startswith("video/") and match and int(match.group(1)) <= wanted:
                 if isinstance(item.get("url"), str) and item["url"]:
                     videos.append((int(match.group(1)), item))
