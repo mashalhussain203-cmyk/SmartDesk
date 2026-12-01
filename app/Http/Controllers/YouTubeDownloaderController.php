@@ -138,7 +138,7 @@ final class YouTubeDownloaderController extends Controller
         }
 
         $job = bin2hex(random_bytes(20));
-        $directory = storage_path('app/private/youtube-downloader/'.$job);
+        $directory = $this->jobDirectory($job);
         if (! function_exists('exec') || ! is_file($this->script())) {
             return response()->json(['message' => 'De YouTube-downloadservice is niet beschikbaar op de server.'], 503);
         }
@@ -324,7 +324,7 @@ final class YouTubeDownloaderController extends Controller
     private function jobDirectory(string $job): string
     {
         abort_unless((bool) preg_match('/^[a-f0-9]{40}$/', $job), 404);
-        return storage_path('app/private/youtube-downloader/'.$job);
+        return rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'mashal-youtube-downloader'.DIRECTORY_SEPARATOR.$job;
     }
 
     private function readState(string $directory): array
@@ -341,16 +341,16 @@ final class YouTubeDownloaderController extends Controller
         if (($state['file'] ?? null) !== $expected) return false;
         $file = $directory.'/'.$expected;
         $size = is_file($file) ? filesize($file) : false;
-        return $size !== false && $size > 0 && $size <= 520 * 1024 * 1024;
+        return $size !== false && $size > 0 && $size <= 10 * 1024 * 1024 * 1024;
     }
 
     private function cleanupOldJobs(): void
     {
-        $root = storage_path('app/private/youtube-downloader');
+        $root = rtrim(sys_get_temp_dir(), DIRECTORY_SEPARATOR).DIRECTORY_SEPARATOR.'mashal-youtube-downloader';
         if (! is_dir($root)) return;
         foreach (File::directories($root) as $directory) {
             if (preg_match('/^[a-f0-9]{40}$/', basename($directory))
-                && (filemtime($directory) ?: time()) < time() - 3600) {
+                && (filemtime($directory) ?: time()) < time() - 1800) {
                 File::deleteDirectory($directory);
             }
         }
