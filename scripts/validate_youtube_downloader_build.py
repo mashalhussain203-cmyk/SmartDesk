@@ -10,21 +10,28 @@ env["PYTHONPATH"] = "/app/.tiktok-python:/app/scripts"
 
 # The downloader uses yt-dlp and FFmpeg directly. No external downloader
 # website, provider API, or API key is required.
-subprocess.run(
-    [sys.executable, "-c",
-     "import sys; sys.path.insert(0, '/app/scripts'); "
-     "import yt_dlp; "
-     "from youtube_downloader import normalize_url, pot_extractor_args, youtube_client_variants; "
-     "assert normalize_url('https://youtu.be/dQw4w9WgXcQ') == "
-     "'https://www.youtube.com/watch?v=dQw4w9WgXcQ'; "
-     "assert normalize_url('https://example.com/video') is None; "
-     "assert 'player_client' not in pot_extractor_args().get('youtube', {}); assert youtube_client_variants() == [None, ['web_embedded'], ['android_vr'], ['mweb'], ['ios']]; assert pot_extractor_args(['web_embedded'])['youtube']['player_client'] == ['web_embedded']; ""assert pot_extractor_args()['youtubepot-wpc']['browser_path'] == ['/usr/bin/chromium']; ""import yt_dlp_plugins.extractor.getpot_wpc as wpc; ""assert 'headless=True' in open(wpc.__file__, encoding='utf-8').read(); "
-     "print('Native yt-dlp runtime check passed')"],
-    check=True,
-    env=env,
-)
+runtime_check = """
+import sys
+sys.path.insert(0, '/app/scripts')
+import yt_dlp
+from youtube_downloader import normalize_url, pot_extractor_args, youtube_client_variants
+
+assert normalize_url('https://youtu.be/dQw4w9WgXcQ') == 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
+assert normalize_url('https://example.com/video') is None
+assert 'player_client' not in pot_extractor_args().get('youtube', {})
+assert youtube_client_variants() == [None, ['web_embedded'], ['android_vr'], ['mweb'], ['ios']]
+assert pot_extractor_args(['web_embedded'])['youtube']['player_client'] == ['web_embedded']
+assert pot_extractor_args()['youtubepot-wpc']['browser_path'] == ['/usr/bin/chromium']
+import yt_dlp_plugins.extractor.getpot_wpc as wpc
+assert 'headless=True' in open(wpc.__file__, encoding='utf-8').read()
+print('Native yt-dlp runtime check passed')
+"""
+
+subprocess.run([sys.executable, "-c", runtime_check], check=True, env=env)
+
 if not shutil.which("ffmpeg"):
     raise SystemExit("FFmpeg executable not found")
+
 subprocess.run(
     [sys.executable, "-m", "py_compile", str(root / "scripts/youtube_downloader.py")],
     check=True,
