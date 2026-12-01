@@ -557,16 +557,19 @@ def download(url, mode, quality, directory):
         audio_codec = next((s.get("codec_name") for s in streams if s.get("codec_type") == "audio"), None)
         if not video_codec:
             raise RuntimeError("Het gedownloade bestand bevat geen videostream.")
-        # Prefer lossless stream-copy for codecs supported by the MP4
-        # muxer. In particular, re-encoding 2160p VP9 to H.264 is extremely
-        # CPU- and disk-intensive and can fail on small Railway instances.
-        # FFmpeg's MP4 muxer supports VP9/AV1 and Opus in current builds.
+        # MP4 files must be broadly playable on iPhone/iPad as well as browsers.
+        # VP9/AV1/HEVC inside an MP4 container is not reliably supported by
+        # Apple playback, even when the file extension is .mp4. Keep H.264
+        # unchanged; transcode every other video codec to H.264/4:2:0.
         video_args = (
-            ["-c:v", "copy"] if video_codec in {"h264", "hevc", "vp9", "av1"}
-            else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "21", "-pix_fmt", "yuv420p"]
+            ["-c:v", "copy"] if video_codec == "h264"
+            else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+                  "-pix_fmt", "yuv420p", "-threads", "2", "-tag:v", "avc1"]
         )
+        # AAC is the most compatible MP4 audio format. Convert Opus/MP3/etc.
+        # rather than muxing them into an MP4 that some players cannot decode.
         audio_args = (
-            ["-c:a", "copy"] if audio_codec in {"aac", "mp3", "opus"}
+            ["-c:a", "copy"] if audio_codec == "aac"
             else ["-c:a", "aac", "-b:a", "192k"] if audio_codec
             else ["-an"]
         )
@@ -575,7 +578,7 @@ def download(url, mode, quality, directory):
             "-map", "0:v:0", "-map", "0:a:0?",
             *video_args, *audio_args,
             "-movflags", "+faststart", "-f", "mp4", str(target)
-        ], capture_output=True, text=True, timeout=900)
+        ], capture_output=True, text=True, timeout=1800)
         if result.returncode != 0 or not target.is_file() or target.stat().st_size < 1024:
             target.unlink(missing_ok=True)
             detail = (result.stderr or result.stdout or "onbekende FFmpeg-fout")[-500:]
