@@ -204,77 +204,84 @@ def download(url, mode, quality, directory):
     for player_clients in youtube_client_variants():
         if succeeded:
             break
+        for player_clients in youtube_client_variants():
+        if succeeded:
+            break
         for format_selector in formats:
-            last_attempt = format_selector
-            for old in directory.glob("source.*"):
-                old.unlink(missing_ok=True)
-    
-            common = {
-                "quiet": True,
-                "no_warnings": True,
-                "noplaylist": True,
-                "cachedir": False,
-                "socket_timeout": 45,
-                "retries": 3,
-                "fragment_retries": 5,
-                "extractor_retries": 3,
-                "file_access_retries": 3,
-                "outtmpl": output,
-                "max_filesize": MAX_BYTES,
-                "overwrites": True,
-                "continuedl": False,
-                "js_runtimes": {"node": {}} if shutil.which("node") else {},
-                "remote_components": ["ejs:github"],
-                "extractor_args": pot_extractor_args(player_clients),
-                "format": format_selector,
-            }
-    
-            if mode == "mp3":
-                common["postprocessors"] = [{
-                    "key": "FFmpegExtractAudio",
-                    "preferredcodec": "mp3",
-                    "preferredquality": str(int(quality) if int(quality) in {64, 96, 128, 192, 256, 320} else 192),
-                }]
-            else:
-                common["merge_output_format"] = "mp4"
-                common["postprocessors"] = [{
-                    "key": "FFmpegVideoRemuxer",
-                    "preferedformat": "mp4",
-                }]
-    
-            try:
-                with yt_dlp.YoutubeDL(common) as ydl:
-                    ydl.download([url])
-                produced = [
-                    p for p in directory.glob("source.*")
-                    if p.is_file()
-                    and p.suffix.lower() in {".mp4", ".mkv", ".webm", ".mov", ".mp3", ".m4a", ".opus", ".ogg"}
-                    and p.stat().st_size >= 1024
-                ]
-                if not produced:
-                    raise RuntimeError("yt-dlp beëindigde de poging zonder een bruikbaar mediabestand te maken.")
-                succeeded = True
+                last_attempt = format_selector
+                for old in directory.glob("source.*"):
+                    old.unlink(missing_ok=True)
+        
+                common = {
+                    "quiet": True,
+                    "no_warnings": True,
+                    "noplaylist": True,
+                    "cachedir": False,
+                    "socket_timeout": 45,
+                    "retries": 3,
+                    "fragment_retries": 5,
+                    "extractor_retries": 3,
+                    "file_access_retries": 3,
+                    "outtmpl": output,
+                    "max_filesize": MAX_BYTES,
+                    "overwrites": True,
+                    "continuedl": False,
+                    "js_runtimes": {"node": {}} if shutil.which("node") else {},
+                    "remote_components": ["ejs:github"],
+                    "extractor_args": pot_extractor_args(player_clients),
+                    "format": format_selector,
+                }
+        
+                if mode == "mp3":
+                    common["postprocessors"] = [{
+                        "key": "FFmpegExtractAudio",
+                        "preferredcodec": "mp3",
+                        "preferredquality": str(int(quality) if int(quality) in {64, 96, 128, 192, 256, 320} else 192),
+                    }]
+                else:
+                    common["merge_output_format"] = "mp4"
+                    common["postprocessors"] = [{
+                        "key": "FFmpegVideoRemuxer",
+                        "preferedformat": "mp4",
+                    }]
+        
+                try:
+                    with yt_dlp.YoutubeDL(common) as ydl:
+                        ydl.download([url])
+                    produced = [
+                        p for p in directory.glob("source.*")
+                        if p.is_file()
+                        and p.suffix.lower() in {".mp4", ".mkv", ".webm", ".mov", ".mp3", ".m4a", ".opus", ".ogg"}
+                        and p.stat().st_size >= 1024
+                    ]
+                    if not produced:
+                        raise RuntimeError("yt-dlp beëindigde de poging zonder een bruikbaar mediabestand te maken.")
+                    succeeded = True
+                    break
+                except Exception as exc:
+                    last_error = exc
+                    message = (repr(exc) + " " + str(exc)).lower()
+                    if "403" in message or "forbidden" in message:
+                        network_block_error = exc
+                    bot_challenge = (
+                        "sign in to confirm" in message
+                        or "not a bot" in message
+                        or "confirm you’re not a bot" in message
+                        or "login_required" in message
+                    )
+                    format_unavailable = (
+                        "requested format is not available" in message
+                        or "no video formats found" in message
+                        or "format is not available" in message
+                        or "requested format not available" in message
+                    )
+                    if not bot_challenge and not format_unavailable and "403" not in message and "forbidden" not in message:
+                        raise
+                    time.sleep(1)
+        
+        
+            if succeeded:
                 break
-            except Exception as exc:
-                last_error = exc
-                message = (repr(exc) + " " + str(exc)).lower()
-                if "403" in message or "forbidden" in message:
-                    network_block_error = exc
-                bot_challenge = (
-                    "sign in to confirm" in message
-                    or "not a bot" in message
-                    or "confirm you’re not a bot" in message
-                    or "login_required" in message
-                )
-                format_unavailable = (
-                    "requested format is not available" in message
-                    or "no video formats found" in message
-                    or "format is not available" in message
-                    or "requested format not available" in message
-                )
-                if not bot_challenge and not format_unavailable and "403" not in message and "forbidden" not in message:
-                    raise
-                time.sleep(1)
     
     
         if succeeded:
