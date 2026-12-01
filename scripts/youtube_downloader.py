@@ -266,11 +266,16 @@ def download_via_invidious(url, mode, quality, directory):
             return _invidious_stream(instance, chosen, directory / "source.mp4")
         videos, audios = [], []
         for item in info.get("adaptiveFormats") or []:
-            mime = str(item.get("type") or "")
-            match = re.search(r"x(\d{3,4})", str(item.get("resolution") or ""))
+            if not isinstance(item, dict):
+                continue
+            mime = str(item.get("type") or item.get("mimeType") or "").lower()
+            # Some Invidious instances populate qualityLabel but omit resolution.
+            label = " ".join(str(item.get(key) or "") for key in ("resolution", "qualityLabel", "quality"))
+            match = re.search(r"(?:x)?(\d{3,4})p?(?:\d+)?", label, re.IGNORECASE)
             if mime.startswith("video/") and match and int(match.group(1)) <= wanted:
-                videos.append((int(match.group(1)), item))
-            elif mime.startswith("audio/"):
+                if isinstance(item.get("url"), str) and item["url"]:
+                    videos.append((int(match.group(1)), item))
+            elif mime.startswith("audio/") and isinstance(item.get("url"), str) and item["url"]:
                 audios.append(item)
         if not videos or not audios:
             raise RuntimeError("Geen passende geproxiede MP4-streams bij Invidious")
