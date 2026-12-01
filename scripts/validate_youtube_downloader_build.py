@@ -14,10 +14,13 @@ runtime_check = """
 import sys
 sys.path.insert(0, '/app/scripts')
 import yt_dlp
-from youtube_downloader import normalize_url, pot_extractor_args, youtube_client_variants
+from youtube_downloader import normalize_url, pot_extractor_args, youtube_client_variants, INVIDIOUS_INSTANCES, invidious_video, download_via_invidious
 
 assert normalize_url('https://youtu.be/dQw4w9WgXcQ') == 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
 assert normalize_url('https://example.com/video') is None
+assert len(INVIDIOUS_INSTANCES) >= 3
+assert all(instance.startswith('https://') for instance in INVIDIOUS_INSTANCES)
+assert callable(invidious_video) and callable(download_via_invidious)
 assert 'player_client' not in pot_extractor_args().get('youtube', {})
 clients = youtube_client_variants()
 assert clients, 'No YouTube client variants configured'
