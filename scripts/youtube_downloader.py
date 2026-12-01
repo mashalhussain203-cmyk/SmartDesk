@@ -56,7 +56,7 @@ def write_status(directory, status, **extra):
 
 def youtube_client_variants():
     """Try yt-dlp defaults first, then supported public clients as fallbacks."""
-    return [None, ["web_embedded"], ["web_safari"], ["mweb"]]
+    return [None, ["web_embedded"], ["android_vr"], ["mweb"], ["ios"]]
 
 
 def is_bot_challenge(error):
