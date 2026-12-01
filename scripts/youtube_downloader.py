@@ -13,7 +13,7 @@ from pathlib import Path
 from urllib.parse import urlsplit, urljoin
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
-MAX_BYTES = 2 * 1024 * 1024 * 1024
+MAX_BYTES = 10 * 1024 * 1024 * 1024
 ALLOWED_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be", "www.youtube-nocookie.com"}
 
 
