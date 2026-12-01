@@ -14,6 +14,7 @@ Route::post('/tools/youtube-downloader/analyze', [YouTubeDownloaderController::c
 Route::post('/tools/youtube-downloader/prepare', [YouTubeDownloaderController::class, 'prepare'])->middleware('throttle:30,1')->name('youtube-downloader.prepare');
 Route::get('/tools/youtube-downloader/status/{token}', [YouTubeDownloaderController::class, 'status'])->where('token', '[a-f0-9]{40}')->middleware('throttle:60,1')->name('youtube-downloader.status');
 Route::get('/tools/youtube-downloader/download/{token}', [YouTubeDownloaderController::class, 'download'])->where('token', '[a-f0-9]{40}')->middleware('throttle:30,1')->name('youtube-downloader.download');
+Route::get('/tools/youtube-downloader/stream/{token}', [YouTubeDownloaderController::class, 'streamDownload'])->where('token', '[a-f0-9]{40}')->middleware('throttle:30,1')->name('youtube-downloader.stream');
 
 // Keep the upload converter available for files the user owns or is authorised to use.
 Route::post('/tools/youtube-downloader/upload', function (Request $request) {
