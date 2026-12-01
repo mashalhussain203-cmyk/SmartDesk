@@ -429,8 +429,26 @@
    const response=await fetchWithCsrf(@json(route('youtube-downloader.analyze')),{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json','X-CSRF-TOKEN':csrf},body:JSON.stringify({url:input.value.trim()})});
    const data=await response.json();if(!response.ok){const serverMessage=data.message||'De YouTube-link kon niet worden geanalyseerd.';if(/sign in|bot|automatische toegang|aanmelding/i.test(serverMessage))throw new Error('YouTube blokkeert momenteel automatische toegang vanaf de downloadserver. Deze link kan daarom nu niet worden opgehaald.');throw new Error(serverMessage);}
    token=data.token;qualities=data.qualities||[];hasAudio=!!data.has_audio;currentDuration=Number(data.duration||0);currentViews=data.view_count;currentLikes=data.like_count;currentComments=data.comment_count;currentSizes=data.quality_sizes||{};
-   document.getElementById('ytd-preview-image').src=data.thumbnail||'';document.getElementById('ytd-video-title').textContent=data.title||'YouTube-video';
-   thumbnailDownload.style.display=data.thumbnail?'block':'none';thumbnailDownload.href=data.thumbnail||'#';thumbnailDownload.download='mashal-studio-youtube-thumbnail.jpg';
+   const previewImage=document.getElementById('ytd-preview-image');
+   const videoId=(data.watch_url||'').match(/[?&]v=([A-Za-z0-9_-]{11})/)?.[1]||'';
+   const thumbnailCandidates=[data.thumbnail,...(videoId?[
+    'https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg',
+    'https://img.youtube.com/vi/'+videoId+'/hqdefault.jpg',
+    'https://i.ytimg.com/vi/'+videoId+'/0.jpg',
+    'https://img.youtube.com/vi/'+videoId+'/0.jpg'
+   ]:[])].filter((url,index,array)=>typeof url==='string'&&url&&array.indexOf(url)===index);
+   let thumbnailIndex=0;
+   previewImage.onerror=()=>{
+    thumbnailIndex++;
+    if(thumbnailIndex<thumbnailCandidates.length){previewImage.src=thumbnailCandidates[thumbnailIndex];return;}
+    previewImage.onerror=null;
+    previewImage.removeAttribute('src');
+    previewImage.alt='Videominiatuur kon niet worden geladen';
+   };
+   previewImage.alt='Videominiatuur van '+(data.title||'YouTube-video');
+   previewImage.src=thumbnailCandidates[0]||'';
+   document.getElementById('ytd-video-title').textContent=data.title||'YouTube-video';
+   thumbnailDownload.style.display=thumbnailCandidates.length?'block':'none';thumbnailDownload.href=thumbnailCandidates[0]||'#';thumbnailDownload.download='mashal-studio-youtube-thumbnail.jpg';
    document.querySelectorAll('.ytd-tab').forEach(tab=>{const active=(mode==='mp3'&&tab.dataset.mode==='mp3')||(mode!=='mp3'&&tab.dataset.mode==='video');tab.classList.toggle('active',active);tab.setAttribute('aria-pressed',active?'true':'false');});
    render();entryStage.style.display='none';form.style.display='none';document.querySelector('.ytd-hint').style.display='none';result.classList.add('show');status.textContent=qualities.length+' beschikbare videokwaliteiten gevonden'+(hasAudio?' · audio beschikbaar':'');result.scrollIntoView({behavior:'smooth',block:'start'});
   }catch(e){status.textContent='';showError(e.message||'Er ging iets mis.');}
