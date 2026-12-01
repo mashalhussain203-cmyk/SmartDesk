@@ -62,14 +62,7 @@ def youtube_client_variants():
     mweb,tv,web_safari. Keep individual clients as fallbacks so a client
     capability change does not prevent other public clients from being tried.
     """
-    return [
-        ["mweb", "tv", "web_safari"],
-        ["mweb"],
-        ["tv"],
-        ["web_safari"],
-        ["android_vr"],
-        ["ios"],
-    ]
+    return [["mweb", "tv", "web_safari"]]
 
 
 def is_bot_challenge(error):
@@ -158,9 +151,9 @@ def pot_extractor_args(player_clients=None):
 
 
 INVIDIOUS_INSTANCES = (
+    "https://yt.chocolatemoo53.com",
     "https://inv.nadeko.net",
     "https://invidious.nerdvpn.de",
-    "https://yt.chocolatemoo53.com",
     "https://invidious.tiekoetter.com",
 )
 
@@ -174,7 +167,7 @@ def invidious_video(url):
                 instance + "/api/v1/videos/" + video_id + "?local=true&region=NL",
                 headers={"User-Agent": "Mozilla/5.0 (compatible; MashalStudio/1.0)", "Accept": "application/json"},
             )
-            with urlopen(request, timeout=14) as response:
+            with urlopen(request, timeout=7) as response:
                 if (urlsplit(response.geturl()).hostname or "").lower() != (urlsplit(instance).hostname or "").lower():
                     raise RuntimeError("Unexpected instance redirect")
                 payload = response.read(8 * 1024 * 1024 + 1)
