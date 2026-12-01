@@ -11,7 +11,7 @@ import sys
 import time
 from pathlib import Path
 from urllib.parse import urlsplit, urljoin
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 MAX_BYTES = 520 * 1024 * 1024
 ALLOWED_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be", "www.youtube-nocookie.com"}
@@ -220,6 +220,32 @@ def invidious_as_ytdlp_info(info):
     }
 
 
+class _SafeInvidiousRedirectHandler(HTTPRedirectHandler):
+    """Allow only the Invidious instance and YouTube media hosts at every hop."""
+    def __init__(self, instance_host):
+        super().__init__()
+        self.instance_host = (instance_host or "").lower()
+
+    @staticmethod
+    def _is_youtube_media_host(host):
+        host = (host or "").lower().rstrip(".")
+        return (
+            host == "googlevideo.com"
+            or host.endswith(".googlevideo.com")
+            or host == "c.youtube.com"
+            or host.endswith(".c.youtube.com")
+        )
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        target = urlsplit(urljoin(req.full_url, newurl))
+        host = (target.hostname or "").lower()
+        if target.scheme != "https" or not (
+            host == self.instance_host or self._is_youtube_media_host(host)
+        ):
+            raise RuntimeError("Unapproved stream redirect host: " + (host or "unknown"))
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
 def _invidious_stream(instance, item, target):
     raw = item.get("url")
     if not isinstance(raw, str) or not raw:
@@ -230,15 +256,17 @@ def _invidious_stream(instance, item, target):
         raise RuntimeError("Stream is niet via de gecontroleerde Invidious-instantie geproxied")
     request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": instance + "/", "Accept": "*/*"})
     written = 0
-    with urlopen(request, timeout=45) as response, open(target, "wb") as output:
-        # Invidious may proxy the media itself or issue a signed redirect to
-        # YouTube's media CDN. Permit only the original instance or HTTPS
-        # googlevideo.com hosts; reject arbitrary redirect destinations.
+    # Invidious' own videoplayback route can redirect to googlevideo.com or
+    # c.youtube.com media hosts. Validate every hop instead of rejecting the
+    # legitimate c.youtube.com CDN or blindly following arbitrary redirects.
+    opener = build_opener(_SafeInvidiousRedirectHandler(host))
+    with opener.open(request, timeout=45) as response, open(target, "wb") as output:
         final_url = urlsplit(response.geturl())
         final_host = (final_url.hostname or "").lower()
-        is_google_media_cdn = final_host == "googlevideo.com" or final_host.endswith(".googlevideo.com")
-        if final_url.scheme != "https" or (final_host != host and not is_google_media_cdn):
-            raise RuntimeError("Unexpected stream redirect to an unapproved host")
+        if final_url.scheme != "https" or not (
+            final_host == host or _SafeInvidiousRedirectHandler._is_youtube_media_host(final_host)
+        ):
+            raise RuntimeError("Unexpected stream redirect to an unapproved host: " + (final_host or "unknown"))
         length = response.headers.get("Content-Length")
         if length and int(length) > MAX_BYTES:
             raise RuntimeError("Stream overschrijdt de maximale bestandsgrootte")
