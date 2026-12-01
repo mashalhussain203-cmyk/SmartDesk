@@ -55,8 +55,20 @@ def write_status(directory, status, **extra):
 
 
 def youtube_client_variants():
-    """Try yt-dlp defaults first, then supported public clients as fallbacks."""
-    return [None, ["web_safari"], ["web_embedded"], ["mweb"], ["android_vr"], ["ios"]]
+    """Use yt-dlp's documented PO-token-capable client order first.
+
+    The combined first attempt mirrors the current bgutil provider guidance:
+    mweb,tv,web_safari. Keep individual clients as fallbacks so a client
+    capability change does not prevent other public clients from being tried.
+    """
+    return [
+        ["mweb", "tv", "web_safari"],
+        ["mweb"],
+        ["tv"],
+        ["web_safari"],
+        ["android_vr"],
+        ["ios"],
+    ]
 
 
 def is_bot_challenge(error):
