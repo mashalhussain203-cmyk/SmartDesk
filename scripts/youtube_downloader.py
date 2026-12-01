@@ -10,7 +10,8 @@ import subprocess
 import sys
 import time
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urljoin
+from urllib.request import Request, urlopen
 
 MAX_BYTES = 520 * 1024 * 1024
 ALLOWED_HOSTS = {"youtube.com", "www.youtube.com", "m.youtube.com", "music.youtube.com", "youtu.be", "www.youtube-nocookie.com"}
@@ -114,6 +115,11 @@ def extract_info(url):
             break
 
     exc = last_error or RuntimeError("YouTube gaf geen videogegevens terug.")
+    if is_bot_challenge(exc) or "403" in str(exc).lower() or "forbidden" in str(exc).lower():
+        try:
+            return invidious_as_ytdlp_info(invidious_video(url))
+        except Exception as fallback_error:
+            exc = RuntimeError(str(fallback_error))
     message = str(exc).lower()
     if "sign in to confirm" in message or "not a bot" in message or "login_required" in message:
         raise RuntimeError(
@@ -149,6 +155,150 @@ def pot_extractor_args(player_clients=None):
         args["youtube"] = {"player_client": list(player_clients)}
     return args
 
+
+
+INVIDIOUS_INSTANCES = (
+    "https://inv.nadeko.net",
+    "https://invidious.nerdvpn.de",
+    "https://yt.chocolatemoo53.com",
+    "https://invidious.tiekoetter.com",
+)
+
+
+def invidious_video(url):
+    video_id = normalize_url(url).rsplit("v=", 1)[-1]
+    failures = []
+    for instance in INVIDIOUS_INSTANCES:
+        try:
+            request = Request(
+                instance + "/api/v1/videos/" + video_id + "?local=true&region=NL",
+                headers={"User-Agent": "Mozilla/5.0 (compatible; MashalStudio/1.0)", "Accept": "application/json"},
+            )
+            with urlopen(request, timeout=14) as response:
+                if (urlsplit(response.geturl()).hostname or "").lower() != (urlsplit(instance).hostname or "").lower():
+                    raise RuntimeError("Unexpected instance redirect")
+                payload = response.read(8 * 1024 * 1024 + 1)
+            if len(payload) > 8 * 1024 * 1024:
+                raise RuntimeError("Invidious response too large")
+            info = json.loads(payload.decode("utf-8"))
+            if not isinstance(info, dict) or info.get("videoId") != video_id:
+                raise RuntimeError("Invalid Invidious response")
+            info["_mashal_instance"] = instance
+            return info
+        except Exception as exc:
+            failures.append(instance + ": " + str(exc)[:100])
+    raise RuntimeError("YouTube blokkeert de directe serverroute; de gecontroleerde Invidious-instanties zijn ook niet bereikbaar. " + " | ".join(failures[:2]))
+
+
+def invidious_as_ytdlp_info(info):
+    formats = []
+    for item in (info.get("formatStreams") or []) + (info.get("adaptiveFormats") or []):
+        if not isinstance(item, dict):
+            continue
+        mime = str(item.get("type") or "")
+        resolution = str(item.get("resolution") or item.get("qualityLabel") or item.get("quality") or "")
+        match = re.search(r"(?:x)?(\d{3,4})p?$", resolution) or re.search(r"(\d{3,4})p", resolution)
+        if mime.startswith("video/") or (item in (info.get("formatStreams") or [])):
+            if match:
+                formats.append({"height": int(match.group(1)), "vcodec": "invidious", "acodec": "invidious" if item in (info.get("formatStreams") or []) else "none"})
+        elif mime.startswith("audio/"):
+            formats.append({"vcodec": "none", "acodec": "invidious"})
+    thumbs = info.get("videoThumbnails") or []
+    thumb = next((x.get("url") for x in thumbs if isinstance(x, dict) and x.get("quality") in {"maxres", "maxresdefault", "high"}), None)
+    return {
+        "title": info.get("title") or "YouTube-video",
+        "channel": info.get("author") or "YouTube",
+        "thumbnail": thumb,
+        "duration": info.get("lengthSeconds") or 0,
+        "view_count": info.get("viewCount"),
+        "like_count": info.get("likeCount"),
+        "comment_count": None,
+        "formats": formats,
+    }
+
+
+def _invidious_stream(instance, item, target):
+    raw = item.get("url")
+    if not isinstance(raw, str) or not raw:
+        raise RuntimeError("Geen Invidious-stream beschikbaar")
+    url = urljoin(instance + "/", raw)
+    host = (urlsplit(url).hostname or "").lower()
+    if urlsplit(url).scheme != "https" or host != (urlsplit(instance).hostname or "").lower():
+        raise RuntimeError("Stream is niet via de gecontroleerde Invidious-instantie geproxied")
+    request = Request(url, headers={"User-Agent": "Mozilla/5.0", "Referer": instance + "/", "Accept": "*/*"})
+    written = 0
+    with urlopen(request, timeout=45) as response, open(target, "wb") as output:
+        if (urlsplit(response.geturl()).hostname or "").lower() != host:
+            raise RuntimeError("Unexpected stream redirect")
+        length = response.headers.get("Content-Length")
+        if length and int(length) > MAX_BYTES:
+            raise RuntimeError("Stream overschrijdt de maximale bestandsgrootte")
+        while True:
+            chunk = response.read(1024 * 1024)
+            if not chunk:
+                break
+            written += len(chunk)
+            if written > MAX_BYTES:
+                raise RuntimeError("Stream overschrijdt de maximale bestandsgrootte")
+            output.write(chunk)
+    if written < 1024:
+        Path(target).unlink(missing_ok=True)
+        raise RuntimeError("Invidious-stream is leeg")
+    return Path(target)
+
+
+def download_via_invidious(url, mode, quality, directory):
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise RuntimeError("FFmpeg ontbreekt voor Invidious-fallback")
+    info = invidious_video(url)
+    instance = info["_mashal_instance"]
+    if mode == "mp4":
+        wanted = int(quality)
+        combined = []
+        for item in info.get("formatStreams") or []:
+            label = str(item.get("qualityLabel") or item.get("quality") or item.get("resolution") or "")
+            match = re.search(r"(\d{3,4})p", label) or re.search(r"x(\d{3,4})", label)
+            if match and int(match.group(1)) <= wanted:
+                combined.append((int(match.group(1)), item))
+        if combined:
+            _, chosen = max(combined, key=lambda x: x[0])
+            return _invidious_stream(instance, chosen, directory / "source.mp4")
+        videos, audios = [], []
+        for item in info.get("adaptiveFormats") or []:
+            mime = str(item.get("type") or "")
+            match = re.search(r"x(\d{3,4})", str(item.get("resolution") or ""))
+            if mime.startswith("video/") and match and int(match.group(1)) <= wanted:
+                videos.append((int(match.group(1)), item))
+            elif mime.startswith("audio/"):
+                audios.append(item)
+        if not videos or not audios:
+            raise RuntimeError("Geen passende geproxiede MP4-streams bij Invidious")
+        _, video = max(videos, key=lambda x: x[0])
+        audio = max(audios, key=lambda x: int(x.get("bitrate") or 0))
+        vp = _invidious_stream(instance, video, directory / "invidious-video.bin")
+        ap = _invidious_stream(instance, audio, directory / "invidious-audio.bin")
+        target = directory / "source.mp4"
+        result = subprocess.run([ffmpeg, "-y", "-i", str(vp), "-i", str(ap), "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-shortest", str(target)], capture_output=True, text=True, timeout=300)
+        vp.unlink(missing_ok=True); ap.unlink(missing_ok=True)
+        if result.returncode or not target.is_file() or target.stat().st_size < 1024:
+            target.unlink(missing_ok=True)
+            raise RuntimeError("Invidious-video en audio konden niet worden samengevoegd")
+        return target
+    audios = [x for x in (info.get("adaptiveFormats") or []) if isinstance(x, dict) and str(x.get("type") or "").startswith("audio/")]
+    if not audios:
+        raise RuntimeError("Geen geproxiede audiostream bij Invidious")
+    audio = max(audios, key=lambda x: int(x.get("bitrate") or 0))
+    ext = ".m4a" if "mp4" in str(audio.get("type") or "") else ".webm"
+    ap = _invidious_stream(instance, audio, directory / ("invidious-audio" + ext))
+    target = directory / "source.mp3"
+    bitrate = int(quality) if int(quality) in {64, 96, 128, 192, 256, 320} else 192
+    result = subprocess.run([ffmpeg, "-y", "-i", str(ap), "-vn", "-codec:a", "libmp3lame", "-b:a", str(bitrate) + "k", str(target)], capture_output=True, text=True, timeout=300)
+    ap.unlink(missing_ok=True)
+    if result.returncode or not target.is_file() or target.stat().st_size < 1024:
+        target.unlink(missing_ok=True)
+        raise RuntimeError("Invidious-audio kon niet naar MP3 worden omgezet")
+    return target
 
 def video_heights(info):
     heights = set()
@@ -295,23 +445,31 @@ def download(url, mode, quality, directory):
 
     if not succeeded:
         effective_error = network_block_error or last_error
-        raw_detail = str(effective_error) if effective_error else "Geen foutdetails ontvangen."
-        detail = raw_detail.lower()
-        if "sign in to confirm" in detail or "not a bot" in detail or "login_required" in detail:
-            reason = (
-                "YouTube vereist aanmelding of blokkeert automatische toegang. "
-                "Gebruik YouTube Studio of Google Takeout voor je eigen video's."
-            )
-        elif "403" in detail or "forbidden" in detail:
-            reason = (
-                "YouTube weigert toegang vanaf deze server (HTTP 403). "
-                "De video is niet beschikbaar via een toegestane downloadroute."
-            )
-        elif "requested format is not available" in detail or "no video formats found" in detail:
-            reason = "Geen passende MP4-stream beschikbaar (" + last_attempt + ")."
-        else:
-            reason = "Download mislukt (" + last_attempt + "): " + raw_detail[:220]
-        raise RuntimeError(reason) from last_error
+        if effective_error and (is_bot_challenge(effective_error) or "403" in str(effective_error).lower() or "forbidden" in str(effective_error).lower()):
+            try:
+                download_via_invidious(url, mode, quality, directory)
+                succeeded = True
+            except Exception as fallback_error:
+                last_error = fallback_error
+        if not succeeded:
+            effective_error = last_error or effective_error
+            raw_detail = str(effective_error) if effective_error else "Geen foutdetails ontvangen."
+            detail = raw_detail.lower()
+            if "sign in to confirm" in detail or "not a bot" in detail or "login_required" in detail:
+                reason = (
+                    "YouTube vereist aanmelding of blokkeert automatische toegang. "
+                    "Gebruik YouTube Studio of Google Takeout voor je eigen video's."
+                )
+            elif "403" in detail or "forbidden" in detail:
+                reason = (
+                    "YouTube weigert toegang vanaf deze server (HTTP 403). "
+                    "De video is niet beschikbaar via een toegestane downloadroute."
+                )
+            elif "requested format is not available" in detail or "no video formats found" in detail:
+                reason = "Geen passende MP4-stream beschikbaar (" + last_attempt + ")."
+            else:
+                reason = "Download mislukt (" + last_attempt + "): " + raw_detail[:220]
+            raise RuntimeError(reason) from last_error
 
 
     extension = "mp3" if mode == "mp3" else "mp4"
