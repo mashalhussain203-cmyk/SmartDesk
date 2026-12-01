@@ -425,7 +425,7 @@ def main():
         if action == "info":
             detail = str(exc).strip()
             lowered = detail.lower()
-            if detail.startswith("YouTube weigert toegang") or detail.startswith("YouTube vereist aanmelding"):
+            if detail.startswith(("YouTube weigert toegang", "YouTube weigert automatische toegang", "YouTube vereist aanmelding")):
                 safe_message = detail
             elif any(term in lowered for term in (
                 "private video", "this video is private", "video is private",
