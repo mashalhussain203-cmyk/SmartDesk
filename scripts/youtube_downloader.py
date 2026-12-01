@@ -54,45 +54,69 @@ def write_status(directory, status, **extra):
     os.replace(temp, directory / "status.json")
 
 
+def youtube_client_variants():
+    """Try yt-dlp defaults first, then supported public clients as fallbacks."""
+    return [None, ["web_embedded"], ["web_safari"], ["mweb"]]
+
+
+def is_bot_challenge(error):
+    message = (repr(error) + " " + str(error)).lower()
+    return (
+        "sign in to confirm" in message
+        or "not a bot" in message
+        or "confirm you’re not a bot" in message
+        or "login_required" in message
+    )
+
+
 def extract_info(url):
     import yt_dlp
 
-    opts = {
-        "quiet": True,
-        "no_warnings": True,
-        "noplaylist": True,
-        "skip_download": True,
-        "cachedir": False,
-        "socket_timeout": 25,
-        "retries": 1,
-        "extractor_retries": 1,
-        "ignoreerrors": False,
-        "js_runtimes": {"node": {}} if shutil.which("node") else {},
-        "remote_components": ["ejs:github"],
-        "extractor_args": pot_extractor_args(),
-    }
-    try:
-        with yt_dlp.YoutubeDL(opts) as ydl:
-            info = ydl.extract_info(url, download=False)
-        if isinstance(info, dict):
-            return info
-        raise RuntimeError("YouTube gaf geen videogegevens terug.")
-    except Exception as exc:
-        message = str(exc).lower()
-        if "sign in to confirm" in message or "not a bot" in message or "login_required" in message:
-            raise RuntimeError(
-                "YouTube vereist aanmelding of blokkeert automatische toegang. "
-                "Gebruik YouTube Studio of Google Takeout voor je eigen video's."
-            ) from exc
-        if "403" in message or "forbidden" in message:
-            raise RuntimeError(
-                "YouTube weigert toegang vanaf deze server (HTTP 403). "
-                "Deze video is niet beschikbaar via een toegestane downloadroute."
-            ) from exc
-        raise
+    last_error = None
+    for player_clients in youtube_client_variants():
+        opts = {
+            "quiet": True,
+            "no_warnings": True,
+            "noplaylist": True,
+            "skip_download": True,
+            "cachedir": False,
+            "socket_timeout": 25,
+            "retries": 1,
+            "extractor_retries": 1,
+            "ignoreerrors": False,
+            "js_runtimes": {"node": {}} if shutil.which("node") else {},
+            "remote_components": ["ejs:github"],
+            "extractor_args": pot_extractor_args(player_clients),
+        }
+        try:
+            with yt_dlp.YoutubeDL(opts) as ydl:
+                info = ydl.extract_info(url, download=False)
+            if isinstance(info, dict):
+                return info
+            raise RuntimeError("YouTube gaf geen videogegevens terug.")
+        except Exception as exc:
+            last_error = exc
+            if is_bot_challenge(exc):
+                continue
+            break
 
-def pot_extractor_args():
-    """Configure bgutil's script provider and the mweb client for GVS PO tokens."""
+    exc = last_error or RuntimeError("YouTube gaf geen videogegevens terug.")
+    message = str(exc).lower()
+    if "sign in to confirm" in message or "not a bot" in message or "login_required" in message:
+        raise RuntimeError(
+            "YouTube weigert automatische toegang vanaf deze server. "
+            "De beschikbare openbare clientopties zijn geprobeerd; deze video kan hier niet worden opgehaald."
+        ) from exc
+    if "403" in message or "forbidden" in message:
+        raise RuntimeError(
+            "YouTube weigert toegang vanaf deze server (HTTP 403). "
+            "Deze video is niet beschikbaar via een toegestane downloadroute."
+        ) from exc
+    raise exc
+
+
+def pot_extractor_args(player_clients=None):
+    """Configure both PO-token providers and optionally select a public client."""
     server_home = Path(os.getenv(
         "BGUTIL_POT_SERVER_HOME",
         "/app/bgutil-ytdlp-pot-provider/server",
@@ -103,16 +127,14 @@ def pot_extractor_args():
             "De bgutil PO-token-generator ontbreekt op de server; "
             "de download wordt veilig afgebroken in plaats van zonder PO-token te proberen."
         )
-    # yt-dlp expects extractor_args grouped by extractor/provider. The
-    # provider's documented script-mode argument is server_home (not script_path).
     chromium = os.getenv("CHROMIUM_PATH", "/usr/bin/chromium")
-    return {
-        # Let the installed yt-dlp release select its current supported YouTube
-        # player clients. Hard-coding an older list can disable newly added
-        # clients and current extractor fixes.
+    args = {
         "youtubepot-wpc": {"browser_path": [chromium]},
         "youtubepot-bgutilscript": {"server_home": [str(server_home)]},
     }
+    if player_clients:
+        args["youtube"] = {"player_client": list(player_clients)}
+    return args
 
 
 def video_heights(info):
@@ -179,77 +201,84 @@ def download(url, mode, quality, directory):
     last_attempt = "onbekend formaat"
     succeeded = False
 
-    for format_selector in formats:
-        last_attempt = format_selector
-        for old in directory.glob("source.*"):
-            old.unlink(missing_ok=True)
-
-        common = {
-            "quiet": True,
-            "no_warnings": True,
-            "noplaylist": True,
-            "cachedir": False,
-            "socket_timeout": 45,
-            "retries": 3,
-            "fragment_retries": 5,
-            "extractor_retries": 3,
-            "file_access_retries": 3,
-            "outtmpl": output,
-            "max_filesize": MAX_BYTES,
-            "overwrites": True,
-            "continuedl": False,
-            "js_runtimes": {"node": {}} if shutil.which("node") else {},
-            "remote_components": ["ejs:github"],
-            "extractor_args": pot_extractor_args(),
-            "format": format_selector,
-        }
-
-        if mode == "mp3":
-            common["postprocessors"] = [{
-                "key": "FFmpegExtractAudio",
-                "preferredcodec": "mp3",
-                "preferredquality": str(int(quality) if int(quality) in {64, 96, 128, 192, 256, 320} else 192),
-            }]
-        else:
-            common["merge_output_format"] = "mp4"
-            common["postprocessors"] = [{
-                "key": "FFmpegVideoRemuxer",
-                "preferedformat": "mp4",
-            }]
-
-        try:
-            with yt_dlp.YoutubeDL(common) as ydl:
-                ydl.download([url])
-            produced = [
-                p for p in directory.glob("source.*")
-                if p.is_file()
-                and p.suffix.lower() in {".mp4", ".mkv", ".webm", ".mov", ".mp3", ".m4a", ".opus", ".ogg"}
-                and p.stat().st_size >= 1024
-            ]
-            if not produced:
-                raise RuntimeError("yt-dlp beëindigde de poging zonder een bruikbaar mediabestand te maken.")
-            succeeded = True
+    for player_clients in youtube_client_variants():
+        if succeeded:
             break
-        except Exception as exc:
-            last_error = exc
-            message = (repr(exc) + " " + str(exc)).lower()
-            if "403" in message or "forbidden" in message:
-                network_block_error = exc
-            bot_challenge = (
-                "sign in to confirm" in message
-                or "not a bot" in message
-                or "confirm you’re not a bot" in message
-                or "login_required" in message
-            )
-            format_unavailable = (
-                "requested format is not available" in message
-                or "no video formats found" in message
-                or "format is not available" in message
-                or "requested format not available" in message
-            )
-            if not bot_challenge and not format_unavailable and "403" not in message and "forbidden" not in message:
-                raise
-            time.sleep(1)
+        for format_selector in formats:
+            last_attempt = format_selector
+            for old in directory.glob("source.*"):
+                old.unlink(missing_ok=True)
+    
+            common = {
+                "quiet": True,
+                "no_warnings": True,
+                "noplaylist": True,
+                "cachedir": False,
+                "socket_timeout": 45,
+                "retries": 3,
+                "fragment_retries": 5,
+                "extractor_retries": 3,
+                "file_access_retries": 3,
+                "outtmpl": output,
+                "max_filesize": MAX_BYTES,
+                "overwrites": True,
+                "continuedl": False,
+                "js_runtimes": {"node": {}} if shutil.which("node") else {},
+                "remote_components": ["ejs:github"],
+                "extractor_args": pot_extractor_args(player_clients),
+                "format": format_selector,
+            }
+    
+            if mode == "mp3":
+                common["postprocessors"] = [{
+                    "key": "FFmpegExtractAudio",
+                    "preferredcodec": "mp3",
+                    "preferredquality": str(int(quality) if int(quality) in {64, 96, 128, 192, 256, 320} else 192),
+                }]
+            else:
+                common["merge_output_format"] = "mp4"
+                common["postprocessors"] = [{
+                    "key": "FFmpegVideoRemuxer",
+                    "preferedformat": "mp4",
+                }]
+    
+            try:
+                with yt_dlp.YoutubeDL(common) as ydl:
+                    ydl.download([url])
+                produced = [
+                    p for p in directory.glob("source.*")
+                    if p.is_file()
+                    and p.suffix.lower() in {".mp4", ".mkv", ".webm", ".mov", ".mp3", ".m4a", ".opus", ".ogg"}
+                    and p.stat().st_size >= 1024
+                ]
+                if not produced:
+                    raise RuntimeError("yt-dlp beëindigde de poging zonder een bruikbaar mediabestand te maken.")
+                succeeded = True
+                break
+            except Exception as exc:
+                last_error = exc
+                message = (repr(exc) + " " + str(exc)).lower()
+                if "403" in message or "forbidden" in message:
+                    network_block_error = exc
+                bot_challenge = (
+                    "sign in to confirm" in message
+                    or "not a bot" in message
+                    or "confirm you’re not a bot" in message
+                    or "login_required" in message
+                )
+                format_unavailable = (
+                    "requested format is not available" in message
+                    or "no video formats found" in message
+                    or "format is not available" in message
+                    or "requested format not available" in message
+                )
+                if not bot_challenge and not format_unavailable and "403" not in message and "forbidden" not in message:
+                    raise
+                time.sleep(1)
+    
+    
+        if succeeded:
+            break
 
     if not succeeded:
         effective_error = network_block_error or last_error
