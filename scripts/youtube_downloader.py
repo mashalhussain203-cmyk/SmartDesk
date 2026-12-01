@@ -110,8 +110,10 @@ def extract_info(url):
             raise RuntimeError("YouTube gaf geen videogegevens terug.")
         except Exception as exc:
             last_error = exc
+            # A bot challenge is not helped by retrying six player clients.
+            # Move directly to the public Invidious metadata fallback.
             if is_bot_challenge(exc):
-                continue
+                break
             break
 
     exc = last_error or RuntimeError("YouTube gaf geen videogegevens terug.")
