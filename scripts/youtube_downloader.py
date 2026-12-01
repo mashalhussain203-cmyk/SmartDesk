@@ -553,18 +553,37 @@ def download(url, mode, quality, directory):
             streams = json.loads(probed.stdout).get("streams") or []
         except (ValueError, TypeError):
             streams = []
-        video_codec = next((s.get("codec_name") for s in streams if s.get("codec_type") == "video"), None)
+        video_stream = next((s for s in streams if s.get("codec_type") == "video"), None)
+        video_codec = video_stream.get("codec_name") if video_stream else None
         audio_codec = next((s.get("codec_name") for s in streams if s.get("codec_type") == "audio"), None)
         if not video_codec:
-            raise RuntimeError("Het gedownloade bestand bevat geen videostream.")
+            raise RuntimeError("De bron bevat geen videostream. YouTube of de openbare streamserver heeft geen videobeeld geleverd.")
+        # Verify that the source actually contains video packets before
+        # starting a potentially expensive 4K transcode. Some blocked or
+        # interrupted public streams leave a container with stream headers
+        # but zero decodable frames.
+        packet_check = subprocess.run([
+            probe, "-v", "error", "-select_streams", "v:0",
+            "-count_packets", "-show_entries", "stream=nb_read_packets",
+            "-of", "default=noprint_wrappers=1:nokey=1", str(source)
+        ], capture_output=True, text=True, timeout=90)
+        try:
+            video_packets = int(packet_check.stdout.strip().splitlines()[0])
+        except (ValueError, IndexError):
+            video_packets = 0
+        if packet_check.returncode != 0 or video_packets < 1:
+            raise RuntimeError(
+                "De videobron bevat geen leesbare videoframes. YouTube of de openbare streamserver "
+                "heeft een onvolledige/geblokkeerde stream geleverd; er is geen geldige MP4 gemaakt."
+            )
         # MP4 files must be broadly playable on iPhone/iPad as well as browsers.
         # VP9/AV1/HEVC inside an MP4 container is not reliably supported by
         # Apple playback, even when the file extension is .mp4. Keep H.264
         # unchanged; transcode every other video codec to H.264/4:2:0.
         video_args = (
             ["-c:v", "copy"] if video_codec == "h264"
-            else ["-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
-                  "-pix_fmt", "yuv420p", "-threads", "2", "-tag:v", "avc1"]
+            else ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
+                  "-pix_fmt", "yuv420p", "-threads", "1", "-tag:v", "avc1"]
         )
         # AAC is the most compatible MP4 audio format. Convert Opus/MP3/etc.
         # rather than muxing them into an MP4 that some players cannot decode.
@@ -581,7 +600,7 @@ def download(url, mode, quality, directory):
         ], capture_output=True, text=True, timeout=1800)
         if result.returncode != 0 or not target.is_file() or target.stat().st_size < 1024:
             target.unlink(missing_ok=True)
-            detail = (result.stderr or result.stdout or "onbekende FFmpeg-fout")[-500:]
+            detail = (result.stderr or result.stdout or "onbekende FFmpeg-fout")[-1800:]
             raise RuntimeError("FFmpeg kon de gedownloade video niet naar MP4 omzetten: " + detail)
         for item in sources:
             if item != target:
