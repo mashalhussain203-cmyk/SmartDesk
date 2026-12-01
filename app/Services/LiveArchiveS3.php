@@ -315,7 +315,7 @@ final class LiveArchiveS3
         $prefix = rtrim((string) ($endpoint['path'] ?? ''), '/');
         $object = implode('/', array_map('rawurlencode', explode('/', $key)));
         $uri = $virtual ? ($prefix.'/'.$object) : ($prefix.'/'.rawurlencode($cfg['bucket']).'/'.$object);
-        $now = gmdate('Ymd'). 'T'.gmdate('His'). 'Z';
+        $now = gmdate('Ymd\\THis\\Z');
         $date = substr($now, 0, 8);
         $scope = $date.'/'.$cfg['region'].'/s3/aws4_request';
         $safeFilename = str_replace(["\r", "\n", '"', "\\"], ['', '', '', ''], $filename);
@@ -343,6 +343,12 @@ final class LiveArchiveS3
         $signature = hash_hmac('sha256', $stringToSign, $signingKey);
 
         return 'https://'.$host.$uri.'?'.$canonicalQuery.'&X-Amz-Signature='.$signature;
+    }
+
+    public function downloadUrlForRecording(string $account, string $filename, ?string $storedKey = null): string
+    {
+        $key = $this->resolveStoredObjectKey($account, $filename, $storedKey);
+        return $this->temporaryDownloadUrl($key, $filename);
     }
 
     public function streamVideo(Request $request, string $account, string $filename, bool $download, ?string $storedKey = null): \Symfony\Component\HttpFoundation\RedirectResponse|StreamedResponse
