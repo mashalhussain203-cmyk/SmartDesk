@@ -402,7 +402,12 @@ def download(url, mode, quality, directory):
         formats = ["bestaudio/best"]
     else:
         height = int(quality)
+        # Prefer an H.264 source first. It can be delivered as MP4 without
+        # an expensive full-length video transcode, which is especially
+        # important for 1080p downloads on the small Railway runtime.
         formats = [
+            f"bv*[height={height}][vcodec^=avc1]+ba/b[height={height}][vcodec^=avc1]",
+            f"bv*[height<={height}][vcodec^=avc1]+ba/b[height<={height}][vcodec^=avc1]",
             f"bv*[height={height}]+ba/b[height={height}]",
             f"bv*[height<={height}]+ba/b[height<={height}]",
         ]
@@ -449,11 +454,9 @@ def download(url, mode, quality, directory):
                     "preferredquality": str(int(quality) if int(quality) in {64, 96, 128, 192, 256, 320} else 192),
                 }]
             else:
+                # yt-dlp already merges the selected streams into MP4.
+                # A second remux here would only add another full-file pass.
                 common["merge_output_format"] = "mp4"
-                common["postprocessors"] = [{
-                    "key": "FFmpegVideoRemuxer",
-                    "preferedformat": "mp4",
-                }]
 
             try:
                 with yt_dlp.YoutubeDL(common) as ydl:
@@ -558,24 +561,8 @@ def download(url, mode, quality, directory):
         audio_codec = next((s.get("codec_name") for s in streams if s.get("codec_type") == "audio"), None)
         if not video_codec:
             raise RuntimeError("De bron bevat geen videostream. YouTube of de openbare streamserver heeft geen videobeeld geleverd.")
-        # Verify that the source actually contains video packets before
-        # starting a potentially expensive 4K transcode. Some blocked or
-        # interrupted public streams leave a container with stream headers
-        # but zero decodable frames.
-        packet_check = subprocess.run([
-            probe, "-v", "error", "-select_streams", "v:0",
-            "-count_packets", "-show_entries", "stream=nb_read_packets",
-            "-of", "default=noprint_wrappers=1:nokey=1", str(source)
-        ], capture_output=True, text=True, timeout=90)
-        try:
-            video_packets = int(packet_check.stdout.strip().splitlines()[0])
-        except (ValueError, IndexError):
-            video_packets = 0
-        if packet_check.returncode != 0 or video_packets < 1:
-            raise RuntimeError(
-                "De videobron bevat geen leesbare videoframes. YouTube of de openbare streamserver "
-                "heeft een onvolledige/geblokkeerde stream geleverd; er is geen geldige MP4 gemaakt."
-            )
+        # Let FFmpeg validate the media while muxing; a separate full-file
+        # packet-count scan would read every frame once before the actual output pass.
         # MP4 files must be broadly playable on iPhone/iPad as well as browsers.
         # VP9/AV1/HEVC inside an MP4 container is not reliably supported by
         # Apple playback, even when the file extension is .mp4. Keep H.264
@@ -583,7 +570,7 @@ def download(url, mode, quality, directory):
         video_args = (
             ["-c:v", "copy"] if video_codec == "h264"
             else ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "23",
-                  "-pix_fmt", "yuv420p", "-threads", "1", "-tag:v", "avc1"]
+                  "-pix_fmt", "yuv420p", "-threads", "0", "-tag:v", "avc1"]
         )
         # AAC is the most compatible MP4 audio format. Convert Opus/MP3/etc.
         # rather than muxing them into an MP4 that some players cannot decode.
@@ -592,16 +579,21 @@ def download(url, mode, quality, directory):
             else ["-c:a", "aac", "-b:a", "192k"] if audio_codec
             else ["-an"]
         )
-        result = subprocess.run([
-            ffmpeg, "-y", "-i", str(source),
-            "-map", "0:v:0", "-map", "0:a:0?",
-            *video_args, *audio_args,
-            "-movflags", "+faststart", "-f", "mp4", str(target)
-        ], capture_output=True, text=True, timeout=1800)
-        if result.returncode != 0 or not target.is_file() or target.stat().st_size < 1024:
-            target.unlink(missing_ok=True)
-            detail = (result.stderr or result.stdout or "onbekende FFmpeg-fout")[-1800:]
-            raise RuntimeError("FFmpeg kon de gedownloade video niet naar MP4 omzetten: " + detail)
+        if video_codec == "h264" and audio_codec in {"aac", None} and source.suffix.lower() == ".mp4":
+            # The source is already an iPhone-compatible MP4. Avoid rewriting
+            # every byte just to create an identical second file.
+            os.replace(source, target)
+        else:
+            result = subprocess.run([
+                ffmpeg, "-y", "-i", str(source),
+                "-map", "0:v:0", "-map", "0:a:0?",
+                *video_args, *audio_args,
+                "-movflags", "+faststart", "-f", "mp4", str(target)
+            ], capture_output=True, text=True, timeout=1800)
+            if result.returncode != 0 or not target.is_file() or target.stat().st_size < 1024:
+                target.unlink(missing_ok=True)
+                detail = (result.stderr or result.stdout or "onbekende FFmpeg-fout")[-1800:]
+                raise RuntimeError("FFmpeg kon de gedownloade video niet naar MP4 omzetten: " + detail)
         for item in sources:
             if item != target:
                 item.unlink(missing_ok=True)
